@@ -603,6 +603,7 @@
     background:var(--green); border-color:var(--green); color:#fff;
   }
   .btn.primary:hover{ background:var(--green-deep); border-color:var(--green-deep); color:#fff; }
+  .card-title .score-pill{ margin-left:2px; font-size:11px; }
   .score-pill{
     display:inline-flex; align-items:center; gap:6px;
     font-size:11.5px; font-weight:800; color:var(--ink-2);
@@ -938,15 +939,12 @@
     <section class="card" id="seoScore" aria-labelledby="seoScoreTitle">
       <div class="card-head">
         <div>
-          <h2 class="card-title" id="seoScoreTitle"><span class="num">2</span>글 발행 적합도 지수</h2>
+          <h2 class="card-title" id="seoScoreTitle"><span class="num">2</span>글 발행 적합도 지수<span class="score-pill" id="scorePill">채점 대기</span></h2>
           <p class="card-desc">
             <b>이 초안</b>이 네이버 블로그에서 읽히기 좋은 형태인지 채점했어요.
             길이·키워드·구조·주의 단어·대가 표시를 공개된 일반 원칙으로 계산한 값이고,
             <b>네이버 내부 지표(C-Rank·D.I.A.)를 읽는 건 아니에요.</b>
           </p>
-        </div>
-        <div class="card-tools">
-          <span class="score-pill" id="scorePill">채점 대기</span>
         </div>
       </div>
 
@@ -983,14 +981,11 @@
     <section class="card" id="kwLab" aria-labelledby="kwLabTitle">
       <div class="card-head">
         <div>
-          <h2 class="card-title" id="kwLabTitle"><span class="num">3</span>키워드 평가 & 니치 키워드 추천</h2>
+          <h2 class="card-title" id="kwLabTitle"><span class="num">3</span>키워드 평가 & 니치 키워드 추천<span class="score-pill" id="kwPill">키워드 없음</span></h2>
           <p class="card-desc">
             넣은 키워드가 <b>얼마나 구체적인지</b>, 제목·첫 문단·본문에 어떻게 쓰였는지 봐요.
             아래 추천 칩을 누르면 제목과 첫 문단에 바로 적용할 수 있어요.
           </p>
-        </div>
-        <div class="card-tools">
-          <span class="score-pill" id="kwPill">키워드 없음</span>
         </div>
       </div>
 
@@ -2120,7 +2115,7 @@
     }
     if (drags.length) {
       fhtml += '<p class="down"><span class="mk">▼</span><span>보완: ' +
-               esc(drags.map(function (it) { return it.k + ' — ' + it.note; }).join(' · ')) + '</span></p>';
+               esc(drags.map(function (it) { return it.note; }).join(' · ')) + '</span></p>';
     } else {
       fhtml += '<p class="up"><span class="mk">✓</span><span>지금은 크게 손볼 곳이 없어요.</span></p>';
     }
