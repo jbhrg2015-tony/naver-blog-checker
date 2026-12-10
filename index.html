@@ -721,6 +721,164 @@
   .kwx-hook b{ color:var(--ink); font-weight:800; }
   .kwx-actions{ display:flex; gap:7px; flex-wrap:wrap; margin-top:11px; }
 
+  /* ---------- 실시간 검색량 (BYOK · 내 API 키) ---------- */
+  .kwlive{
+    margin-top:14px; border:1px solid #dfe6ef; border-radius:14px;
+    background:#fbfcfe; overflow:hidden; min-width:0;
+    transition:border-color .15s, background .15s;
+  }
+  .kwlive.open{ background:#fff; border-color:#c9d9ef; box-shadow:0 12px 26px -24px rgba(20,40,80,.55); }
+  .kwlive-head{
+    width:100%; display:flex; align-items:center; gap:9px;
+    border:0; background:transparent; padding:12px 14px; min-height:48px;
+    text-align:left; cursor:pointer; font-family:inherit;
+  }
+  .kwlive-head:hover{ background:#f4f8fd; }
+  .kwlive-head:focus-visible{ outline:2px solid var(--blue); outline-offset:-2px; }
+  .kwlive-key{ font-size:15px; line-height:1; flex:0 0 auto; }
+  .kwlive-title{
+    flex:1 1 auto; min-width:0; font-size:13.5px; font-weight:800;
+    color:var(--ink); letter-spacing:-.02em; line-height:1.4;
+  }
+  .kwlive-title small{
+    display:block; font-size:11px; font-weight:600; color:var(--sub);
+    margin-top:2px; letter-spacing:0; line-height:1.4;
+  }
+  .kwlive-chip{
+    flex:0 0 auto; font-size:10.5px; font-weight:800; padding:4px 8px; border-radius:999px;
+    background:#eef1f4; color:#6b7683; border:1px solid var(--line); white-space:nowrap;
+  }
+  .kwlive-chip.on{ background:var(--green-weak); border-color:#c7f0d7; color:var(--green-ink); }
+  .kwlive-chev{
+    flex:0 0 auto; width:16px; height:16px; fill:none; stroke:var(--sub);
+    stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; transition:transform .2s;
+  }
+  .kwlive.open .kwlive-chev{ transform:rotate(180deg); }
+  .kwlive-body{ display:none; padding:0 14px 15px; min-width:0; }
+  .kwlive.open .kwlive-body{ display:block; }
+
+  .kwlive-steps{ list-style:none; margin:0 0 12px; padding:0; display:grid; gap:7px; }
+  .kwlive-steps li{ display:flex; gap:8px; font-size:12px; color:var(--ink-2); line-height:1.55; }
+  .kwlive-steps li b{ color:var(--ink); font-weight:800; }
+  .kwlive-steps .n{
+    flex:0 0 auto; width:18px; height:18px; border-radius:50%;
+    background:#e8f1fd; color:#1b4b91; font-size:10.5px; font-weight:800;
+    display:grid; place-items:center; margin-top:1px;
+  }
+  .kwlive-cta{
+    display:flex; align-items:center; justify-content:center; gap:7px;
+    width:100%; min-height:44px; padding:10px 14px; margin:0 0 8px;
+    background:linear-gradient(180deg,#05d96a,#03c75a); color:#fff;
+    border:1px solid #02b350; border-radius:12px; text-decoration:none;
+    font-size:13.5px; font-weight:800; letter-spacing:-.02em;
+    box-shadow:0 10px 20px -14px rgba(3,199,90,.95);
+  }
+  .kwlive-cta:hover{ filter:brightness(1.04); }
+  .kwlive-cta:focus-visible{ outline:2px solid var(--green-ink); outline-offset:2px; }
+  .kwlive-cta svg{
+    width:14px; height:14px; fill:none; stroke:currentColor;
+    stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;
+  }
+  .kwlive-free{ margin:0 0 13px; font-size:11px; font-weight:700; color:var(--green-ink); text-align:center; }
+
+  .kwlive-fields{ display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+  .kwlive-field{ display:block; min-width:0; }
+  .kwlive-field.full{ grid-column:1 / -1; }
+  .kwlive-field > span{
+    display:block; margin-bottom:4px; font-size:11px; font-weight:800;
+    color:var(--ink-2); letter-spacing:-.01em;
+  }
+  .kwlive-field > span em{ font-style:normal; font-weight:700; color:var(--sub); margin-left:5px; font-size:10px; }
+  .kwlive-in{
+    width:100%; border:1px solid var(--line); background:#fff; border-radius:10px;
+    padding:9px 11px; min-height:40px; color:var(--ink); font-weight:600;
+    font-size:12.5px; letter-spacing:0; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .kwlive-in::placeholder{ color:#a9b2bc; font-weight:500; font-family:var(--font); font-size:12.5px; }
+  .kwlive-in:focus{ outline:none; border-color:#8ab4f8; box-shadow:0 0 0 3px rgba(49,130,246,.14); }
+
+  .kwlive-row{ display:flex; gap:7px; flex-wrap:wrap; margin-top:11px; }
+  .kwlive-row .btn{ flex:1 1 auto; justify-content:center; }
+  .kwlive-row .btn.lookup{
+    flex:1.7 1 150px; background:var(--blue); border-color:var(--blue); color:#fff;
+  }
+  .kwlive-row .btn.lookup:hover{ background:#1b6fe0; border-color:#1b6fe0; color:#fff; }
+  .kwlive-row .btn.lookup[disabled]{ background:#9dc2f8; border-color:#9dc2f8; color:#fff; }
+  .kwlive-row .btn.clear{ color:var(--sub); }
+  .kwlive-row .btn.clear:hover{ color:var(--red-ink); border-color:#f7ccd1; background:#fdf6f7; }
+
+  .kwlive-note{
+    margin:11px 0 0; padding:9px 11px; border-radius:9px; background:#f6f8fb;
+    font-size:11px; color:var(--sub); line-height:1.7;
+  }
+  .kwlive-note b{ color:var(--ink-2); }
+
+  .kwlive-msg{ display:none; margin-top:11px; padding:9px 11px; border-radius:10px; font-size:12px; font-weight:700; line-height:1.6; }
+  .kwlive-msg.show{ display:block; }
+  .kwlive-msg small{ display:block; margin-top:3px; font-size:11px; font-weight:600; line-height:1.55; opacity:.82; }
+  .kwlive-msg.info{ background:#f2f7ff; border:1px solid #d8e6ff; color:#1b4b91; }
+  .kwlive-msg.ok{ background:var(--green-weak); border:1px solid #c7f0d7; color:var(--green-ink); }
+  .kwlive-msg.warn{ background:var(--amber-weak); border:1px solid #f7e0b3; color:var(--amber-ink); }
+  .kwlive-msg.err{ background:var(--red-weak); border:1px solid #f7ccd1; color:var(--red-ink); }
+
+  .kwlive-result{ margin-top:13px; border:1px solid #d8e6ff; border-radius:12px; overflow:hidden; background:#fff; min-width:0; }
+  .kwlive-result[hidden]{ display:none; }
+  .kwlive-result-head{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    padding:9px 12px; background:#f2f7ff; border-bottom:1px solid #d8e6ff;
+  }
+  .kwlive-src{
+    display:inline-flex; align-items:center; gap:5px; font-size:10.5px;
+    font-weight:800; color:#1b4b91; letter-spacing:.01em;
+  }
+  .kwlive-src i{ width:6px; height:6px; border-radius:50%; background:var(--blue); display:inline-block; }
+  .kwlive-when{ font-size:10.5px; font-weight:600; color:#5b7797; font-variant-numeric:tabular-nums; }
+  .kwlive-tablewrap{ max-height:430px; width:100%; min-width:0; overflow:auto; -webkit-overflow-scrolling:touch; }
+  .kwlive-table{
+    width:100%; border-collapse:collapse;
+    font-size:12px; font-variant-numeric:tabular-nums;
+  }
+  .kwlive-table thead th{
+    position:sticky; top:0; z-index:1; background:#fbfcfe;
+    border-bottom:1px solid var(--line); padding:8px 9px; text-align:right;
+    font-size:10.5px; font-weight:800; color:var(--sub); letter-spacing:0; white-space:nowrap;
+  }
+  .kwlive-table thead th:first-child{ text-align:left; }
+  .kwlive-table tbody th, .kwlive-table tbody td{
+    padding:8px 9px; border-bottom:1px solid var(--line-soft);
+    text-align:right; font-weight:600; color:var(--ink-2); white-space:nowrap;
+  }
+  .kwlive-table tbody th{
+    text-align:left; font-weight:700; color:var(--ink); white-space:normal;
+    word-break:break-all; min-width:110px;
+  }
+  .kwlive-table tbody tr:last-child th, .kwlive-table tbody tr:last-child td{ border-bottom:0; }
+  .kwlive-table tbody tr.seed th, .kwlive-table tbody tr.seed td{ background:#f4fbf7; }
+  .kwlive-table tbody td b{ color:var(--ink); font-weight:800; }
+  .kwlive-seed-tag{
+    display:inline-block; margin-left:4px; padding:1px 6px; border-radius:999px;
+    background:var(--green-weak); color:var(--green-ink); font-size:9.5px;
+    font-weight:800; letter-spacing:0; vertical-align:1px;
+  }
+  .kwlive-comp{ display:inline-block; padding:2px 7px; border-radius:999px; font-size:10.5px; font-weight:800; background:#eef1f4; color:#6b7683; }
+  .kwlive-comp.low{ background:var(--green-weak); color:var(--green-ink); }
+  .kwlive-comp.mid{ background:var(--amber-weak); color:var(--amber-ink); }
+  .kwlive-comp.high{ background:var(--red-weak); color:var(--red-ink); }
+  .kwlive-foot{ margin:0; padding:9px 12px; border-top:1px dashed #d8e6ff; background:#fbfcfe; font-size:10.5px; color:var(--sub); line-height:1.65; }
+  .kwlive-foot b{ color:var(--ink-2); }
+  @media (max-width: 640px){
+    .kwlive-fields{ grid-template-columns:1fr; }
+    .kwlive-row .btn.lookup{ flex:1 1 100%; }
+    .kwlive-row .btn:not(.lookup){ flex:1 1 calc(50% - 4px); }
+    .kwlive-table{ font-size:10.8px; }
+    .kwlive-table thead th{ font-size:9.5px; padding:7px 5px; }
+    .kwlive-table tbody th, .kwlive-table tbody td{ padding:7px 5px; }
+    .kwlive-table tbody th{ min-width:0; }
+    .kwlive-seed-tag{ font-size:9px; margin-left:3px; }
+    .kwlive-comp{ padding:1px 5px; font-size:9.5px; }
+  }
+
   /* ---------- 리텐션 ---------- */
   .ret-top{ display:flex; gap:14px; flex-wrap:wrap; }
   .ret-score{
@@ -993,6 +1151,71 @@
       <input class="kw-input" id="kwInput" type="text" autocomplete="off" spellcheck="false"
              placeholder="예: 다이어트 도시락, 다이어트 도시락 추천" />
       <p class="kw-warn" id="kwWarn" hidden>키워드는 최대 3개까지 반영됩니다.</p>
+
+      <!-- 실시간 검색량 (선택 · 내 네이버 검색광고 API 키) -->
+      <div class="kwlive" id="kwLive">
+        <button class="kwlive-head" type="button" id="kwLiveToggle"
+                aria-expanded="false" aria-controls="kwLiveBody">
+          <span class="kwlive-key" aria-hidden="true">🔑</span>
+          <span class="kwlive-title">
+            내 무료 네이버 API 키로 실시간 검색량 켜기
+            <small>선택 기능 · 내 키는 이 브라우저에만 저장돼요</small>
+          </span>
+          <span class="kwlive-chip" id="kwLiveChip">미연결</span>
+          <svg class="kwlive-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+
+        <div class="kwlive-body" id="kwLiveBody">
+          <ol class="kwlive-steps">
+            <li><span class="n" aria-hidden="true">1</span><span>아래 버튼으로 <b>네이버 검색광고에 로그인</b>해요.</span></li>
+            <li><span class="n" aria-hidden="true">2</span><span><b>도구 &gt; SA API 사용 관리</b> 메뉴를 엽니다.</span></li>
+            <li><span class="n" aria-hidden="true">3</span><span><b>무료 신청</b> 후 나오는 CUSTOMER_ID · API Key · Secret Key 를 아래에 붙여넣어요.</span></li>
+          </ol>
+
+          <a class="kwlive-cta" href="https://searchad.naver.com/" target="_blank" rel="noopener noreferrer">
+            네이버 검색광고 API 발급 바로가기
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+            <span class="sr-only">새 창 열림</span>
+          </a>
+          <p class="kwlive-free">₩0 · 카드 등록 없음 · 하루 10만 회까지 무료</p>
+
+          <div class="kwlive-fields">
+            <label class="kwlive-field" for="kwLiveCustomer">
+              <span>CUSTOMER_ID <em>숫자</em></span>
+              <input class="kwlive-in" id="kwLiveCustomer" type="text" inputmode="numeric"
+                     autocomplete="off" spellcheck="false" placeholder="예: 2552369" />
+            </label>
+            <label class="kwlive-field" for="kwLiveKey">
+              <span>API Key</span>
+              <input class="kwlive-in" id="kwLiveKey" type="password"
+                     autocomplete="off" spellcheck="false" placeholder="엑세스라이선스" />
+            </label>
+            <label class="kwlive-field full" for="kwLiveSecret">
+              <span>Secret Key <em>비밀키</em></span>
+              <input class="kwlive-in" id="kwLiveSecret" type="password"
+                     autocomplete="new-password" spellcheck="false" placeholder="비밀키" />
+            </label>
+          </div>
+
+          <div class="kwlive-row">
+            <button class="btn lookup" type="button" id="kwLiveRun">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+              검색량 조회
+            </button>
+            <button class="btn" type="button" id="kwLiveSave">저장</button>
+            <button class="btn clear" type="button" id="kwLiveClear">연결 해제(삭제)</button>
+          </div>
+
+          <p class="kwlive-note">
+            <b>키는 이 브라우저(localStorage)에만 저장돼요.</b> 조회할 때만 조회 서버(Cloudflare Worker)를 거쳐
+            네이버로 전달되고, 서버에는 저장하거나 기록하지 않습니다. 공용 PC 에서는 저장하지 마세요.
+            언제든 <b>연결 해제(삭제)</b> 로 지울 수 있어요.
+          </p>
+
+          <div class="kwlive-msg" id="kwLiveMsg" role="status" aria-live="polite"></div>
+          <div class="kwlive-result" id="kwLiveResult" hidden></div>
+        </div>
+      </div>
 
       <div class="kwx-eval" id="kwxEval"></div>
 
@@ -1267,6 +1490,16 @@
 <script>
 (function () {
   'use strict';
+
+  /* ============================================================
+     0-A. 조회 서버 — 네이버 검색광고 API 프록시 (Cloudflare Worker)
+        worker.js 를 Cloudflare 에 배포한 뒤 그 주소를 아래에 넣으면
+        Card 3 의 "실시간 검색량" 이 켜집니다.
+        예: 'https://naver-searchad.<서브도메인>.workers.dev'
+        비어 있으면 [검색량 조회] 를 눌렀을 때 "실시간 조회 서버 연결 준비 중입니다"
+        안내만 보여 주고, 콘솔 오류는 내지 않습니다.
+     ============================================================ */
+  var WORKER_URL = '';
 
   /* ============================================================
      0. 유틸
@@ -2310,6 +2543,313 @@
       applyNiche();
     }
   });
+
+  /* ============================================================
+     12-2. 실시간 검색량 — 내 네이버 검색광고 API 키 (BYOK)
+        · 키는 방문자 브라우저 localStorage 에만 저장 (서버 저장 없음)
+        · 조회는 WORKER_URL(Cloudflare Worker)을 거쳐 네이버로 전달
+        · 네이버가 준 값과 이 도구가 계산한 값은 화면에서 구분해 표시
+     ============================================================ */
+  var LIVE_LS_KEY = 'nbc_searchad_v1';
+  var liveEl = $('kwLive');
+  var liveToggleEl = $('kwLiveToggle');
+  var liveChipEl = $('kwLiveChip');
+  var liveCustomerEl = $('kwLiveCustomer');
+  var liveApiKeyEl = $('kwLiveKey');
+  var liveSecretEl = $('kwLiveSecret');
+  var liveMsgEl = $('kwLiveMsg');
+  var liveResultEl = $('kwLiveResult');
+  var liveRunBtn = $('kwLiveRun');
+  var liveSaveBtn = $('kwLiveSave');
+  var liveClearBtn = $('kwLiveClear');
+  var liveBusy = false;
+
+  function liveSavedKeys() {
+    var raw = null;
+    try { raw = window.localStorage.getItem(LIVE_LS_KEY); } catch (e) { return null; }
+    if (!raw) return null;
+    try {
+      var o = JSON.parse(raw);
+      if (o && o.customerId && o.apiKey && o.secretKey) return o;
+    } catch (e) { /* 깨진 값은 없는 것으로 */ }
+    return null;
+  }
+
+  function livePersist(f) {
+    try {
+      window.localStorage.setItem(LIVE_LS_KEY, JSON.stringify({
+        v: 1, customerId: f.customerId, apiKey: f.apiKey, secretKey: f.secretKey
+      }));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function liveForget() {
+    try { window.localStorage.removeItem(LIVE_LS_KEY); } catch (e) { /* noop */ }
+  }
+
+  function liveMark(saved) {
+    if (saved) {
+      liveChipEl.textContent = '연결됨';
+      liveChipEl.className = 'kwlive-chip on';
+    } else {
+      liveChipEl.textContent = '미연결';
+      liveChipEl.className = 'kwlive-chip';
+    }
+  }
+
+  function liveSyncFields() {
+    var saved = liveSavedKeys();
+    if (saved) {
+      liveCustomerEl.value = saved.customerId;
+      liveApiKeyEl.value = saved.apiKey;
+      liveSecretEl.value = saved.secretKey;
+    }
+    liveMark(!!saved);
+  }
+
+  function liveOpen(open) {
+    if (open) liveEl.classList.add('open');
+    else liveEl.classList.remove('open');
+    liveToggleEl.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function liveShow(kind, msg, sub) {
+    liveMsgEl.className = 'kwlive-msg show ' + kind;
+    liveMsgEl.innerHTML = esc(msg) + (sub ? '<small>' + esc(sub) + '</small>' : '');
+  }
+
+  function liveClearMsg() {
+    liveMsgEl.className = 'kwlive-msg';
+    liveMsgEl.textContent = '';
+  }
+
+  function liveForm() {
+    return {
+      customerId: liveCustomerEl.value.replace(/[^0-9]/g, ''),
+      apiKey: liveApiKeyEl.value.trim(),
+      secretKey: liveSecretEl.value.trim()
+    };
+  }
+
+  function liveFieldError(f) {
+    if (!f.customerId) return 'CUSTOMER_ID 를 넣어 주세요. (숫자만)';
+    if (f.apiKey.length < 10) return 'API Key 를 넣어 주세요.';
+    if (f.secretKey.length < 10) return 'Secret Key 를 넣어 주세요.';
+    return '';
+  }
+
+  function liveCompClass(v) {
+    if (v === '낮음') return 'low';
+    if (v === '중간') return 'mid';
+    if (v === '높음') return 'high';
+    return '';
+  }
+
+  function liveTimeLabel(iso) {
+    var d = iso ? new Date(iso) : new Date();
+    if (isNaN(d.getTime())) d = new Date();
+    var hh = d.getHours();
+    var mm = d.getMinutes();
+    return (hh < 10 ? '0' + hh : hh) + ':' + (mm < 10 ? '0' + mm : mm) + ' 조회';
+  }
+
+  function liveRender(data) {
+    var rows = Array.isArray(data.rows) ? data.rows : [];
+    if (!rows.length) {
+      liveResultEl.hidden = true;
+      liveResultEl.innerHTML = '';
+      liveShow('info', '결과가 비어 있어요.', '씨앗 키워드를 바꿔 다시 조회해 보세요.');
+      return;
+    }
+    var seed = String(data.keyword || '').split(',')[0].replace(/\s+/g, '');
+    var body = rows.map(function (r) {
+      var kw = String(r.relKeyword || '');
+      var isSeed = seed && kw.replace(/\s+/g, '') === seed;
+      var depth = (r.plAvgDepth === null || r.plAvgDepth === undefined || !isFinite(r.plAvgDepth))
+        ? '-'
+        : Number(r.plAvgDepth).toFixed(1);
+      return '<tr' + (isSeed ? ' class="seed"' : '') + '>' +
+        '<th scope="row">' + esc(kw) +
+          (isSeed ? '<span class="kwlive-seed-tag">내 키워드</span>' : '') + '</th>' +
+        '<td>' + esc(r.monthlyPcQcCntLabel || '-') + '</td>' +
+        '<td>' + esc(r.monthlyMobileQcCntLabel || '-') + '</td>' +
+        '<td><b>' + Number(r.monthlyTotal || 0).toLocaleString('ko-KR') + '</b></td>' +
+        '<td><span class="kwlive-comp ' + liveCompClass(r.compIdx) + '">' + esc(r.compIdx || '-') + '</span></td>' +
+        '<td>' + depth + '</td>' +
+        '</tr>';
+    }).join('');
+
+    liveResultEl.innerHTML =
+      '<div class="kwlive-result-head">' +
+        '<span class="kwlive-src"><i aria-hidden="true"></i>네이버 검색광고 API 데이터</span>' +
+        '<span class="kwlive-when">' + esc(liveTimeLabel(data.fetchedAt)) + ' · 상위 ' + rows.length + '개</span>' +
+      '</div>' +
+      '<div class="kwlive-tablewrap"><table class="kwlive-table">' +
+        '<caption class="sr-only">네이버 검색광고 연관 키워드의 월간 검색량과 경쟁 정도</caption>' +
+        '<thead><tr>' +
+          '<th scope="col">키워드</th><th scope="col">PC</th><th scope="col">모바일</th>' +
+          '<th scope="col">합계</th><th scope="col">경쟁</th><th scope="col">노출</th>' +
+        '</tr></thead>' +
+        '<tbody>' + body + '</tbody>' +
+      '</table></div>' +
+      '<p class="kwlive-foot">검색량은 네이버가 집계한 <b>월간 검색수</b>예요. “&lt; 10” 은 10 미만이라는 뜻이고, ' +
+        '노출은 평균 노출 순위(작을수록 위)예요. 이 표는 <b>네이버 검색광고 API 가 준 값</b>이고, ' +
+        '위쪽 평가·추천은 이 도구가 계산한 값이에요.</p>';
+    liveResultEl.hidden = false;
+  }
+
+  function liveSeeds() {
+    return parseKeywords(kwInput.value).slice(0, 5).join(',');
+  }
+
+  function liveRun() {
+    if (liveBusy) return;
+
+    var seeds = liveSeeds();
+    if (!seeds) {
+      liveOpen(true);
+      liveShow('warn', '먼저 위쪽에 타겟 키워드를 넣어 주세요.');
+      if (kwInput) kwInput.focus();
+      return;
+    }
+
+    if (!WORKER_URL) {
+      liveOpen(true);
+      liveShow(
+        'info',
+        '실시간 조회 서버 연결 준비 중입니다',
+        '조회 서버(Cloudflare Worker) 주소가 아직 연결되지 않았어요. 그전까지는 위의 키워드 평가·니치 추천을 그대로 쓸 수 있어요.'
+      );
+      return;
+    }
+
+    var f = liveForm();
+    var bad = liveFieldError(f);
+    if (bad) {
+      liveOpen(true);
+      liveShow('warn', bad);
+      return;
+    }
+
+    livePersist(f);
+    liveMark(true);
+
+    liveBusy = true;
+    liveRunBtn.disabled = true;
+    var restore = liveRunBtn.innerHTML;
+    liveRunBtn.textContent = '조회 중…';
+    liveShow('info', '네이버에서 검색량을 가져오는 중이에요…');
+
+    var opts = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        customerId: f.customerId,
+        apiKey: f.apiKey,
+        secretKey: f.secretKey,
+        keyword: seeds
+      })
+    };
+    var timer = 0;
+    try {
+      var ctrl = new AbortController();
+      opts.signal = ctrl.signal;
+      timer = setTimeout(function () { ctrl.abort(); }, 15000);
+    } catch (e) { /* AbortController 없는 브라우저는 그냥 진행 */ }
+
+    function done() {
+      liveBusy = false;
+      liveRunBtn.disabled = false;
+      liveRunBtn.innerHTML = restore;
+      if (timer) clearTimeout(timer);
+    }
+
+    var url = WORKER_URL.replace(/\/+$/, '') + '/keywordstool';
+
+    fetch(url, opts)
+      .then(function (res) {
+        return res.json().catch(function () { return null; }).then(function (body) {
+          return { res: res, body: body };
+        });
+      })
+      .then(function (r) {
+        done();
+        if (r.res.ok && r.body && r.body.ok) {
+          liveClearMsg();
+          liveRender(r.body);
+          return;
+        }
+        var code = r.body && r.body.error ? r.body.error.code : '';
+        var msg = r.body && r.body.error ? r.body.error.message : '';
+        if (code === 'invalid_credentials') {
+          liveShow('err', '키를 확인해 주세요.',
+            'CUSTOMER_ID · API Key · Secret Key 중 하나가 맞지 않아요. 재발급했다면 세 값을 모두 새로 넣어 주세요.');
+        } else if (code === 'rate_limited') {
+          liveShow('warn', '요청이 너무 많아요.', '잠시 뒤에 다시 시도해 주세요.');
+        } else if (code === 'forbidden_origin') {
+          liveShow('err', '이 주소에서는 조회 서버를 쓸 수 없어요.', '조회 서버의 허용 출처 설정을 확인해 주세요.');
+        } else if (code === 'bad_keyword' || code === 'bad_customer_id' || code === 'bad_api_key' || code === 'bad_secret_key') {
+          liveShow('warn', msg || '입력값을 확인해 주세요.');
+        } else if (!r.body) {
+          liveShow('err', '응답을 읽지 못했어요.', '잠시 뒤 다시 시도해 주세요.');
+        } else {
+          liveShow('err', msg || '검색량을 가져오지 못했어요.', '잠시 뒤 다시 시도해 주세요.');
+        }
+      })
+      .catch(function (err) {
+        done();
+        if (err && err.name === 'AbortError') {
+          liveShow('warn', '시간이 너무 오래 걸려요.', '네트워크가 느리거나 네이버 API 가 응답하지 않아요. 잠시 뒤 다시 시도해 주세요.');
+        } else {
+          liveShow('err', '조회 서버에 연결하지 못했어요.', '주소가 맞는지, 서버가 켜져 있는지 확인해 주세요.');
+        }
+      });
+  }
+
+  if (liveToggleEl) {
+    liveToggleEl.addEventListener('click', function () {
+      liveOpen(!liveEl.classList.contains('open'));
+    });
+  }
+  if (liveSaveBtn) {
+    liveSaveBtn.addEventListener('click', function () {
+      var f = liveForm();
+      var bad = liveFieldError(f);
+      if (bad) { liveOpen(true); liveShow('warn', bad); return; }
+      if (!livePersist(f)) {
+        liveShow('err', '이 브라우저에는 저장하지 못했어요.',
+          '시크릿 모드 등 저장이 막힌 상태예요. 이번 조회에는 그대로 쓸 수 있지만, 창을 닫으면 사라집니다.');
+        return;
+      }
+      liveMark(true);
+      liveShow('ok', '이 브라우저에 저장했어요.', '다음에 이 사이트를 열면 자동으로 채워집니다.');
+    });
+  }
+  if (liveClearBtn) {
+    liveClearBtn.addEventListener('click', function () {
+      liveForget();
+      liveCustomerEl.value = '';
+      liveApiKeyEl.value = '';
+      liveSecretEl.value = '';
+      liveResultEl.hidden = true;
+      liveResultEl.innerHTML = '';
+      liveMark(false);
+      liveShow('info', '저장한 키를 지웠어요.', '이 브라우저에는 이제 남아 있지 않습니다.');
+    });
+  }
+  if (liveRunBtn) liveRunBtn.addEventListener('click', liveRun);
+
+  [liveCustomerEl, liveApiKeyEl, liveSecretEl].forEach(function (el) {
+    if (!el) return;
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); liveRun(); }
+    });
+  });
+
+  liveSyncFields();
 
   /* ============================================================
      13. 예상 체류시간 · 리텐션 점수
