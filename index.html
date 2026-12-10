@@ -2007,8 +2007,13 @@
       var inOpen = countOcc(openText, kw) > 0;
       var cnt = countOcc(body, kw);
       var per1000 = cnt / c.noSpace * 1000;
+      var kwWords = kw.trim().split(/\s+/).filter(Boolean).length;
       kwPts = (inTitle ? 8 : 0) + (inOpen ? 7 : 0);
-      if (per1000 >= 3 && per1000 <= 15) kwPts += 10;
+      if (kwWords >= 3) {
+        // 롱테일 키워드는 1~2회면 충분하고, 여러 번 반복하면 오히려 어색해진다
+        if (cnt >= 1 && per1000 <= 8) kwPts += 10;
+        else if (cnt >= 1) kwPts += 6;
+      } else if (per1000 >= 3 && per1000 <= 15) kwPts += 10;
       else if (per1000 > 0 && per1000 < 3) kwPts += 7;
       else if (per1000 > 15 && per1000 <= 20) kwPts += 5;
       else if (per1000 > 20) kwPts += 2;
@@ -2206,7 +2211,9 @@
       return;
     }
 
-    var chips = NICHE_SUFFIX.map(function (s) { return base + ' ' + s; });
+    var chips = NICHE_SUFFIX
+      .filter(function (s) { return base.indexOf(s) === -1; })
+      .map(function (s) { return base + ' ' + s; });
     if (kwxSel && chips.indexOf(kwxSel) === -1) kwxSel = '';
 
     chipsWrap.innerHTML = chips.map(function (t) {
@@ -2285,7 +2292,7 @@
     }
 
     update();
-    toast('제목과 첫 문단에 적용했어요', '되돌리기', undoLast);
+    toast('제목과 첫 문단에 적용했어요 · 본문에도 한두 번 더', '되돌리기', undoLast);
   }
 
   $('kwLab').addEventListener('click', function (e) {
