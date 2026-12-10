@@ -1103,7 +1103,14 @@
   .byok{ margin-top:16px; }
   .byok-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; }
   .byok-head .card-title{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-  .byok-cta{ margin:0; flex:0 0 auto; }
+  .byok-cta{
+    margin:0; flex:0 0 auto; width:auto; min-height:38px; padding:8px 12px;
+    background:#f2f7ff; color:#1b4b91; border:1px solid #d8e6ff;
+    box-shadow:none; border-radius:10px; font-size:12px; font-weight:800;
+    letter-spacing:-.01em;
+  }
+  .byok-cta:hover{ background:#e8f1ff; filter:none; }
+  .byok-cta:focus-visible{ outline:2px solid #1b4b91; outline-offset:2px; }
   .byok-help{ margin-top:12px; border:1px solid var(--line-soft); border-radius:11px; background:#fbfcfd; }
   .byok-help summary{
     cursor:pointer; list-style:none; padding:9px 12px;
@@ -1563,7 +1570,7 @@
           <span class="kwx-niche-title">니치(롱테일) 키워드 추천 — 하나만 골라 두세요</span>
           <span class="kwx-base" id="kwxBase">키워드를 넣으면 6개를 만들어 드려요</span>
         </div>
-        <div class="kwx-chips" id="kwxChips" role="radiogroup" aria-label="니치 키워드 선택"></div>
+        <div class="kwx-chips" id="kwxChips" role="group" aria-label="니치 키워드 선택"></div>
         <div class="kwx-preview" id="kwxPreview" hidden></div>
       </div>
 
