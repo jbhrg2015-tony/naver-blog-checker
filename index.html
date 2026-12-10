@@ -596,6 +596,212 @@
     text-decoration:underline; text-underline-offset:3px;
   }
 
+  /* ============================================================
+     v2 — 발행 적합도 · 키워드 평가 · 리텐션
+     ============================================================ */
+  .btn.primary{
+    background:var(--green); border-color:var(--green); color:#fff;
+  }
+  .btn.primary:hover{ background:var(--green-deep); border-color:var(--green-deep); color:#fff; }
+  .score-pill{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:11.5px; font-weight:800; color:var(--ink-2);
+    background:#f1f3f5; border:1px solid var(--line);
+    padding:5px 10px; border-radius:999px; white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .score-pill.g-S, .score-pill.g-A{ background:var(--green-weak); border-color:#c7f0d7; color:var(--green-ink); }
+  .score-pill.g-B{ background:var(--amber-weak); border-color:#f7e0b3; color:var(--amber-ink); }
+  .score-pill.g-C{ background:#ffefe4; border-color:#f8d8bf; color:#b24a04; }
+  .score-pill.g-D{ background:var(--red-weak); border-color:#f7ccd1; color:var(--red-ink); }
+
+  /* ---------- 적합도 게이지 ---------- */
+  .score-panel{ display:flex; gap:22px; align-items:center; flex-wrap:wrap; }
+  .score-gauge{ position:relative; width:136px; height:136px; flex:0 0 auto; }
+  .score-gauge svg{ display:block; width:100%; height:100%; transform:rotate(-90deg); }
+  .score-gauge circle{ fill:none; stroke-width:11; }
+  .score-gauge .track{ stroke:#eef1f4; }
+  .score-gauge .arc{
+    stroke:#03c75a; stroke-linecap:round;
+    stroke-dasharray:326.7; stroke-dashoffset:326.7;
+    transition:stroke-dashoffset .55s cubic-bezier(.2,.7,.3,1), stroke .3s;
+  }
+  .score-center{
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+  }
+  .score-center strong{
+    font-size:34px; font-weight:800; letter-spacing:-.045em; line-height:1;
+    font-variant-numeric:tabular-nums;
+  }
+  .score-center span{ font-size:11px; font-weight:700; color:var(--sub); margin-top:3px; }
+  .score-side{ flex:1 1 260px; min-width:0; }
+  .score-head{ display:flex; align-items:center; gap:11px; }
+  .grade-badge{
+    width:44px; height:44px; border-radius:13px; flex:0 0 auto;
+    display:grid; place-items:center;
+    font-size:19px; font-weight:800; letter-spacing:-.02em;
+    background:#eef2f6; color:#5b6673;
+  }
+  .grade-badge.g-S, .grade-badge.g-A{ background:var(--green-weak); color:var(--green-ink); }
+  .grade-badge.g-B{ background:var(--amber-weak); color:var(--amber-ink); }
+  .grade-badge.g-C{ background:#ffefe4; color:#b24a04; }
+  .grade-badge.g-D{ background:var(--red-weak); color:var(--red-ink); }
+  .score-headline{ margin:0; font-size:13px; font-weight:700; color:var(--ink-2); line-height:1.55; }
+  .score-bars{ list-style:none; margin:12px 0 0; padding:0; display:grid; gap:7px; }
+  .score-row{ display:grid; grid-template-columns:64px 1fr 50px; align-items:center; gap:9px; }
+  .score-row .lbl{ font-size:11.5px; font-weight:700; color:var(--ink-2); white-space:nowrap; }
+  .score-row .trk{ height:6px; border-radius:999px; background:#eef1f4; overflow:hidden; }
+  .score-row .trk span{ display:block; height:100%; width:0; border-radius:999px; background:#c3ccd6; transition:width .3s ease; }
+  .score-row .pts{ text-align:right; font-size:11px; font-weight:800; color:var(--sub); font-variant-numeric:tabular-nums; }
+  .score-row[data-tone="good"] .trk span{ background:linear-gradient(90deg,#05d96a,#03c75a); }
+  .score-row[data-tone="good"] .pts{ color:var(--green-ink); }
+  .score-row[data-tone="mid"] .trk span{ background:var(--amber); }
+  .score-row[data-tone="mid"] .pts{ color:var(--amber-ink); }
+  .score-row[data-tone="bad"] .trk span{ background:var(--red); }
+  .score-row[data-tone="bad"] .pts{ color:var(--red-ink); }
+
+  .score-flash{ display:grid; gap:6px; margin-top:14px; }
+  .score-flash p{
+    margin:0; display:flex; gap:7px; align-items:flex-start;
+    font-size:12.5px; line-height:1.6; padding:8px 11px; border-radius:10px;
+  }
+  .score-flash .up{ background:var(--green-weak); color:var(--green-ink); }
+  .score-flash .down{ background:#fdf3e6; color:var(--amber-ink); }
+  .score-flash .mk{ font-weight:900; flex:0 0 auto; }
+  .score-flash b{ font-weight:800; }
+  .score-note{
+    margin:15px 0 0; padding:11px 13px;
+    background:#f7f9fa; border-radius:11px;
+    font-size:11.5px; color:var(--sub); line-height:1.7;
+  }
+  .score-note b{ color:var(--ink-2); }
+
+  /* ---------- 키워드 평가 ---------- */
+  .kwx-eval{ display:grid; gap:9px; margin-top:13px; }
+  .kwx-empty{
+    margin:0; padding:16px 14px; text-align:center;
+    font-size:13px; color:var(--sub); line-height:1.7;
+    background:#fafbfc; border:1px dashed var(--line); border-radius:12px;
+  }
+  .kwx-row{ border:1px solid var(--line); border-radius:14px; padding:12px 14px; background:#fcfdfe; }
+  .kwx-row-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .kwx-name{
+    font-size:14.5px; font-weight:800; letter-spacing:-.02em;
+    word-break:break-all; line-height:1.4;
+  }
+  .kwx-tag{ flex:0 0 auto; font-size:11px; font-weight:800; padding:4px 9px; border-radius:999px; white-space:nowrap; }
+  .kwx-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-top:9px; }
+  .kwx-cell{ background:#fff; border:1px solid var(--line-soft); border-radius:10px; padding:7px 9px; min-width:0; }
+  .kwx-cell span{ display:block; font-size:10.5px; font-weight:700; color:var(--sub); }
+  .kwx-cell strong{ display:block; font-size:12.5px; font-weight:800; margin-top:1px; word-break:keep-all; }
+  .kwx-cell strong.ok{ color:var(--green-ink); }
+  .kwx-cell strong.no{ color:#a9b2bc; font-weight:700; }
+  .kwx-tip{ margin:8px 0 0; font-size:12px; color:var(--ink-2); line-height:1.6; }
+  .kwx-niche{ margin-top:16px; padding-top:15px; border-top:1px dashed var(--line); }
+  .kwx-niche-head{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .kwx-niche-title{ font-size:13.5px; font-weight:800; letter-spacing:-.02em; }
+  .kwx-base{ font-size:11.5px; color:var(--sub); font-weight:600; }
+  .kwx-chips{ margin-top:10px; }
+  .chip.niche{ border-color:#d8e6ff; background:#f5f9ff; color:#1b4b91; }
+  .chip.niche:hover{ background:#eaf3ff; border-color:#b9d2f7; }
+  .chip.niche[aria-pressed="true"]{ background:#1b4b91; border-color:#1b4b91; color:#fff; }
+  .kwx-preview{ margin-top:12px; border:1px solid #d8e6ff; background:#f7fbff; border-radius:14px; padding:13px 14px; }
+  .kwx-apply-kw{ font-size:12px; color:#3b5c8a; font-weight:700; line-height:1.6; }
+  .kwx-apply-kw b{ color:#12386e; word-break:break-all; }
+  .kwx-title-label{ display:block; margin-top:10px; font-size:10.5px; font-weight:800; color:#6b7f9c; letter-spacing:.02em; }
+  .kwx-title{
+    margin:3px 0 0; font-size:14.5px; font-weight:800; letter-spacing:-.02em;
+    line-height:1.45; color:var(--ink); word-break:keep-all;
+  }
+  .kwx-title-meta{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:4px; font-size:11px; color:var(--sub); font-weight:600; }
+  .kwx-title-meta b{ color:var(--ink-2); font-weight:800; }
+  .kwx-hook{ margin:9px 0 0; font-size:12px; color:var(--ink-2); line-height:1.65; }
+  .kwx-hook b{ color:var(--ink); font-weight:800; }
+  .kwx-actions{ display:flex; gap:7px; flex-wrap:wrap; margin-top:11px; }
+
+  /* ---------- 리텐션 ---------- */
+  .ret-top{ display:flex; gap:14px; flex-wrap:wrap; }
+  .ret-score{
+    flex:0 0 auto; min-width:170px;
+    background:linear-gradient(165deg,#f2fcf6,#fff);
+    border:1px solid #d9f2e3; border-radius:14px; padding:13px 16px 14px;
+  }
+  .ret-score-label{ display:block; font-size:11px; font-weight:800; color:var(--green-ink); letter-spacing:-.01em; }
+  .ret-score-num{ display:flex; align-items:baseline; gap:2px; margin-top:2px; }
+  .ret-score-num strong{ font-size:32px; font-weight:800; letter-spacing:-.045em; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .ret-score-num span{ font-size:11.5px; font-weight:700; color:var(--sub); }
+  .ret-badge{
+    display:inline-block; margin-top:6px; font-size:11.5px; font-weight:800;
+    padding:3px 9px; border-radius:999px; background:#eef2f6; color:#5b6673;
+  }
+  .ret-badge.b-good{ background:var(--green-weak); color:var(--green-ink); }
+  .ret-badge.b-mid{ background:var(--amber-weak); color:var(--amber-ink); }
+  .ret-badge.b-bad{ background:var(--red-weak); color:var(--red-ink); }
+  .ret-meta{ flex:1 1 210px; min-width:0; display:grid; align-content:center; }
+  .ret-meta-row{
+    display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+    padding:7px 0; border-bottom:1px dashed var(--line);
+    font-size:12.5px; color:var(--ink-2); font-weight:600;
+  }
+  .ret-meta-row:last-child{ border-bottom:0; }
+  .ret-meta-row strong{ font-size:13.5px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .ret-cats{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:14px; }
+  .ret-cat{ border:1px solid var(--line); border-radius:12px; padding:9px 10px; background:#fcfdfe; min-width:0; }
+  .ret-cat span{
+    display:block; font-size:10.5px; font-weight:700; color:var(--sub);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .ret-cat strong{ font-size:12.5px; font-weight:800; font-variant-numeric:tabular-nums; }
+  .ret-cat .mini{ height:4px; border-radius:999px; background:#eef1f4; overflow:hidden; margin-top:6px; }
+  .ret-cat .mini i{ display:block; height:100%; width:0; border-radius:999px; background:var(--green); transition:width .3s ease; }
+  .ret-cat[data-tone="mid"] .mini i{ background:var(--amber); }
+  .ret-cat[data-tone="bad"] .mini i{ background:var(--red); }
+  .ret-notes-head{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:18px 0 0; }
+  .ret-notes-head span{ font-size:13px; font-weight:800; letter-spacing:-.02em; }
+  .ret-notes-head em{ font-style:normal; font-size:11.5px; font-weight:700; color:var(--sub); }
+  .ret-notes{ list-style:none; margin:9px 0 0; padding:0; display:grid; gap:8px; }
+  .ret-note{
+    border:1px solid var(--line); border-left:3px solid var(--amber);
+    border-radius:10px; padding:10px 12px; background:#fffdf7;
+  }
+  .ret-note.ok{ border-left-color:var(--green); background:#f6fdf9; }
+  .ret-note-title{ font-size:12.5px; font-weight:800; color:var(--ink); letter-spacing:-.01em; }
+  .ret-note-body{ margin:3px 0 0; font-size:12px; color:var(--ink-2); line-height:1.6; }
+  .ret-note-snip{
+    margin:6px 0 0; font-size:11.5px; color:var(--sub); line-height:1.6;
+    background:#fff; border:1px dashed var(--line); border-radius:8px; padding:6px 8px;
+    word-break:keep-all; overflow-wrap:anywhere;
+  }
+  .ret-note-snip b{ color:var(--ink-2); font-weight:700; }
+  .ret-note-btn{
+    margin-top:7px; border:1px solid var(--line); background:#fff;
+    border-radius:8px; padding:4px 9px; min-height:26px;
+    font-size:11px; font-weight:700; color:var(--ink-2); cursor:pointer;
+  }
+  .ret-note-btn:hover{ background:#f7f8fa; }
+  .ret-note-btn:focus-visible{ outline:2px solid var(--green); outline-offset:2px; }
+  .ret-prompt{ margin-top:14px; border:1px solid var(--line); border-radius:12px; background:#fbfcfd; padding:12px; }
+  .ret-prompt p{ margin:0 0 8px; font-size:12px; color:var(--ink-2); line-height:1.6; }
+  .ret-prompt textarea{
+    width:100%; min-height:180px; border:1px solid var(--line); border-radius:10px;
+    padding:10px; font-size:12px; line-height:1.65; color:var(--ink-2);
+    background:#fff; resize:vertical;
+  }
+  .ret-prompt textarea:focus{ outline:none; border-color:var(--green); box-shadow:0 0 0 3px rgba(3,199,90,.13); }
+
+  @media (max-width: 760px){
+    .ret-cats{ grid-template-columns:repeat(2,1fr); }
+  }
+  @media (max-width: 640px){
+    .score-panel{ gap:14px; }
+    .score-gauge{ width:116px; height:116px; }
+    .score-center strong{ font-size:29px; }
+    .kwx-grid{ grid-template-columns:1fr 1fr; }
+    .ret-meta{ flex:1 1 100%; }
+    .ret-score{ flex:1 1 100%; }
+  }
+
   /* ---------- responsive ---------- */
   @media (max-width: 760px){
     .stats{ grid-template-columns:repeat(3,1fr); }
@@ -727,23 +933,151 @@
       </div>
     </section>
 
+    <!-- ============ 2. 글 발행 적합도 지수 (v2) ============ -->
+    <section class="card" id="seoScore" aria-labelledby="seoScoreTitle">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title" id="seoScoreTitle"><span class="num">2</span>글 발행 적합도 지수</h2>
+          <p class="card-desc">
+            <b>이 초안</b>이 네이버 블로그에서 읽히기 좋은 형태인지 채점했어요.
+            길이·키워드·구조·주의 단어·대가 표시를 공개된 일반 원칙으로 계산한 값이고,
+            <b>네이버 내부 지표(C-Rank·D.I.A.)를 읽는 건 아니에요.</b>
+          </p>
+        </div>
+        <div class="card-tools">
+          <span class="score-pill" id="scorePill">채점 대기</span>
+        </div>
+      </div>
+
+      <div class="score-panel">
+        <div class="score-gauge" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <circle class="track" cx="60" cy="60" r="52"></circle>
+            <circle class="arc" id="scoreArc" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="score-center">
+            <strong id="scoreNum">0</strong>
+            <span>/100</span>
+          </div>
+        </div>
+        <div class="score-side">
+          <div class="score-head">
+            <span class="grade-badge" id="scoreGrade">–</span>
+            <p class="score-headline" id="scoreHeadline">본문을 붙여넣으면 이 초안의 발행 적합도를 채점해요.</p>
+          </div>
+          <ul class="score-bars" id="scoreBars"></ul>
+        </div>
+      </div>
+
+      <div class="score-flash" id="scoreFlash"></div>
+      <p class="sr-only" id="scoreSr" aria-live="polite"></p>
+
+      <p class="score-note">
+        점수는 <b>절대 기준이 아니라 초안 점검용</b>이에요. 네이버 검색 노출은 계정 이력·주제 일관성·경쟁 문서에 따라 달라지고,
+        그 부분은 밖에서 알 수 없습니다. 여기서는 내가 직접 고칠 수 있는 것만 봐요.
+      </p>
+    </section>
+
+    <!-- ============ 3. 키워드 평가 & 니치 키워드 추천 (v2) ============ -->
+    <section class="card" id="kwLab" aria-labelledby="kwLabTitle">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title" id="kwLabTitle"><span class="num">3</span>키워드 평가 & 니치 키워드 추천</h2>
+          <p class="card-desc">
+            넣은 키워드가 <b>얼마나 구체적인지</b>, 제목·첫 문단·본문에 어떻게 쓰였는지 봐요.
+            아래 추천 칩을 누르면 제목과 첫 문단에 바로 적용할 수 있어요.
+          </p>
+        </div>
+        <div class="card-tools">
+          <span class="score-pill" id="kwPill">키워드 없음</span>
+        </div>
+      </div>
+
+      <label class="sr-only" for="kwInput">타겟 키워드</label>
+      <input class="kw-input" id="kwInput" type="text" autocomplete="off" spellcheck="false"
+             placeholder="예: 다이어트 도시락, 다이어트 도시락 추천" />
+      <p class="kw-warn" id="kwWarn" hidden>키워드는 최대 3개까지 반영됩니다.</p>
+
+      <div class="kwx-eval" id="kwxEval"></div>
+
+      <div class="kwx-niche">
+        <div class="kwx-niche-head">
+          <span class="kwx-niche-title">니치(롱테일) 키워드 추천</span>
+          <span class="kwx-base" id="kwxBase">키워드를 넣으면 6개를 만들어 드려요</span>
+        </div>
+        <div class="chips kwx-chips" id="kwxChips"></div>
+        <div class="kwx-preview" id="kwxPreview" hidden></div>
+      </div>
+    </section>
+
+    <!-- ============ 4. 예상 체류시간 · 리텐션 점수 (v2) ============ -->
+    <section class="card" id="retention" aria-labelledby="retTitle">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title" id="retTitle"><span class="num">4</span>예상 체류시간 · 리텐션 점수</h2>
+          <p class="card-desc">
+            첫 3줄 훅, 모바일 문단 길이, 소제목·사진 리듬, 마무리 CTA로 <b>끝까지 읽힐 가능성</b>을 추정해요.
+            고칠 곳은 문단 위치까지 짚어 드려요.
+          </p>
+        </div>
+        <div class="card-tools">
+          <button class="btn primary" type="button" id="btnRetFix">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4.5 13.2H11L10 22l8.5-11.2H12z"/></svg>
+            리텐션 개선 자동 다듬기
+          </button>
+          <button class="btn" type="button" id="btnPromptCopy">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M6.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1.5"/></svg>
+            AI 리라이팅 프롬프트 복사
+          </button>
+        </div>
+      </div>
+
+      <div class="ret-top">
+        <div class="ret-score">
+          <span class="ret-score-label">예상 리텐션 점수</span>
+          <span class="ret-score-num"><strong id="retNum">0</strong><span>/100</span></span>
+          <span class="ret-badge" id="retBadge">채점 대기</span>
+        </div>
+        <div class="ret-meta">
+          <div class="ret-meta-row"><span>예상 평균 체류시간</span><strong id="retDwell">–</strong></div>
+          <div class="ret-meta-row"><span>끝까지 읽을 가능성</span><strong id="retFinish">–</strong></div>
+          <div class="ret-meta-row"><span>참고 읽기 시간</span><strong id="retRead">–</strong></div>
+        </div>
+      </div>
+
+      <div class="ret-cats" id="retCats"></div>
+
+      <div class="ret-notes-head">
+        <span>고칠 곳</span>
+        <em id="retNoteCount">본문을 넣으면 짚어 드려요</em>
+      </div>
+      <ol class="ret-notes" id="retNotes"></ol>
+
+      <div class="ret-prompt" id="retPrompt" hidden>
+        <p><b>프롬프트를 복사했어요.</b> ChatGPT·Claude에 붙여넣으면 이 글을 다시 써 줍니다. 복사가 안 됐다면 아래에서 직접 선택해 복사하세요.</p>
+        <textarea id="promptText" readonly spellcheck="false"></textarea>
+      </div>
+
+      <p class="note">
+        <b>예상 체류시간은 추정치예요.</b> 네이버가 측정한 값이 아니라 글자수와 글 구조로 계산한 참고값입니다.
+        자동 다듬기는 문단을 나누고 <b>[사진]·[소제목]</b> 자리를 넣는 것까지 하고, 내용은 바꾸지 않아요.
+        넣은 자리 표시는 실제 사진·소제목으로 바꿔 주세요.
+      </p>
+    </section>
+
     <div class="grid-2">
 
-      <!-- ============ 2. 키워드 ============ -->
+      <!-- ============ 5. 키워드 반복 · 밀도 ============ -->
       <section class="card" aria-labelledby="kwTitle">
         <div class="card-head">
           <div>
-            <h2 class="card-title" id="kwTitle"><span class="num">2</span>타겟 키워드</h2>
-            <p class="card-desc">쉼표로 1~3개. 제목과 본문에 몇 번 나오는지 세어요.</p>
+            <h2 class="card-title" id="kwTitle"><span class="num">5</span>키워드 반복 · 밀도</h2>
+            <p class="card-desc">위 <b>3번</b>에서 넣은 키워드가 본문에 몇 번 나오는지 자세히 봐요.</p>
           </div>
         </div>
-        <label class="sr-only" for="kwInput">타겟 키워드</label>
-        <input class="kw-input" id="kwInput" type="text" autocomplete="off" spellcheck="false"
-               placeholder="예: 다이어트 도시락, 다이어트" />
         <div class="kw-list" id="kwList">
           <p class="empty">키워드를 넣으면 본문 반복 횟수와 밀도를 알려드려요.<br/>업체가 지정한 키워드가 있다면 그대로 적어보세요.</p>
         </div>
-        <p class="kw-warn" id="kwWarn" hidden>키워드는 최대 3개까지 반영됩니다.</p>
         <p class="kw-foot">
           네이버가 정한 횟수는 없어요. 실무에서는 본문 1,000자당 5~10회를 참고합니다.
           이 도구는 1,000자당 3회 미만을 <b>부족</b>, 15회 초과를 <b>과다</b>로 표시합니다.
@@ -751,11 +1085,11 @@
         </p>
       </section>
 
-      <!-- ============ 3. 주의 단어 ============ -->
+      <!-- ============ 6. 주의 단어 ============ -->
       <section class="card" aria-labelledby="riskTitle">
         <div class="card-head">
           <div>
-            <h2 class="card-title" id="riskTitle"><span class="num">3</span>주의 단어</h2>
+            <h2 class="card-title" id="riskTitle"><span class="num">6</span>주의 단어</h2>
             <p class="card-desc">스팸 필터·광고 심의에서 문제될 수 있는 표현을 미리 찾아요.</p>
           </div>
           <div class="card-tools">
@@ -810,7 +1144,7 @@
     </div>
 
     <!-- ============================================================
-         추천 카드 1 — 본문 도구 아래 (쿠팡 파트너스 상품 링크)
+         추천 카드 1 — 본문 도구 아래 (쿠팡 파트너스 상품 링크 · ID AF2045575)
          로지텍 무선 텐키리스 키보드 K380S · productId 7687816904
          링크를 바꿀 때는 partners.coupang.com > 링크 생성 > 상품 링크에서 새로 만든다.
          ============================================================ -->
@@ -893,7 +1227,7 @@
       </div>
 
       <!-- ============================================================
-           추천 카드 2 — 안내 콘텐츠 아래 (쿠팡 파트너스 상품 링크)
+           추천 카드 2 — 안내 콘텐츠 아래 (쿠팡 파트너스 상품 링크 · ID AF2045575)
            샤오미 LED 컴퓨터 모니터 조명 라이트 바 · productId 8633896466
            ============================================================ -->
       <aside class="pick flat" aria-label="모니터 조명 추천">
@@ -1366,11 +1700,12 @@
 
   function renderDisclosure(text) {
     var el = $('disclosure');
-    if (text.trim().length < 80) { el.hidden = true; return; }
+    if (text.trim().length < 80) { lastDisclosure = false; el.hidden = true; return; }
     el.hidden = false;
 
     var low = text.toLowerCase();
     var found = DISCLOSURE_WORDS.some(function (w) { return low.indexOf(w.toLowerCase()) !== -1; });
+    lastDisclosure = found;
 
     if (found) {
       el.className = 'disclosure ok';
@@ -1407,6 +1742,9 @@
     renderGoal(c.noSpace);
     renderKeywords(title, body, c.noSpace);
     renderRisk(title ? (body + '\n' + title) : body);
+    renderScoreV2(body, title, c);
+    renderKwLab(title, body, c);
+    renderRetention(body, c);
   }
 
   // 본문 길이에 맞춰 입력창 높이 조절 (화면 높이의 70%까지만)
@@ -1546,6 +1884,735 @@
   titleEl.addEventListener('input', scheduleUpdate);
   kwInput.addEventListener('input', scheduleUpdate);
   window.addEventListener('resize', autoGrow);
+
+  /* ============================================================
+     10. v2 공통 분석 도우미
+        - 문단·훅·모바일 가독성·구조·마무리를 한 번에 재는 함수들
+     ============================================================ */
+  var lastDisclosure = false;
+
+  function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
+  function toneOf(r) { return r >= .75 ? 'good' : r >= .45 ? 'mid' : 'bad'; }
+  function clip(s, n) {
+    var a = Array.from(String(s || ''));
+    return a.length > n ? a.slice(0, n).join('') + '…' : a.join('');
+  }
+  function scoreColor(t) {
+    return t >= 90 ? '#03c75a' : t >= 80 ? '#1faa63' : t >= 65 ? '#f59e0b' : t >= 50 ? '#f97316' : '#f04452';
+  }
+  function durFmt(sec) {
+    if (sec < 60) return sec + '초';
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + '분' + (s ? ' ' + s + '초' : '');
+  }
+
+  // 빈 줄로 나뉜 문단이 아니라, 줄바꿈으로 나뉜 "한 줄 = 한 문단" 기준
+  function paragraphsOf(text) {
+    var out = [];
+    if (!text) return out;
+    var re = /[^\n]+/g, m;
+    while ((m = re.exec(text))) {
+      var raw = m[0].replace(/\r/g, '');
+      var t = raw.trim();
+      if (!t) continue;
+      var start = m.index + raw.indexOf(t);
+      out.push({ text: t, start: start, end: start + t.length });
+    }
+    return out;
+  }
+
+  var CURIOSITY_WORDS = [
+    '솔직', '후회', '아쉬', '단점', '장점', '비교', '왜', '얼마', '진짜', '실패',
+    '꿀팁', '주의', '체크', '고민', '차이', '이유', '결론', '정리', '사실', '반전',
+    '꼭', '제대로', '비밀', '노하우', '궁금', '고르는', '쓰는 법', '사는 법', '실사용'
+  ];
+  var FLAT_OPEN = /^(안녕하세요|안녕하십니까|오늘은|이번 (글|포스팅|후기|리뷰)은|요즘|지금부터|저는|다들|반갑)/;
+
+  function analyzeHook(body) {
+    var ps = paragraphsOf(body);
+    var head = ps.slice(0, 3).map(function (p) { return p.text; }).join(' ');
+    if (!head) return { score: 0, signals: [], flat: false, first: '' };
+    var h = clip(head, 260);
+    var signals = [];
+    if (/\d/.test(h)) signals.push('숫자');
+    if (/[?？]/.test(h) || /(까요|나요|신가요|실까요|을까요|는지 궁금)/.test(h)) signals.push('질문');
+    if (CURIOSITY_WORDS.some(function (w) { return h.indexOf(w) !== -1; })) signals.push('궁금증');
+    var flat = FLAT_OPEN.test(h);
+    var score = signals.length >= 2 ? 30 : signals.length === 1 ? 22 : flat ? 8 : 14;
+    return { score: score, signals: signals, flat: flat, first: ps[0] ? ps[0].text : '' };
+  }
+
+  function analyzeMobile(ps) {
+    var walls = [];
+    ps.forEach(function (p, i) {
+      var len = Array.from(p.text).length;
+      var lines = Math.ceil(len / 30); // 모바일 한 줄 ≈ 30자
+      if (len > 140 || lines > 3) {
+        walls.push({ idx: i + 1, len: len, lines: lines, start: p.start, end: p.end, text: p.text });
+      }
+    });
+    var score = ps.length ? clamp(30 - walls.length * 6, 4, 30) : 0;
+    return { score: score, walls: walls };
+  }
+
+  function analyzeStructure(body, noSpace) {
+    var lines = body.split('\n');
+    var headings = 0, photos = 0;
+    for (var i = 0; i < lines.length; i++) {
+      var t = lines[i].trim();
+      if (!t) continue;
+      if (/^\[(사진|이미지|photo|img)\]/i.test(t) || /^(사진|이미지)$/.test(t)) { photos++; continue; }
+      if (/^\[소제목\]/.test(t) || /^#{1,3}\s/.test(t) || /^[■▍▶◆●★☆◇□▪]\s*/.test(t) ||
+          /^[0-9]{1,2}[.)]\s+/.test(t) || /^[①-⑳]/.test(t)) headings++;
+    }
+    var need = Math.max(1, Math.ceil(noSpace / 700));
+    return {
+      headings: headings, photos: photos, need: need,
+      hPart: Math.min(10, Math.round(10 * Math.min(1, headings / need))),
+      pPart: Math.min(10, Math.round(10 * Math.min(1, photos / need)))
+    };
+  }
+
+  var CTA_WORDS = ['정리', '요약', '결론', '마무리', '추천', '도움', '참고', '궁금', '댓글', '질문', '남겨', '저장', '공유', '구독', '이웃', '감사'];
+  function analyzeEnding(ps) {
+    if (!ps.length) return { score: 0, text: '' };
+    var last = ps.slice(-2).map(function (p) { return p.text; }).join(' ');
+    var has = CTA_WORDS.some(function (w) { return last.indexOf(w) !== -1; }) ||
+              /[?？]|(까요|나요|시나요|을까요)/.test(last);
+    return { score: has ? 20 : 9, text: ps[ps.length - 1].text };
+  }
+
+  /* ============================================================
+     11. 글 발행 적합도 지수 (0–100)
+        길이 25 · 키워드 25 · 구조 20 · 주의 단어 15 · 대가 표시 15
+     ============================================================ */
+  function computeScore(body, title, c) {
+    if (c.noSpace < 20) return null;
+
+    var kw = parseKeywords(kwInput.value)[0] || '';
+    var ps = paragraphsOf(body);
+
+    var lenPts, lenNote;
+    if (c.noSpace >= 1500) { lenPts = 25; lenNote = fmt(c.noSpace) + '자 · 충분'; }
+    else if (c.noSpace >= 1000) { lenPts = 22; lenNote = fmt(c.noSpace) + '자 · 충분'; }
+    else if (c.noSpace >= 700) { lenPts = 17; lenNote = fmt(c.noSpace) + '자 · 조금 짧음'; }
+    else if (c.noSpace >= 400) { lenPts = 11; lenNote = fmt(c.noSpace) + '자 · 짧음'; }
+    else if (c.noSpace >= 200) { lenPts = 6; lenNote = fmt(c.noSpace) + '자 · 많이 짧음'; }
+    else { lenPts = 2; lenNote = fmt(c.noSpace) + '자 · 초안 수준'; }
+
+    var kwPts = 0, kwNote = '키워드를 넣어 주세요';
+    if (kw) {
+      var inTitle = countOcc(title, kw) > 0;
+      var openText = ps.slice(0, 2).map(function (p) { return p.text; }).join(' ');
+      var inOpen = countOcc(openText, kw) > 0;
+      var cnt = countOcc(body, kw);
+      var per1000 = cnt / c.noSpace * 1000;
+      kwPts = (inTitle ? 8 : 0) + (inOpen ? 7 : 0);
+      if (per1000 >= 3 && per1000 <= 15) kwPts += 10;
+      else if (per1000 > 0 && per1000 < 3) kwPts += 7;
+      else if (per1000 > 15 && per1000 <= 20) kwPts += 5;
+      else if (per1000 > 20) kwPts += 2;
+      kwNote = kw + ' · 제목 ' + (inTitle ? 'O' : 'X') + ' · 본문 ' + fmt(cnt) + '회';
+    }
+
+    var st = analyzeStructure(body, c.noSpace);
+    var structPts = st.hPart + st.pPart;
+
+    var hits = lastMatches.length;
+    var spamHits = lastMatches.filter(function (m) { return m.group.id === 'spam'; }).length;
+    var riskPts = hits === 0 ? 15 : hits <= 2 ? 11 : hits <= 5 ? 7 : hits <= 10 ? 3 : 0;
+    var riskNote = hits ? '주의 단어 ' + hits + '회' : '주의 단어 없음';
+
+    var discPts, discNote;
+    if (lastDisclosure) { discPts = 15; discNote = '대가 표시 있음'; }
+    else if (spamHits > 0) { discPts = 0; discNote = '상업 표현 있는데 대가 표시 없음'; }
+    else if (c.noSpace >= 300) { discPts = 6; discNote = '대가 표시 없음 · 협찬 글이면 필요'; }
+    else { discPts = 9; discNote = '대가 표시 없음'; }
+
+    var total = lenPts + kwPts + structPts + riskPts + discPts;
+
+    var items = [
+      { k: '길이', pts: lenPts, max: 25, note: lenNote },
+      { k: '키워드', pts: kwPts, max: 25, note: kwNote },
+      { k: '구조', pts: structPts, max: 20, note: '소제목 ' + st.headings + ' · 사진 ' + st.photos },
+      { k: '주의 단어', pts: riskPts, max: 15, note: riskNote },
+      { k: '대가 표시', pts: discPts, max: 15, note: discNote }
+    ];
+    items.forEach(function (it) { it.tone = toneOf(it.pts / it.max); it.ratio = it.pts / it.max; });
+
+    var grade = total >= 90 ? 'S' : total >= 80 ? 'A' : total >= 65 ? 'B' : total >= 50 ? 'C' : 'D';
+    var headline =
+      grade === 'S' ? '발행 준비 거의 끝이에요. 구조와 키워드가 안정적입니다.' :
+      grade === 'A' ? '충분히 좋아요. 아래에서 한두 개만 다듬으면 S예요.' :
+      grade === 'B' ? '발행은 가능하지만 키워드·구조에서 점수를 잃었어요.' :
+      grade === 'C' ? '읽히기 어려운 부분이 있어요. 점수 낮은 항목부터 고쳐 보세요.' :
+                      '아직 초안에 가까워요. 길이와 구성을 먼저 채워 주세요.';
+
+    return { total: total, grade: grade, headline: headline, items: items };
+  }
+
+  function renderScoreV2(body, title, c) {
+    var res = computeScore(body, title, c);
+    var arc = $('scoreArc');
+    var num = $('scoreNum');
+    var gradeEl = $('scoreGrade');
+    var pill = $('scorePill');
+    var bars = $('scoreBars');
+    var flash = $('scoreFlash');
+    var headline = $('scoreHeadline');
+    var sr = $('scoreSr');
+
+    if (!res) {
+      num.textContent = '0';
+      arc.style.strokeDashoffset = '326.7';
+      arc.style.stroke = '#c3ccd6';
+      gradeEl.textContent = '–';
+      gradeEl.className = 'grade-badge';
+      pill.textContent = '채점 대기';
+      pill.className = 'score-pill';
+      headline.textContent = '본문을 붙여넣으면 이 초안의 발행 적합도를 채점해요.';
+      bars.innerHTML = [
+        ['길이', 25], ['키워드', 25], ['구조', 20], ['주의 단어', 15], ['대가 표시', 15]
+      ].map(function (x) {
+        return '<li class="score-row"><span class="lbl">' + x[0] + '</span>' +
+               '<span class="trk"><span style="width:0"></span></span>' +
+               '<span class="pts">–/' + x[1] + '</span></li>';
+      }).join('');
+      flash.innerHTML = '';
+      sr.textContent = '';
+      return;
+    }
+
+    num.textContent = String(res.total);
+    arc.style.strokeDashoffset = String(326.7 * (1 - res.total / 100));
+    arc.style.stroke = scoreColor(res.total);
+    gradeEl.textContent = res.grade;
+    gradeEl.className = 'grade-badge g-' + res.grade;
+    pill.textContent = res.grade + ' · ' + res.total + '점';
+    pill.className = 'score-pill g-' + res.grade;
+    headline.textContent = res.headline;
+
+    bars.innerHTML = res.items.map(function (it) {
+      return '<li class="score-row" data-tone="' + it.tone + '">' +
+               '<span class="lbl">' + it.k + '</span>' +
+               '<span class="trk"><span style="width:' + Math.round(it.ratio * 100) + '%"></span></span>' +
+               '<span class="pts">' + it.pts + '/' + it.max + '</span>' +
+             '</li>';
+    }).join('');
+
+    var boosts = res.items.filter(function (it) { return it.ratio >= .85; }).slice(0, 3);
+    var drags = res.items.filter(function (it) { return it.ratio < .6; });
+    if (!drags.length) {
+      var lowest = res.items.slice().sort(function (a, b) { return a.ratio - b.ratio; })[0];
+      if (lowest && lowest.pts < lowest.max) drags = [lowest];
+    }
+
+    var fhtml = '';
+    if (boosts.length) {
+      fhtml += '<p class="up"><span class="mk">▲</span><span>좋아요: ' +
+               esc(boosts.map(function (it) { return it.note; }).join(' · ')) + '</span></p>';
+    }
+    if (drags.length) {
+      fhtml += '<p class="down"><span class="mk">▼</span><span>보완: ' +
+               esc(drags.map(function (it) { return it.k + ' — ' + it.note; }).join(' · ')) + '</span></p>';
+    } else {
+      fhtml += '<p class="up"><span class="mk">✓</span><span>지금은 크게 손볼 곳이 없어요.</span></p>';
+    }
+    flash.innerHTML = fhtml;
+    sr.textContent = '이 초안의 발행 적합도 ' + res.total + '점, ' + res.grade + '등급.';
+  }
+
+  /* ============================================================
+     12. 키워드 평가 & 니치 키워드 추천
+     ============================================================ */
+  var NICHE_SUFFIX = ['내돈내산 솔직후기', '단점 비교', '가성비 추천', '실사용 2주', '초보 가이드', '구매 전 체크'];
+  var kwxSel = '';
+  var kwxTitleIdx = 0;
+
+  function kwSpecificity(kw) {
+    var words = kw.trim().split(/\s+/).filter(Boolean).length;
+    var chars = Array.from(kw.replace(/\s+/g, '')).length;
+    if (words >= 3 || chars >= 9) {
+      return { tag: '니치 · 롱테일', cls: 'badge-ok', tip: '경쟁이 덜한 구체 키워드예요. 이대로 쓰면 좋아요.' };
+    }
+    if (words === 2 || chars >= 5) {
+      return { tag: '중간', cls: 'badge-low', tip: '단어를 하나 더 붙이면 경쟁이 덜한 니치 키워드가 돼요.' };
+    }
+    return { tag: '광범위', cls: 'badge-high', tip: '한 단어 키워드는 경쟁이 치열해요. 아래 추천처럼 2~3단어로 늘려 보세요.' };
+  }
+
+  function titleCandidates(kw) {
+    return [
+      kw + ' | 2주 써보고 남은 것만 정리',
+      kw + ', 살까 말까? 장단점 한 번에',
+      kw + ' 고르기 전에 꼭 확인할 3가지'
+    ];
+  }
+  function hookLine(kw) {
+    return kw + ', 직접 써보고 2주 뒤에 남은 것만 적었습니다.';
+  }
+
+  function renderKwLab(title, body, c) {
+    var all = parseKeywords(kwInput.value);
+    var kws = all.slice(0, 3);
+    var evalWrap = $('kwxEval');
+    var pill = $('kwPill');
+    var ps = paragraphsOf(body);
+
+    if (!kws.length) {
+      pill.textContent = '키워드 없음';
+      pill.className = 'score-pill';
+      evalWrap.innerHTML = '<p class="kwx-empty">타겟 키워드를 넣으면 <b>구체성 · 제목 위치 · 본문 밀도</b>를 한 줄씩 평가해요.<br/>예: 다이어트 도시락 → 다이어트 도시락 추천</p>';
+    } else {
+      var spec = kwSpecificity(kws[0]);
+      pill.textContent = kws.length + '개 평가 · ' + spec.tag.split(' · ')[0];
+      pill.className = 'score-pill';
+      evalWrap.innerHTML = kws.map(function (kw) {
+        var s = kwSpecificity(kw);
+        var inTitle = countOcc(title, kw) > 0;
+        var openText = ps.slice(0, 2).map(function (p) { return p.text; }).join(' ');
+        var inOpen = countOcc(openText, kw) > 0;
+        var cnt = countOcc(body, kw);
+        var per1000 = c.noSpace ? cnt / c.noSpace * 1000 : 0;
+        var densTxt = cnt ? (Math.round(per1000 * 10) / 10) + '회' : '0회';
+        var densCls = cnt && per1000 <= 20 ? 'ok' : 'no';
+        var tip = s.tip;
+        if (!inTitle && cnt > 0) tip = '제목에 이 키워드가 없어요. 제목에 한 번 넣는 것만으로 검색 유입이 달라져요.';
+        return '<div class="kwx-row">' +
+                 '<div class="kwx-row-top">' +
+                   '<span class="kwx-name">' + esc(kw) + '</span>' +
+                   '<span class="kwx-tag ' + s.cls + '">' + s.tag + '</span>' +
+                 '</div>' +
+                 '<div class="kwx-grid">' +
+                   '<div class="kwx-cell"><span>제목</span><strong class="' + (inTitle ? 'ok' : 'no') + '">' + (inTitle ? '포함 ✓' : '없음') + '</strong></div>' +
+                   '<div class="kwx-cell"><span>첫 문단</span><strong class="' + (inOpen ? 'ok' : 'no') + '">' + (inOpen ? '포함 ✓' : '없음') + '</strong></div>' +
+                   '<div class="kwx-cell"><span>1,000자당</span><strong class="' + densCls + '">' + densTxt + ' <small>(' + fmt(cnt) + '회)</small></strong></div>' +
+                 '</div>' +
+                 '<p class="kwx-tip">' + esc(tip) + '</p>' +
+               '</div>';
+      }).join('');
+    }
+
+    var base = kws[0] || '';
+    var chipsWrap = $('kwxChips');
+    var preview = $('kwxPreview');
+    $('kwxBase').textContent = base ? '기준: ' + base : '키워드를 넣으면 6개를 만들어 드려요';
+
+    if (!base) {
+      kwxSel = '';
+      chipsWrap.innerHTML = '<p class="kwx-base">추천 패턴: 내돈내산 솔직후기 · 단점 비교 · 가성비 추천 · 실사용 2주 · 초보 가이드 · 구매 전 체크</p>';
+      preview.hidden = true;
+      preview.innerHTML = '';
+      return;
+    }
+
+    var chips = NICHE_SUFFIX.map(function (s) { return base + ' ' + s; });
+    if (kwxSel && chips.indexOf(kwxSel) === -1) kwxSel = '';
+
+    chipsWrap.innerHTML = chips.map(function (t) {
+      return '<button class="chip niche" type="button" data-chip="' + esc(t) + '" aria-pressed="' + (kwxSel === t ? 'true' : 'false') + '">' + esc(t) + '</button>';
+    }).join('');
+
+    renderNichePreview();
+  }
+
+  function renderNichePreview() {
+    var box = $('kwxPreview');
+    if (!kwxSel) {
+      box.hidden = true;
+      box.innerHTML = '';
+      return;
+    }
+    box.hidden = false;
+    var titles = titleCandidates(kwxSel);
+    var idx = kwxTitleIdx % titles.length;
+    var t = titles[idx];
+    var tlen = Array.from(t).length;
+    var hook = hookLine(kwxSel);
+
+    box.innerHTML =
+      '<p class="kwx-apply-kw">선택한 니치 키워드 <b>' + esc(kwxSel) + '</b> — 이 키워드로 제목과 첫 문단을 바꿔요.</p>' +
+      '<span class="kwx-title-label">추천 제목 ' + (idx + 1) + '/' + titles.length + '</span>' +
+      '<p class="kwx-title">' + esc(t) + '</p>' +
+      '<p class="kwx-title-meta"><span>제목 <b>' + tlen + '자</b></span><span>' +
+        (tlen <= 34 ? '네이버 목록에서 대부분 보여요' : '길어서 모바일에서 잘릴 수 있어요') +
+      '</span></p>' +
+      '<p class="kwx-hook">첫 문단 훅: <b>' + esc(hook) + '</b></p>' +
+      '<div class="kwx-actions">' +
+        '<button class="btn primary" type="button" data-act="apply">이 키워드로 제목·본문 적용</button>' +
+        '<button class="btn" type="button" data-act="next-title">다른 제목 보기</button>' +
+      '</div>';
+  }
+
+  var undoSnapshot = null;
+  function pushUndo() {
+    undoSnapshot = { t: titleEl.value, b: bodyEl.value, k: kwInput.value };
+  }
+  function undoLast() {
+    if (!undoSnapshot) return;
+    titleEl.value = undoSnapshot.t;
+    bodyEl.value = undoSnapshot.b;
+    kwInput.value = undoSnapshot.k;
+    undoSnapshot = null;
+    update();
+    toast('되돌렸어요');
+  }
+
+  function applyNiche() {
+    if (!kwxSel) return;
+    var kw = kwxSel;
+    var titles = titleCandidates(kw);
+    var t = titles[kwxTitleIdx % titles.length];
+
+    pushUndo();
+
+    // 1) 타겟 키워드: 첫 키워드를 니치 키워드로 교체 (나머지는 유지)
+    var list = parseKeywords(kwInput.value);
+    if (list.length) { list[0] = kw; kwInput.value = list.join(', '); }
+    else kwInput.value = kw;
+
+    // 2) 제목 교체
+    titleEl.value = t;
+
+    // 3) 첫 문단 훅: 이미 키워드가 첫 문단에 없을 때만
+    var body = bodyEl.value;
+    var ps = paragraphsOf(body);
+    var first = ps.length ? ps[0].text : '';
+    if (!first || countOcc(first, kw) === 0) {
+      var hook = hookLine(kw);
+      body = hook + (body.trim() ? '\n\n' + body.replace(/^\n+/, '') : '');
+      bodyEl.value = body;
+    }
+
+    update();
+    toast('제목과 첫 문단에 적용했어요', '되돌리기', undoLast);
+  }
+
+  $('kwLab').addEventListener('click', function (e) {
+    var chip = e.target.closest ? e.target.closest('[data-chip]') : null;
+    if (chip) {
+      var v = chip.getAttribute('data-chip');
+      kwxSel = (kwxSel === v) ? '' : v;
+      kwxTitleIdx = 0;
+      renderKwLab(titleEl.value, bodyEl.value, countText(bodyEl.value));
+      return;
+    }
+    var act = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!act) return;
+    var a = act.getAttribute('data-act');
+    if (a === 'next-title') {
+      kwxTitleIdx = (kwxTitleIdx + 1) % titleCandidates(kwxSel).length;
+      renderNichePreview();
+    } else if (a === 'apply') {
+      applyNiche();
+    }
+  });
+
+  /* ============================================================
+     13. 예상 체류시간 · 리텐션 점수
+        훅 30 · 모바일 가독성 30 · 소제목/사진 20 · 마무리 20
+     ============================================================ */
+  function computeRetention(body, c) {
+    if (c.noSpace < 20) return null;
+    var ps = paragraphsOf(body);
+    var hook = analyzeHook(body);
+    var mob = analyzeMobile(ps);
+    var st = analyzeStructure(body, c.noSpace);
+    var end = analyzeEnding(ps);
+    var total = clamp(hook.score + mob.score + st.hPart + st.pPart + end.score, 0, 100);
+
+    var readSec = c.total / 500 * 60;
+    var factor = .3 + total / 100 * .5;
+    var dwell = Math.max(1, Math.round(readSec * factor));
+    var finish = Math.round(Math.min(95, 15 + total * .75));
+
+    return { total: total, hook: hook, mob: mob, st: st, end: end, dwell: dwell, finish: finish, ps: ps };
+  }
+
+  function retBadgeOf(t) {
+    if (t >= 85) return { txt: '매우 좋음', cls: 'b-good' };
+    if (t >= 70) return { txt: '좋음', cls: 'b-good' };
+    if (t >= 55) return { txt: '보통', cls: 'b-mid' };
+    if (t >= 40) return { txt: '아쉬움', cls: 'b-bad' };
+    return { txt: '위험', cls: 'b-bad' };
+  }
+
+  function catHtml(label, pts, max) {
+    var r = max ? pts / max : 0;
+    return '<div class="ret-cat" data-tone="' + toneOf(r) + '"><span>' + label + '</span>' +
+           '<strong>' + pts + '/' + max + '</strong>' +
+           '<div class="mini"><i style="width:' + Math.round(r * 100) + '%"></i></div></div>';
+  }
+
+  function renderRetention(body, c) {
+    var res = computeRetention(body, c);
+    var numEl = $('retNum');
+    var badge = $('retBadge');
+    var notesEl = $('retNotes');
+    var countEl = $('retNoteCount');
+    var catsEl = $('retCats');
+
+    if (!res) {
+      numEl.textContent = '0';
+      badge.textContent = '채점 대기';
+      badge.className = 'ret-badge';
+      $('retDwell').textContent = '–';
+      $('retFinish').textContent = '–';
+      $('retRead').textContent = '–';
+      catsEl.innerHTML = '';
+      countEl.textContent = '본문을 넣으면 짚어 드려요';
+      notesEl.innerHTML = '<li class="ret-note ok"><div class="ret-note-title">아직 채점할 글이 없어요</div>' +
+        '<p class="ret-note-body">본문을 붙여넣으면 첫 3줄 훅부터 마무리까지 어디를 고칠지 알려드려요.</p></li>';
+      return;
+    }
+
+    var b = retBadgeOf(res.total);
+    numEl.textContent = String(res.total);
+    badge.textContent = b.txt;
+    badge.className = 'ret-badge ' + b.cls;
+    $('retDwell').textContent = '약 ' + durFmt(res.dwell);
+    $('retFinish').textContent = '약 ' + res.finish + '%';
+    $('retRead').textContent = readLabel(c.total);
+
+    catsEl.innerHTML =
+      catHtml('첫 3줄 훅', res.hook.score, 30) +
+      catHtml('모바일 가독성', res.mob.score, 30) +
+      catHtml('소제목·사진 리듬', res.st.hPart + res.st.pPart, 20) +
+      catHtml('마무리 CTA', res.end.score, 20);
+
+    // ---- 고칠 곳 모으기 ----
+    var notes = [];
+
+    if (res.hook.score < 22) {
+      notes.push({
+        title: '첫 3줄 훅이 약해요',
+        body: res.hook.flat
+          ? '인사말·설명으로 시작하면 첫 화면에서 이탈하기 쉬워요. 숫자·질문·궁금증 중 하나로 시작해 보세요.'
+          : '첫 3줄에 숫자나 질문, 궁금증을 하나 넣으면 계속 읽을 이유가 생겨요.',
+        snippet: '현재 첫 줄: ' + clip(res.hook.first, 70),
+        start: res.ps[0] ? res.ps[0].start : null,
+        len: 0
+      });
+    }
+
+    res.mob.walls.slice(0, 3).forEach(function (w) {
+      notes.push({
+        title: '문단 ' + w.idx + ' · ' + fmt(w.len) + '자 (모바일 약 ' + w.lines + '줄)',
+        body: '한 문단이 길면 모바일에서 벽처럼 보여요. 2~3줄(100자 안팎)로 끊어 주세요.',
+        snippet: clip(w.text, 80),
+        start: w.start,
+        len: w.end - w.start
+      });
+    });
+
+    if (res.st.headings === 0) {
+      notes.push({
+        title: '소제목이 없어요',
+        body: '[소제목]을 ' + res.st.need + '개 이상 넣으면 읽는 리듬이 생겨요. 400~600자마다 하나면 충분합니다.'
+      });
+    }
+    if (res.st.photos === 0) {
+      notes.push({
+        title: '사진 자리가 없어요',
+        body: '[사진] 위치를 2~3곳 표시해 두면 글이 덜 빽빽해 보여요. 자동 다듬기로도 넣을 수 있어요.'
+      });
+    }
+    if (res.end.score < 20) {
+      var lastP = res.ps[res.ps.length - 1];
+      notes.push({
+        title: '마무리가 뚝 끊겨요',
+        body: '마지막에 2~3줄 정리 + 질문 한 줄(《궁금한 점은 댓글로》)이 있으면 완독률이 올라가요.',
+        snippet: '현재 마지막 줄: ' + clip(res.end.text, 70),
+        start: lastP ? lastP.start : null,
+        len: 0
+      });
+    }
+
+    countEl.textContent = notes.length ? notes.length + '곳' : '걸리는 곳 없음';
+
+    if (!notes.length) {
+      notesEl.innerHTML = '<li class="ret-note ok"><div class="ret-note-title">지금 구조는 좋아요 ✓</div>' +
+        '<p class="ret-note-body">훅·문단 길이·소제목·마무리에서 크게 걸리는 곳이 없어요. 이대로 발행해도 좋습니다.</p></li>';
+      return;
+    }
+
+    notesEl.innerHTML = notes.map(function (n) {
+      return '<li class="ret-note">' +
+        '<div class="ret-note-title">' + esc(n.title) + '</div>' +
+        '<p class="ret-note-body">' + n.body + '</p>' +
+        (n.snippet ? '<p class="ret-note-snip"><b>본문</b> ' + esc(n.snippet) + '</p>' : '') +
+        (typeof n.start === 'number'
+          ? '<button class="ret-note-btn" type="button" data-start="' + n.start + '" data-len="' + (n.len || 0) + '">본문에서 보기</button>'
+          : '') +
+      '</li>';
+    }).join('');
+  }
+
+  // 고칠 곳 → 본문에서 해당 위치 선택
+  $('retNotes').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-start]') : null;
+    if (!btn) return;
+    var s = parseInt(btn.getAttribute('data-start'), 10);
+    var l = parseInt(btn.getAttribute('data-len'), 10) || 0;
+    if (isNaN(s)) return;
+    bodyEl.focus();
+    try { bodyEl.setSelectionRange(s, s + l); } catch (err) {}
+    toast('본문에서 해당 위치를 선택했어요');
+  });
+
+  /* ============================================================
+     14. 리텐션 개선 자동 다듬기
+        - 긴 문단을 2~3줄 단위로 나누고, [사진]·[소제목] 자리와 훅을 넣는다
+     ============================================================ */
+  function splitSentences(t) {
+    var out = [], buf = '';
+    for (var i = 0; i < t.length; i++) {
+      var ch = t[i];
+      buf += ch;
+      if ((ch === '.' || ch === '!' || ch === '?') && (i + 1 >= t.length || t[i + 1] === ' ')) {
+        if (buf.trim()) out.push(buf.trim());
+        buf = '';
+      }
+    }
+    if (buf.trim()) out.push(buf.trim());
+    return out;
+  }
+
+  function chunkParagraph(t, max) {
+    var sents = splitSentences(t);
+    var chunks = [], buf = '';
+    sents.forEach(function (s) {
+      if (!buf) { buf = s; return; }
+      if ((buf + ' ' + s).length <= max) buf += ' ' + s;
+      else { chunks.push(buf); buf = s; }
+    });
+    if (buf) chunks.push(buf);
+
+    var out = [];
+    chunks.forEach(function (c) {
+      var s = c;
+      while (s.length > max * 1.5) {
+        var cut = s.lastIndexOf(' ', max);
+        if (cut < max * 0.5) cut = max;
+        out.push(s.slice(0, cut).trim());
+        s = s.slice(cut).trim();
+      }
+      if (s) out.push(s);
+    });
+    return out.filter(Boolean);
+  }
+
+  function polishBody(body, c) {
+    var ps = paragraphsOf(body);
+    if (!ps.length) return body;
+    var kw = parseKeywords(kwInput.value)[0] || '';
+
+    var blocks = [];
+    ps.forEach(function (p) {
+      var len = Array.from(p.text).length;
+      if (len > 140 || Math.ceil(len / 30) > 3) {
+        chunkParagraph(p.text, 100).forEach(function (ch) { blocks.push(ch); });
+      } else {
+        blocks.push(p.text);
+      }
+    });
+
+    var joined = blocks.join('\n\n');
+    var hasPhoto = /\[(사진|이미지)\]|^(사진|이미지)$/m.test(joined);
+    var hasHead = /^\[소제목\]|^#{1,3}\s/m.test(joined);
+
+    // 1) 훅이 약하면 한 줄 보강
+    var hook = analyzeHook(body);
+    if (hook.score < 22) {
+      var h = kw
+        ? kw + ', 직접 써보고 2주 뒤에 남은 것만 적었습니다.'
+        : '결론부터 말하면, 써보고 남는 건 딱 두 가지였습니다.';
+      blocks.unshift(h);
+    }
+
+    // 2) 사진 자리 (첫 문단 뒤)
+    if (!hasPhoto) {
+      var pi = Math.min(2, blocks.length - 1);
+      if (pi >= 0) blocks.splice(pi + 1, 0, '[사진]');
+    }
+
+    // 3) 소제목 자리 (중간)
+    if (!hasHead) {
+      var hi = Math.round(blocks.length * .45);
+      hi = clamp(hi, 1, Math.max(1, blocks.length - 1));
+      blocks.splice(hi, 0, '[소제목]');
+    }
+
+    return blocks.join('\n\n');
+  }
+
+  $('btnRetFix').addEventListener('click', function () {
+    var body = bodyEl.value;
+    if (!body.trim()) { toast('먼저 본문을 붙여넣어 주세요'); return; }
+    var c = countText(body);
+    pushUndo();
+    bodyEl.value = polishBody(body, c);
+    update();
+    bodyEl.focus();
+    toast('문단을 나누고 [사진]·[소제목] 자리를 넣었어요', '되돌리기', undoLast);
+  });
+
+  /* ============================================================
+     15. AI 리라이팅 프롬프트 (₩0 — ChatGPT/Claude에 붙여넣기용)
+     ============================================================ */
+  function buildPrompt() {
+    var title = titleEl.value.trim();
+    var kws = parseKeywords(kwInput.value);
+    var base = kws[0] || '';
+    var risk = [];
+    lastMatches.forEach(function (m) {
+      if (risk.indexOf(m.term.label) === -1) risk.push(m.term.label);
+    });
+
+    var lines = [];
+    lines.push('아래 초안을 네이버 블로그에서 처음부터 끝까지 읽히는 글로 다시 써 주세요.');
+    lines.push('');
+    lines.push('[역할] 한국어 네이버 블로그 에디터. 직접 겪은 일처럼, 과장 없이 씁니다.');
+    lines.push('[타겟 키워드] ' + (kws.length ? kws.join(', ') : '없음'));
+    if (base) lines.push('[추천 니치 키워드] ' + (kwxSel || base + ' 내돈내산 솔직후기'));
+    lines.push('[현재 제목] ' + (title || '없음'));
+    lines.push('');
+    lines.push('[목표]');
+    lines.push('1. 첫 3줄 안에 숫자·질문·궁금증 중 하나로 훅을 만든다.');
+    lines.push('2. 한 문단은 모바일에서 2~3줄(공백 포함 100자 이내)로 끊는다.');
+    lines.push('3. 400~600자마다 [소제목]과 [사진] 위치를 넣고, 사진 설명은 한 줄로 적는다.');
+    lines.push('4. 타겟 키워드를 본문 1,000자당 5~10회, 어색하지 않게 넣는다.');
+    lines.push('5. 마지막은 3줄 정리 + 질문 한 줄(댓글 유도)로 끝낸다.');
+    lines.push('6. 가격·기간·수치 같은 사실은 바꾸지 않는다. 최상급·효능 단정·구매 재촉 표현은 쓰지 않는다.');
+    lines.push('7. 협찬·대가 표시 문구는 그대로 유지한다.');
+    if (risk.length) lines.push('8. 아래 표현은 다른 말로 바꾼다: ' + risk.slice(0, 15).join(', '));
+    lines.push('');
+    lines.push('[초안]');
+    lines.push(bodyEl.value);
+    return lines.join('\n');
+  }
+
+  $('btnPromptCopy').addEventListener('click', function () {
+    if (!bodyEl.value.trim()) { toast('먼저 본문을 붙여넣어 주세요'); return; }
+    var p = buildPrompt();
+    var box = $('retPrompt');
+    var ta = $('promptText');
+    ta.value = p;
+    box.hidden = false;
+
+    function done() { toast('프롬프트를 복사했어요 — ChatGPT·Claude에 붙여넣으세요'); }
+    function fallback() {
+      ta.focus();
+      ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch (e) { toast('복사가 안 됐어요. 아래 상자에서 직접 복사해 주세요'); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(p).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  });
 
   // 시작
   update();
