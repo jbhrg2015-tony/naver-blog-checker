@@ -798,6 +798,7 @@
     .score-gauge{ width:116px; height:116px; }
     .score-center strong{ font-size:29px; }
     .kwx-grid{ grid-template-columns:1fr 1fr; }
+    .kwx-grid .kwx-cell:last-child{ grid-column:1 / -1; }
     .ret-meta{ flex:1 1 100%; }
     .ret-score{ flex:1 1 100%; }
   }
@@ -2138,7 +2139,7 @@
     var words = kw.trim().split(/\s+/).filter(Boolean).length;
     var chars = Array.from(kw.replace(/\s+/g, '')).length;
     if (words >= 3 || chars >= 9) {
-      return { tag: '니치 · 롱테일', cls: 'badge-ok', tip: '경쟁이 덜한 구체 키워드예요. 이대로 쓰면 좋아요.' };
+      return { tag: '니치 · 롱테일', cls: 'badge-ok', tip: '경쟁이 덜한 구체 키워드예요.' };
     }
     if (words === 2 || chars >= 5) {
       return { tag: '중간', cls: 'badge-low', tip: '단어를 하나 더 붙이면 경쟁이 덜한 니치 키워드가 돼요.' };
