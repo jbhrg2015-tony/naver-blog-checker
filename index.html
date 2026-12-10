@@ -3558,7 +3558,13 @@
   function runLookup() {
     if (liveBusy) return;
 
-    var seeds = parseKeywords(kwInput.value).slice(0, 5).join(',');
+    // 네이버 검색광고 API 는 hintKeywords 에 공백이 들어가면 400 을 돌려준다.
+    // 씨앗 키워드의 공백을 빼고 보낸다("다이어트 도시락" → "다이어트도시락").
+    var seeds = parseKeywords(kwInput.value)
+      .map(function (k) { return k.replace(/\s+/g, ''); })
+      .filter(Boolean)
+      .slice(0, 5)
+      .join(',');
     if (!seeds) {
       lookupShow('warn', '먼저 위쪽에 타겟 키워드를 넣어 주세요.');
       kwInput.focus();
