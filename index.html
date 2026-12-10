@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#03c75a" />
 
-<title>네이버 블로그 글자수 세기 · 키워드 반복 · 주의단어 체커 (무료)</title>
-<meta name="description" content="네이버 블로그 글을 붙여넣으면 공백 포함·제외 글자수, 200자 원고지 매수, 단어 수, 읽기 시간, 타겟 키워드 반복과 밀도, 주의 단어를 실시간으로 확인합니다. 체험단 800·1,000·1,500자 기준 체크까지. 설치·로그인 없이 무료." />
+<title>블로그 체커 — 네이버 블로그 글 링크로 발행 전 점검 (무료)</title>
+<meta name="description" content="네이버 블로그 글 링크를 붙여넣으면 글자수·발행 적합도·키워드·예상 체류시간·주의 단어 46종을 한 번에 점검합니다. 고칠 곳을 체크하면 새 초안까지 만들어 드려요. 설치·로그인 없이 무료." />
 <meta name="robots" content="index,follow" />
 <meta name="author" content="블로그 체커" />
 
@@ -18,8 +18,8 @@
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="블로그 체커" />
-<meta property="og:title" content="네이버 블로그 글자수 세기 · 키워드 반복 · 주의단어 체커" />
-<meta property="og:description" content="붙여넣기만 하면 글자수(공백 포함·제외), 원고지 매수, 키워드 반복·밀도, 주의 단어를 실시간으로 점검합니다. 체험단 800·1,000·1,500자 기준까지 무료." />
+<meta property="og:title" content="블로그 체커 — 네이버 블로그 글 링크로 발행 전 점검" />
+<meta property="og:description" content="글 링크만 붙여넣으면 글자수·발행 적합도·키워드·체류시간·주의 단어를 한 번에. 체크한 개선안으로 새 초안까지. 무료, 설치 없음." />
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:url" content="https://jbhrg2015-tony.github.io/naver-blog-checker/" />
 <!-- 대표 이미지(1200×630)를 올린 뒤 주석을 해제하세요.
@@ -28,8 +28,8 @@
 <meta property="og:image:height" content="630" />
 -->
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="네이버 블로그 글자수 세기 · 키워드 · 주의단어 체커" />
-<meta name="twitter:description" content="글자수·키워드 반복·주의 단어를 붙여넣기만 하면 실시간 점검. 무료, 설치 없음." />
+<meta name="twitter:title" content="블로그 체커 — 네이버 블로그 발행 전 점검" />
+<meta name="twitter:description" content="글 링크만 붙여넣으면 발행 적합도·키워드·체류시간·주의 단어를 한 번에 점검. 무료, 설치 없음." />
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2303c75a'/%3E%3Cpath d='M18 33.5l9.2 9.2L46 23.5' fill='none' stroke='white' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 
@@ -49,13 +49,22 @@
   "@graph": [
     {
       "@type": "WebApplication",
-      "name": "네이버 블로그 글자수 · 키워드 · 주의단어 체커",
+      "name": "블로그 체커 — 네이버 블로그 발행 전 점검",
       "url": "https://jbhrg2015-tony.github.io/naver-blog-checker/",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "All",
       "inLanguage": "ko",
       "browserRequirements": "자바스크립트가 켜진 최신 브라우저",
-      "description": "네이버 블로그 글의 공백 포함·제외 글자수, 원고지 매수, 키워드 반복과 밀도, 주의 단어를 브라우저에서 실시간으로 점검하는 무료 도구입니다.",
+      "description": "네이버 블로그 글 링크를 붙여넣으면 글자수, 발행 적합도 점수, 키워드 평가와 니치 키워드 추천, 예상 체류시간, 주의 단어 46종을 브라우저에서 점검하고, 고른 개선안으로 새 초안을 만들어 주는 무료 도구입니다.",
+      "featureList": [
+        "네이버 블로그 글 링크로 본문 불러오기",
+        "글자수·원고지 매수·읽기 시간 계산",
+        "발행 적합도 지수 채점",
+        "키워드 평가와 니치 키워드 추천",
+        "예상 체류시간·리텐션 점수와 개선 제안",
+        "선택한 제안을 반영한 새 초안 생성",
+        "주의 단어 46종 검사"
+      ],
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
     },
     {
@@ -63,8 +72,13 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "블로그 글 링크만 넣으면 분석되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. blog.naver.com 이나 m.blog.naver.com 글 주소를 붙여넣고 '불러와서 분석하기'를 누르면 제목과 본문을 읽어 바로 점검합니다. 비공개·이웃공개 글은 불러올 수 없어서, 그때는 본문을 복사해 붙여넣으면 됩니다." }
+        },
+        {
+          "@type": "Question",
           "name": "입력한 글이 서버로 전송되나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 글자수 계산과 단어 검사는 모두 지금 쓰고 있는 브라우저 안에서만 이루어집니다. 서버도, 데이터베이스도 없고 입력한 내용은 어디에도 저장되지 않습니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "글자수 계산과 단어 검사는 모두 브라우저 안에서만 이루어집니다. 링크로 불러오기를 쓸 때만 조회 서버가 네이버 블로그의 공개 글을 대신 읽어 제목·본문 텍스트를 돌려주고, 그 내용을 서버에 저장하지는 않습니다." }
         },
         {
           "@type": "Question",
@@ -79,7 +93,7 @@
         {
           "@type": "Question",
           "name": "체험단 글자수는 공백 포함인가요, 제외인가요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "업체마다 다르지만 '공백 제외 1,000자 이상'처럼 공백을 빼고 세는 경우가 많습니다. 이 도구는 두 가지를 함께 보여주고, 800·1,000·1,500자 목표를 골라 진행률을 볼 수 있습니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "업체마다 다르지만 '공백 제외 1,000자 이상'처럼 공백을 빼고 세는 경우가 많습니다. 이 도구는 두 가지를 함께 보여주고, 800·1,000·1,500·2,000자 목표를 골라 진행률을 볼 수 있습니다." }
         }
       ]
     }
@@ -998,10 +1012,286 @@
   @media (prefers-reduced-motion: reduce){
     *{ animation-duration:.001ms !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
   }
+
+
+  /* ============================================================
+     v3 추가분 — 링크 입력 / 깨끗한 첫 화면 / 펼쳐지는 결과
+     ============================================================ */
+
+  /* ---------- 첫 화면 hero (조금 더 낮게) ---------- */
+  .hero.compact{ padding:34px 0 6px; }
+  .hero.compact h1{ font-size:clamp(28px,4.6vw,40px); }
+  .hero.compact .lead{ margin-top:10px; font-size:15px; }
+
+  /* ---------- 시작 카드 (링크 입력) ---------- */
+  .start{ margin-top:22px; }
+  .url-label{
+    display:block; font-size:13.5px; font-weight:800; letter-spacing:-.01em;
+    color:var(--ink); margin-bottom:8px;
+  }
+  .url-row{ display:flex; gap:8px; align-items:stretch; }
+  .url-input{
+    flex:1 1 auto; min-width:0; min-height:52px;
+    border:1.5px solid #d7dde3; border-radius:13px; background:#fff;
+    padding:12px 14px; font-size:14.5px; color:var(--ink);
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .url-input::placeholder{ color:#a9b2bc; font-size:13.5px; }
+  .url-input:focus{
+    outline:none; border-color:var(--green);
+    box-shadow:0 0 0 3px rgba(3,199,90,.13);
+  }
+  .url-go{
+    flex:0 0 auto; min-height:52px; padding:0 18px;
+    font-size:14px; font-weight:800; white-space:nowrap;
+  }
+  .url-hint{ margin:8px 2px 0; font-size:11.5px; color:var(--sub); line-height:1.6; }
+  .url-msg{
+    margin-top:10px; padding:10px 12px; border-radius:11px;
+    font-size:12.5px; font-weight:700; line-height:1.65;
+  }
+  .url-msg[hidden]{ display:none; }
+  .url-msg small{ display:block; margin-top:3px; font-size:11.5px; font-weight:600; opacity:.85; }
+  .url-msg.info{ background:#f2f7ff; border:1px solid #d8e6ff; color:#1b4b91; }
+  .url-msg.ok{ background:var(--green-weak); border:1px solid #c7f0d7; color:var(--green-ink); }
+  .url-msg.warn{ background:var(--amber-weak); border:1px solid #f7e0b3; color:var(--amber-ink); }
+  .url-msg.err{ background:var(--red-weak); border:1px solid #f7ccd1; color:var(--red-ink); }
+  .url-msg button{
+    margin-top:7px; display:inline-block; border:1px solid currentColor;
+    background:#fff; color:inherit; border-radius:8px; padding:4px 10px;
+    font-size:11.5px; font-weight:800; cursor:pointer;
+  }
+
+  .draft-toggle-row{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:10px; flex-wrap:wrap; margin-top:16px;
+    padding-top:14px; border-top:1px dashed var(--line);
+  }
+  .draft-toggle{
+    display:inline-flex; align-items:center; gap:6px;
+    border:0; background:transparent; padding:4px 0;
+    font-size:13px; font-weight:800; color:var(--ink-2);
+    letter-spacing:-.01em; cursor:pointer; text-align:left;
+  }
+  .draft-toggle:hover{ color:var(--green-ink); }
+  .draft-toggle:focus-visible{ outline:2px solid var(--green); outline-offset:3px; border-radius:6px; }
+  .draft-toggle .chev{ font-size:11px; transition:transform .18s; }
+  .draft-toggle[aria-expanded="true"] .chev{ transform:rotate(180deg); }
+  .btn.subtle{ background:#f7f9fb; }
+
+  .draft-panel{ margin-top:14px; }
+  .draft-panel[hidden]{ display:none; }
+  .draft-panel .title-input{ margin-bottom:10px; }
+  .draft-panel .goal{ margin-top:14px; }
+  .draft-panel .stats{
+    margin-top:16px; grid-template-columns:repeat(3,1fr);
+    box-shadow:none; border-radius:14px;
+  }
+  .draft-panel .stat{ padding:11px 12px; }
+  .draft-panel .stat-value strong{ font-size:19px; }
+  .draft-panel .stats-note{ text-align:left; }
+  .draft-actions{ display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+  .draft-actions .btn.primary{ flex:1 1 180px; justify-content:center; }
+  .draft-note{
+    margin:11px 0 0; font-size:11.5px; color:var(--sub); line-height:1.7;
+    background:#f7f9fb; border:1px dashed var(--line); border-radius:10px; padding:8px 10px;
+  }
+  .draft-note[hidden]{ display:none; }
+  .draft-note b{ color:var(--ink-2); }
+
+  /* ---------- API 키 카드 ---------- */
+  .byok{ margin-top:16px; }
+  .byok-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .byok-head .card-title{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .byok-cta{
+    margin:0; flex:0 0 auto; width:auto; min-height:38px; padding:8px 12px;
+    background:#f2f7ff; color:#1b4b91; border:1px solid #d8e6ff;
+    box-shadow:none; border-radius:10px; font-size:12px; font-weight:800;
+    letter-spacing:-.01em;
+  }
+  .byok-cta:hover{ background:#e8f1ff; filter:none; }
+  .byok-cta:focus-visible{ outline:2px solid #1b4b91; outline-offset:2px; }
+  .byok-help{ margin-top:12px; border:1px solid var(--line-soft); border-radius:11px; background:#fbfcfd; }
+  .byok-help summary{
+    cursor:pointer; list-style:none; padding:9px 12px;
+    font-size:12px; font-weight:800; color:var(--ink-2);
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+  }
+  .byok-help summary::-webkit-details-marker{ display:none; }
+  .byok-help summary::after{ content:"▾"; font-size:10px; color:var(--sub); }
+  .byok-help[open] summary::after{ content:"▴"; }
+  .byok-help .kwlive-steps{ margin:0; padding:0 14px 4px; }
+  .byok-help .kwlive-free{ padding:0 14px 10px; margin:0; }
+  .byok .kwlive-fields{ margin-top:13px; }
+  .byok-row{ display:flex; gap:8px; flex-wrap:wrap; margin-top:11px; }
+  .byok-row .btn{ flex:1 1 150px; justify-content:center; }
+  .byok .kwlive-note{ margin-top:11px; }
+
+  /* ---------- 쿠팡 파트너스 (v3 유머 문구) ---------- */
+  .pick-quip{
+    margin:10px 0 0; font-size:13px; line-height:1.75; color:var(--ink-2);
+    background:#f6fbf7; border:1px dashed #cfe9da; border-radius:12px;
+    padding:11px 13px; word-break:keep-all;
+  }
+  .pick-quip b{ color:var(--green-ink); }
+  .pick-quip .wink{ font-weight:800; color:var(--ink); }
+
+  /* ---------- 결과 영역 (숨김 → 펼침) ---------- */
+  .results{ display:grid; gap:16px; margin-top:18px; }
+  .results[hidden]{ display:none; }
+  @keyframes nbcRise{
+    from{ opacity:0; transform:translateY(14px); }
+    to{ opacity:1; transform:none; }
+  }
+  .results.in > *{ animation:nbcRise .42s cubic-bezier(.22,.68,.36,1) both; }
+  .results.in > *:nth-child(1){ animation-delay:.02s; }
+  .results.in > *:nth-child(2){ animation-delay:.08s; }
+  .results.in > *:nth-child(3){ animation-delay:.14s; }
+  .results.in > *:nth-child(4){ animation-delay:.2s; }
+  .results.in > *:nth-child(5){ animation-delay:.26s; }
+  .results.in > *:nth-child(6){ animation-delay:.32s; }
+  .results.in > *:nth-child(7){ animation-delay:.38s; }
+  .results.in > *:nth-child(n+8){ animation-delay:.44s; }
+
+  .results-bar{
+    display:flex; align-items:center; gap:9px; flex-wrap:wrap;
+    margin:0 2px;
+  }
+  .results-badge{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:11.5px; font-weight:800; color:var(--green-ink);
+    background:var(--green-weak); border:1px solid #c7f0d7;
+    padding:5px 10px; border-radius:999px;
+  }
+  .results-badge::before{ content:""; width:6px; height:6px; border-radius:50%; background:var(--green); }
+  .results-meta{ font-size:11.5px; font-weight:600; color:var(--sub); min-width:0; }
+  .results-bar .btn{ margin-left:auto; }
+
+  /* ---------- 리텐션 제안 체크박스 ---------- */
+  .ret-note{ position:relative; }
+  .ret-note.picked{ border-left-color:var(--green); background:#f8fdfa; }
+  .ret-note-check{
+    display:flex; align-items:flex-start; gap:9px; cursor:pointer;
+  }
+  .ret-note-check input{
+    appearance:none; -webkit-appearance:none;
+    flex:0 0 auto; width:19px; height:19px; margin:1px 0 0;
+    border:1.6px solid #c9d1da; border-radius:6px; background:#fff;
+    cursor:pointer; position:relative; transition:background .13s, border-color .13s;
+  }
+  .ret-note-check input:checked{ background:var(--green); border-color:var(--green); }
+  .ret-note-check input:checked::after{
+    content:""; position:absolute; left:5px; top:2px;
+    width:5px; height:9px; border:solid #fff; border-width:0 2.2px 2.2px 0;
+    transform:rotate(42deg);
+  }
+  .ret-note-check input:focus-visible{ outline:2px solid var(--green); outline-offset:2px; }
+  .ret-note-main{ min-width:0; flex:1 1 auto; }
+  .ret-note-kind{
+    display:inline-block; font-size:9.5px; font-weight:800; letter-spacing:.02em;
+    padding:1px 6px; border-radius:999px; background:#eef2f6; color:#6b7683;
+    vertical-align:1px; margin-right:4px;
+  }
+  .ret-note-actions{ display:flex; gap:7px; flex-wrap:wrap; margin-top:7px; align-items:center; }
+  .ret-pick-bar{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    flex-wrap:wrap; margin-top:12px; padding:9px 11px;
+    border:1px dashed var(--line); border-radius:11px; background:#fbfcfd;
+    font-size:11.5px; color:var(--ink-2); font-weight:700;
+  }
+  .ret-pick-bar b{ color:var(--green-ink); }
+
+  /* ---------- 통합 새 초안 ---------- */
+  .rewrite{ border:1.5px solid #cdeedb; background:linear-gradient(180deg,#f8fdfa,#fff 42%); }
+  .rewrite-plan{
+    display:flex; gap:6px; flex-wrap:wrap; margin:0 0 13px;
+  }
+  .plan-pill{
+    display:inline-flex; align-items:center; gap:5px;
+    font-size:11.5px; font-weight:700; line-height:1.5;
+    background:#fff; border:1px solid var(--line); border-radius:999px;
+    padding:5px 10px; color:var(--ink-2); max-width:100%;
+  }
+  .plan-pill b{ color:var(--ink); font-weight:800; }
+  .plan-pill.on{ background:var(--green-weak); border-color:#c7f0d7; color:var(--green-ink); }
+  .plan-pill.on b{ color:var(--green-ink); }
+  .plan-empty{ font-size:12px; color:var(--sub); font-weight:600; }
+  .rewrite-go{
+    width:100%; justify-content:center; min-height:52px;
+    font-size:15px; font-weight:800;
+  }
+  .rewrite-out{ margin-top:16px; }
+  .rewrite-out[hidden]{ display:none; }
+  .rewrite-out-head{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:9px; flex-wrap:wrap; margin-bottom:8px;
+  }
+  .rewrite-out-head > span{ font-size:13px; font-weight:800; letter-spacing:-.01em; }
+  .rewrite-out-head > span b{ color:var(--green-ink); font-variant-numeric:tabular-nums; }
+  .rewrite-out-head .card-tools{ margin:0; }
+  .rewrite-out textarea{
+    width:100%; min-height:340px; resize:vertical;
+    border:1px solid var(--line); border-radius:13px; background:#fff;
+    padding:14px; font-size:13.5px; line-height:1.85; color:var(--ink);
+    word-break:keep-all; overflow-wrap:anywhere;
+  }
+  .rewrite-out textarea:focus{ outline:none; border-color:var(--green); box-shadow:0 0 0 3px rgba(3,199,90,.13); }
+  .rewrite-out-foot{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:10px; }
+  .rewrite-out-foot .note{ margin:0; flex:1 1 220px; }
+
+  /* ---------- 키워드 실시간 검색량 (결과 안) ---------- */
+  .kwlookup{
+    margin-top:16px; padding-top:15px; border-top:1px dashed var(--line);
+  }
+  .kwlookup-head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    gap:10px; flex-wrap:wrap;
+  }
+  .kwlookup-title{ font-size:13px; font-weight:800; letter-spacing:-.01em; }
+  .kwlookup-sub{ font-size:11.5px; color:var(--sub); font-weight:600; }
+  .kwlookup-row{ display:flex; gap:8px; flex-wrap:wrap; margin-top:9px; }
+
+  /* ---------- 주의 단어 사전 카운트 ---------- */
+  .dict-count{ font-size:11px; font-weight:700; color:var(--sub); }
+
+  /* ---------- 모바일 ---------- */
+  @media (max-width: 640px){
+    .url-row{ flex-direction:column; }
+    .url-go{ width:100%; }
+    .url-input{ min-height:50px; font-size:16px; } /* iOS 자동 확대 방지 */
+    .draft-toggle-row{ gap:8px; }
+    .draft-toggle-row .btn{ width:100%; justify-content:center; }
+    .draft-panel .stats{ grid-template-columns:repeat(2,1fr); }
+    .byok-cta{ width:100%; justify-content:center; }
+    .byok-row .btn{ flex:1 1 100%; }
+    .results-bar .btn{ margin-left:0; width:100%; justify-content:center; }
+    .rewrite-out textarea{ min-height:280px; font-size:13px; }
+    .rewrite-out-head .card-tools{ width:100%; }
+    .rewrite-out-head .card-tools .btn{ flex:1 1 100%; justify-content:center; }
+    .kwlookup-row .btn{ flex:1 1 100%; justify-content:center; }
+  }
+  @media (max-width: 380px){
+    .hero.compact h1{ font-size:26px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .results.in > *{ animation:none !important; }
+  }
+
+  /* 체크박스 안쪽 텍스트는 블록으로 */
+  .ret-note-main .ret-note-title,
+  .ret-note-main .ret-note-body,
+  .ret-note-main .ret-note-snip{ display:block; }
+  .ret-note-main .ret-note-snip{ margin-top:6px; }
+
+  /* hidden 속성이 display 규칙에 눌리지 않도록 */
+  .ret-pick-bar[hidden]{ display:none; }
+  .rewrite-plan[hidden]{ display:none; }
+
 </style>
 </head>
+
 <body id="top">
-<a class="skip-link" href="#editor">본문으로 바로가기</a>
+<a class="skip-link" href="#urlInput">링크 입력으로 바로가기</a>
 
 <header class="site-header">
   <div class="header-inner">
@@ -1016,11 +1306,11 @@
 </header>
 
 <main>
-  <section class="hero">
-    <h1>네이버 블로그 글, <span class="hl">발행 전 3분</span> 점검</h1>
+  <section class="hero compact">
+    <h1>블로그 체커</h1>
     <p class="lead">
-      글자수·키워드 반복·주의 단어를 붙여넣기만 하면 실시간으로 확인해요.
-      입력한 글은 서버로 보내지 않고, 지금 쓰는 브라우저 안에서만 계산합니다.
+      네이버 블로그 글 링크를 붙여넣으면 <b>발행 전 점검</b>을 한 번에.
+      글자수·키워드·체류시간·주의 단어까지 지금 쓰는 브라우저 안에서만 계산해요.
     </p>
     <ul class="trust">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>100% 브라우저에서 처리</li>
@@ -1029,41 +1319,37 @@
     </ul>
   </section>
 
-  <section class="stats" aria-label="글자수 요약">
-    <div class="stat"><span class="stat-label">공백 포함</span><span class="stat-value"><strong id="statTotal">0</strong><span class="unit">자</span></span></div>
-    <div class="stat"><span class="stat-label">공백 제외</span><span class="stat-value"><strong id="statNoSpace">0</strong><span class="unit">자</span></span></div>
-    <div class="stat"><span class="stat-label">단어</span><span class="stat-value"><strong id="statWords">0</strong><span class="unit">개</span></span></div>
-    <div class="stat"><span class="stat-label">줄</span><span class="stat-value"><strong id="statLines">0</strong><span class="unit">줄</span></span></div>
-    <div class="stat"><span class="stat-label">200자 원고지</span><span class="stat-value"><strong id="statPaper">0</strong><span class="unit">매</span></span></div>
-    <div class="stat"><span class="stat-label">읽기 시간</span><span class="stat-value"><strong id="statRead">0초</strong></span></div>
-  </section>
-  <p class="stats-note">본문 기준 · 이모지 1자 · 줄바꿈 포함</p>
-
-  <div class="stack">
-
-    <!-- ============ 1. 본문 ============ -->
-    <section class="card" id="editor" aria-labelledby="editorTitle">
-      <div class="card-head">
-        <div>
-          <h2 class="card-title" id="editorTitle"><span class="num">1</span>본문</h2>
-          <p class="card-desc">네이버 블로그 에디터에서 <b>Ctrl+A → Ctrl+C</b>로 복사해 붙여넣으면 서식 없이 텍스트만 들어와요.</p>
-        </div>
-        <div class="card-tools">
-          <button class="btn" type="button" id="btnSample">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>
-            샘플
-          </button>
-          <button class="btn" type="button" id="btnCopy">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M6.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1.5"/></svg>
-            복사
-          </button>
-          <button class="btn" type="button" id="btnClear">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9.5 7V5.2A1.2 1.2 0 0 1 10.7 4h2.6a1.2 1.2 0 0 1 1.2 1.2V7"/><path d="M6.5 7l.8 12.1A1.9 1.9 0 0 0 9.2 21h5.6a1.9 1.9 0 0 0 1.9-1.9L17.5 7"/></svg>
-            지우기
-          </button>
-        </div>
+  <!-- ============ 시작: 링크 입력 / 초안 붙여넣기 ============ -->
+  <section class="card start" id="startCard" aria-labelledby="startTitle">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title" id="startTitle">분석할 글을 넣어 주세요</h2>
+        <p class="card-desc">이미 올린 글은 <b>링크</b>로, 아직 안 올린 초안은 <b>본문</b>을 붙여넣으면 돼요.</p>
       </div>
+    </div>
 
+    <form class="url-form" id="urlForm" novalidate>
+      <label class="url-label" for="urlInput">🔗 네이버 블로그 글 링크 붙여넣기</label>
+      <div class="url-row">
+        <input class="url-input" id="urlInput" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+               placeholder="https://blog.naver.com/아이디/123456789" />
+        <button class="btn primary url-go" id="btnFetch" type="submit">불러와서 분석하기</button>
+      </div>
+      <p class="url-hint">blog.naver.com · m.blog.naver.com 주소 모두 돼요. 비공개·이웃공개 글은 불러올 수 없어요.</p>
+      <div class="url-msg" id="fetchMsg" role="status" aria-live="polite" hidden></div>
+    </form>
+
+    <div class="draft-toggle-row">
+      <button class="draft-toggle" id="btnDraftToggle" type="button" aria-expanded="false" aria-controls="draftPanel">
+        또는 발행 전 초안 직접 붙여넣기 <span class="chev" aria-hidden="true">▾</span>
+      </button>
+      <button class="btn subtle" id="btnSample" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>
+        샘플로 바로 보기
+      </button>
+    </div>
+
+    <div class="draft-panel" id="draftPanel" hidden>
       <label class="sr-only" for="docTitle">글 제목</label>
       <input class="title-input" id="docTitle" type="text" autocomplete="off" spellcheck="false"
              placeholder="글 제목 (선택) — 제목에 타겟 키워드가 들어갔는지도 확인해요" />
@@ -1072,9 +1358,8 @@
       <div class="editor-wrap">
         <textarea id="docBody" spellcheck="false" placeholder="여기에 블로그 글을 붙여넣으세요.
 
-· 글자수는 붙여넣는 즉시 계산됩니다.
-· 아래에 타겟 키워드를 넣으면 반복 횟수와 밀도를 확인할 수 있어요.
-· 주의 단어는 자동으로 찾아서 이유까지 보여드립니다."></textarea>
+· 네이버 블로그 에디터에서 Ctrl+A → Ctrl+C 로 복사하면 서식 없이 텍스트만 들어와요.
+· 링크로 불러온 글도 여기에서 고쳐 쓰고 다시 채점할 수 있어요."></textarea>
       </div>
 
       <div class="goal">
@@ -1095,13 +1380,135 @@
           <span class="pct" id="goalPct">0%</span>
         </div>
       </div>
-    </section>
 
-    <!-- ============ 2. 글 발행 적합도 지수 (v2) ============ -->
+      <div class="stats" aria-label="글자수 요약">
+        <div class="stat"><span class="stat-label">공백 포함</span><span class="stat-value"><strong id="statTotal">0</strong><span class="unit">자</span></span></div>
+        <div class="stat"><span class="stat-label">공백 제외</span><span class="stat-value"><strong id="statNoSpace">0</strong><span class="unit">자</span></span></div>
+        <div class="stat"><span class="stat-label">단어</span><span class="stat-value"><strong id="statWords">0</strong><span class="unit">개</span></span></div>
+        <div class="stat"><span class="stat-label">줄</span><span class="stat-value"><strong id="statLines">0</strong><span class="unit">줄</span></span></div>
+        <div class="stat"><span class="stat-label">200자 원고지</span><span class="stat-value"><strong id="statPaper">0</strong><span class="unit">매</span></span></div>
+        <div class="stat"><span class="stat-label">읽기 시간</span><span class="stat-value"><strong id="statRead">0초</strong></span></div>
+      </div>
+      <p class="stats-note">본문 기준 · 이모지 1자 · 줄바꿈 포함</p>
+
+      <div class="draft-actions">
+        <button class="btn primary" id="btnAnalyze" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+          이 초안 분석하기
+        </button>
+        <button class="btn" id="btnCopy" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M6.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1.5"/></svg>
+          복사
+        </button>
+        <button class="btn" id="btnClear" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9.5 7V5.2A1.2 1.2 0 0 1 10.7 4h2.6a1.2 1.2 0 0 1 1.2 1.2V7"/><path d="M6.5 7l.8 12.1A1.9 1.9 0 0 0 9.2 21h5.6a1.9 1.9 0 0 0 1.9-1.9L17.5 7"/></svg>
+          지우기
+        </button>
+      </div>
+      <p class="draft-note" id="draftNote" hidden></p>
+    </div>
+  </section>
+
+  <!-- ============ API 키 (선택) ============ -->
+  <section class="card byok" id="byokCard" aria-labelledby="byokTitle">
+    <div class="byok-head">
+      <div>
+        <h2 class="card-title" id="byokTitle">🔑 API 키 (선택) <span class="kwlive-chip" id="kwLiveChip">미연결</span></h2>
+        <p class="card-desc">
+          네이버 <b>검색광고 API 키</b>를 넣으면 키워드별 <b>월간 검색량</b>까지 볼 수 있어요.
+          키는 이 브라우저에만 저장되고, 넣지 않아도 나머지 분석은 모두 됩니다.
+        </p>
+      </div>
+      <a class="kwlive-cta byok-cta" href="https://searchad.naver.com/" target="_blank" rel="noopener noreferrer">
+        검색광고 API 발급
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+        <span class="sr-only">새 창 열림</span>
+      </a>
+    </div>
+
+    <details class="byok-help">
+      <summary>처음이면 여기 — 3단계, 5분이면 끝나요</summary>
+      <ol class="kwlive-steps">
+        <li><span class="n" aria-hidden="true">1</span><span>위 버튼으로 <b>네이버 검색광고에 로그인</b>해요.</span></li>
+        <li><span class="n" aria-hidden="true">2</span><span><b>도구 &gt; SA API 사용 관리</b> 메뉴를 엽니다.</span></li>
+        <li><span class="n" aria-hidden="true">3</span><span><b>무료 신청</b> 후 나오는 CUSTOMER_ID · API Key · Secret Key 를 아래에 붙여넣어요.</span></li>
+      </ol>
+      <p class="kwlive-free">₩0 · 카드 등록 없음 · 하루 10만 회까지 무료</p>
+    </details>
+
+    <div class="kwlive-fields">
+      <label class="kwlive-field" for="kwLiveCustomer">
+        <span>CUSTOMER_ID <em>숫자</em></span>
+        <input class="kwlive-in" id="kwLiveCustomer" type="text" inputmode="numeric"
+               autocomplete="off" spellcheck="false" placeholder="예: 2552369" />
+      </label>
+      <label class="kwlive-field" for="kwLiveKey">
+        <span>API Key</span>
+        <input class="kwlive-in" id="kwLiveKey" type="password"
+               autocomplete="off" spellcheck="false" placeholder="엑세스라이선스" />
+      </label>
+      <label class="kwlive-field full" for="kwLiveSecret">
+        <span>Secret Key <em>비밀키</em></span>
+        <input class="kwlive-in" id="kwLiveSecret" type="password"
+               autocomplete="new-password" spellcheck="false" placeholder="비밀키" />
+      </label>
+    </div>
+
+    <div class="byok-row">
+      <button class="btn" type="button" id="kwLiveSave">이 브라우저에 저장</button>
+      <button class="btn clear" type="button" id="kwLiveClear">연결 해제(삭제)</button>
+    </div>
+
+    <p class="kwlive-note">
+      <b>키는 이 브라우저(localStorage)에만 저장돼요.</b> 조회할 때만 조회 서버(Cloudflare Worker)를 거쳐
+      네이버로 전달되고, 서버에는 저장하거나 기록하지 않습니다. 공용 PC 에서는 저장하지 마세요.
+      언제든 <b>연결 해제(삭제)</b> 로 지울 수 있어요.
+    </p>
+
+    <div class="kwlive-msg" id="kwLiveMsg" role="status" aria-live="polite"></div>
+  </section>
+
+  <!-- ============ 쿠팡 파트너스 1 ============ -->
+  <aside class="pick" id="pickTop" aria-label="쿠팡 파트너스 광고">
+    <span class="pick-kicker">AD · 쿠팡 파트너스</span>
+    <p class="pick-quip">
+      “솔직히 이거 <b>쿠팡 링크 달아서 수수료 받으려는 거 아냐?</b>” 싶으시죠?
+      <span class="wink">맞습니다 ㅋㅋ</span> 대신 로그인도 결제도 없이 100% 무료로 만들었으니,
+      배너 하나쯤은 눈감아 주십쇼. 사이트 유지하는 데 도움 주실 분들은 한 번만 구경해 주세요!
+    </p>
+    <h2 class="pick-title">원고 쓰는 시간이 긴 책상이라면
+      <small>이 도구와 같이 쓰면 좋은 장비를 하나만 골라 두었어요.</small>
+    </h2>
+    <a class="pick-item" href="https://link.coupang.com/a/jmZ4gz33oO" target="_blank" rel="noopener noreferrer sponsored">
+      <span class="pick-thumb"><img src="./img/kb.jpg" width="82" height="82" alt="로지텍 무선 텐키리스 키보드 K380S 스모키블랙" loading="lazy" /></span>
+      <span class="pick-body">
+        <span class="pick-name">로지텍 무선 텐키리스 키보드 K380S</span>
+        <span class="pick-desc">노트북·태블릿·휴대폰을 버튼 하나로 오가며 쓰는 컴팩트 키보드. 타건음이 작아서 밤에 원고 쓸 때도 부담이 적어요.</span>
+        <span class="pick-meta">
+          <span class="pick-price">35,920원</span>
+          <span class="pick-cta">쿠팡에서 보기</span>
+        </span>
+      </span>
+    </a>
+    <p class="pick-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 2026-12-10 확인 기준이고 쿠팡에서 바뀔 수 있어요.</p>
+  </aside>
+
+  <!-- ============================================================
+       결과 — 처음에는 숨김. 글을 분석하면 아래로 펼쳐진다.
+       ============================================================ -->
+  <div class="results" id="results" hidden>
+
+    <div class="results-bar">
+      <span class="results-badge">분석 완료</span>
+      <span class="results-meta" id="resultsMeta"></span>
+      <button class="btn ghost" id="btnNewPost" type="button">다른 글 분석하기</button>
+    </div>
+
+    <!-- 1. 글 발행 적합도 지수 -->
     <section class="card" id="seoScore" aria-labelledby="seoScoreTitle">
       <div class="card-head">
         <div>
-          <h2 class="card-title" id="seoScoreTitle"><span class="num">2</span>글 발행 적합도 지수<span class="score-pill" id="scorePill">채점 대기</span></h2>
+          <h2 class="card-title" id="seoScoreTitle"><span class="num">1</span>글 발행 적합도 지수<span class="score-pill" id="scorePill">채점 대기</span></h2>
           <p class="card-desc">
             <b>이 초안</b>이 네이버 블로그에서 읽히기 좋은 형태인지 채점했어요.
             길이·키워드·구조·주의 단어·대가 표시를 공개된 일반 원칙으로 계산한 값이고,
@@ -1139,14 +1546,14 @@
       </p>
     </section>
 
-    <!-- ============ 3. 키워드 평가 & 니치 키워드 추천 (v2) ============ -->
+    <!-- 2. 키워드 평가 & 니치 키워드 추천 -->
     <section class="card" id="kwLab" aria-labelledby="kwLabTitle">
       <div class="card-head">
         <div>
-          <h2 class="card-title" id="kwLabTitle"><span class="num">3</span>키워드 평가 & 니치 키워드 추천<span class="score-pill" id="kwPill">키워드 없음</span></h2>
+          <h2 class="card-title" id="kwLabTitle"><span class="num">2</span>키워드 평가 & 니치 키워드 추천<span class="score-pill" id="kwPill">키워드 없음</span></h2>
           <p class="card-desc">
             넣은 키워드가 <b>얼마나 구체적인지</b>, 제목·첫 문단·본문에 어떻게 쓰였는지 봐요.
-            아래 추천 칩을 누르면 제목과 첫 문단에 바로 적용할 수 있어요.
+            아래 추천 중 <b>하나를 골라 두면</b> 마지막 새 초안에 그대로 반영됩니다.
           </p>
         </div>
       </div>
@@ -1156,102 +1563,42 @@
              placeholder="예: 다이어트 도시락, 다이어트 도시락 추천" />
       <p class="kw-warn" id="kwWarn" hidden>키워드는 최대 3개까지 반영됩니다.</p>
 
-      <!-- 실시간 검색량 (선택 · 내 네이버 검색광고 API 키) -->
-      <div class="kwlive" id="kwLive">
-        <button class="kwlive-head" type="button" id="kwLiveToggle"
-                aria-expanded="false" aria-controls="kwLiveBody">
-          <span class="kwlive-key" aria-hidden="true">🔑</span>
-          <span class="kwlive-title">
-            내 무료 네이버 API 키로 실시간 검색량 켜기
-            <small>선택 기능 · 내 키는 이 브라우저에만 저장돼요</small>
-          </span>
-          <span class="kwlive-chip" id="kwLiveChip">미연결</span>
-          <svg class="kwlive-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-
-        <div class="kwlive-body" id="kwLiveBody">
-          <ol class="kwlive-steps">
-            <li><span class="n" aria-hidden="true">1</span><span>아래 버튼으로 <b>네이버 검색광고에 로그인</b>해요.</span></li>
-            <li><span class="n" aria-hidden="true">2</span><span><b>도구 &gt; SA API 사용 관리</b> 메뉴를 엽니다.</span></li>
-            <li><span class="n" aria-hidden="true">3</span><span><b>무료 신청</b> 후 나오는 CUSTOMER_ID · API Key · Secret Key 를 아래에 붙여넣어요.</span></li>
-          </ol>
-
-          <a class="kwlive-cta" href="https://searchad.naver.com/" target="_blank" rel="noopener noreferrer">
-            네이버 검색광고 API 발급 바로가기
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
-            <span class="sr-only">새 창 열림</span>
-          </a>
-          <p class="kwlive-free">₩0 · 카드 등록 없음 · 하루 10만 회까지 무료</p>
-
-          <div class="kwlive-fields">
-            <label class="kwlive-field" for="kwLiveCustomer">
-              <span>CUSTOMER_ID <em>숫자</em></span>
-              <input class="kwlive-in" id="kwLiveCustomer" type="text" inputmode="numeric"
-                     autocomplete="off" spellcheck="false" placeholder="예: 2552369" />
-            </label>
-            <label class="kwlive-field" for="kwLiveKey">
-              <span>API Key</span>
-              <input class="kwlive-in" id="kwLiveKey" type="password"
-                     autocomplete="off" spellcheck="false" placeholder="엑세스라이선스" />
-            </label>
-            <label class="kwlive-field full" for="kwLiveSecret">
-              <span>Secret Key <em>비밀키</em></span>
-              <input class="kwlive-in" id="kwLiveSecret" type="password"
-                     autocomplete="new-password" spellcheck="false" placeholder="비밀키" />
-            </label>
-          </div>
-
-          <div class="kwlive-row">
-            <button class="btn lookup" type="button" id="kwLiveRun">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-              검색량 조회
-            </button>
-            <button class="btn" type="button" id="kwLiveSave">저장</button>
-            <button class="btn clear" type="button" id="kwLiveClear">연결 해제(삭제)</button>
-          </div>
-
-          <p class="kwlive-note">
-            <b>키는 이 브라우저(localStorage)에만 저장돼요.</b> 조회할 때만 조회 서버(Cloudflare Worker)를 거쳐
-            네이버로 전달되고, 서버에는 저장하거나 기록하지 않습니다. 공용 PC 에서는 저장하지 마세요.
-            언제든 <b>연결 해제(삭제)</b> 로 지울 수 있어요.
-          </p>
-
-          <div class="kwlive-msg" id="kwLiveMsg" role="status" aria-live="polite"></div>
-          <div class="kwlive-result" id="kwLiveResult" hidden></div>
-        </div>
-      </div>
-
       <div class="kwx-eval" id="kwxEval"></div>
 
       <div class="kwx-niche">
         <div class="kwx-niche-head">
-          <span class="kwx-niche-title">니치(롱테일) 키워드 추천</span>
+          <span class="kwx-niche-title">니치(롱테일) 키워드 추천 — 하나만 골라 두세요</span>
           <span class="kwx-base" id="kwxBase">키워드를 넣으면 6개를 만들어 드려요</span>
         </div>
-        <div class="chips kwx-chips" id="kwxChips"></div>
+        <div class="kwx-chips" id="kwxChips" role="group" aria-label="니치 키워드 선택"></div>
         <div class="kwx-preview" id="kwxPreview" hidden></div>
+      </div>
+
+      <div class="kwlookup">
+        <div class="kwlookup-head">
+          <span class="kwlookup-title">실시간 월간 검색량</span>
+          <span class="kwlookup-sub" id="kwLookupSub">내 API 키로 조회 · 선택</span>
+        </div>
+        <div class="kwlookup-row">
+          <button class="btn lookup" type="button" id="btnKwLive">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+            이 키워드로 검색량 조회
+          </button>
+        </div>
+        <div class="kwlive-msg" id="kwLookupMsg" role="status" aria-live="polite"></div>
+        <div class="kwlive-result" id="kwLiveResult" hidden></div>
       </div>
     </section>
 
-    <!-- ============ 4. 예상 체류시간 · 리텐션 점수 (v2) ============ -->
+    <!-- 3. 예상 체류시간 · 리텐션 -->
     <section class="card" id="retention" aria-labelledby="retTitle">
       <div class="card-head">
         <div>
-          <h2 class="card-title" id="retTitle"><span class="num">4</span>예상 체류시간 · 리텐션 점수</h2>
+          <h2 class="card-title" id="retTitle"><span class="num">3</span>예상 체류시간 · 리텐션 점수</h2>
           <p class="card-desc">
             첫 3줄 훅, 모바일 문단 길이, 소제목·사진 리듬, 마무리 CTA로 <b>끝까지 읽힐 가능성</b>을 추정해요.
-            고칠 곳은 문단 위치까지 짚어 드려요.
+            고칠 곳마다 <b>체크박스</b>가 있으니, 반영하고 싶은 것만 골라 두세요.
           </p>
-        </div>
-        <div class="card-tools">
-          <button class="btn primary" type="button" id="btnRetFix">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4.5 13.2H11L10 22l8.5-11.2H12z"/></svg>
-            리텐션 개선 자동 다듬기
-          </button>
-          <button class="btn" type="button" id="btnPromptCopy">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M6.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1.5"/></svg>
-            AI 리라이팅 프롬프트 복사
-          </button>
         </div>
       </div>
 
@@ -1271,31 +1618,73 @@
       <div class="ret-cats" id="retCats"></div>
 
       <div class="ret-notes-head">
-        <span>고칠 곳</span>
+        <span>고칠 곳 — 체크한 것만 새 초안에 반영돼요</span>
         <em id="retNoteCount">본문을 넣으면 짚어 드려요</em>
       </div>
       <ol class="ret-notes" id="retNotes"></ol>
 
-      <div class="ret-prompt" id="retPrompt" hidden>
-        <p><b>프롬프트를 복사했어요.</b> ChatGPT·Claude에 붙여넣으면 이 글을 다시 써 줍니다. 복사가 안 됐다면 아래에서 직접 선택해 복사하세요.</p>
-        <textarea id="promptText" readonly spellcheck="false"></textarea>
+      <div class="ret-pick-bar" id="retPickBar" hidden>
+        <span id="retPickText">제안을 골라 주세요</span>
+        <button class="btn ghost" type="button" id="btnPickAll">전체 선택 / 해제</button>
       </div>
 
       <p class="note">
         <b>예상 체류시간은 추정치예요.</b> 네이버가 측정한 값이 아니라 글자수와 글 구조로 계산한 참고값입니다.
-        자동 다듬기는 문단을 나누고 <b>[사진]·[소제목]</b> 자리를 넣는 것까지 하고, 내용은 바꾸지 않아요.
-        넣은 자리 표시는 실제 사진·소제목으로 바꿔 주세요.
+        새 초안은 문단을 나누고 <b>[사진]·[소제목]</b> 자리를 넣는 것까지 하고, 문장 내용은 바꾸지 않아요.
       </p>
     </section>
 
-    <div class="grid-2">
+    <!-- 4. 통합 새 초안 -->
+    <section class="card rewrite" id="rewrite" aria-labelledby="rewriteTitle">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title" id="rewriteTitle"><span class="num">4</span>선택한 제안 반영해서 새 초안 만들기</h2>
+          <p class="card-desc">
+            위에서 고른 <b>니치 키워드</b>와 <b>체크한 리텐션 개선</b>을 한 번에 적용해, 바로 붙여넣을 수 있는 초안을 만들어요.
+          </p>
+        </div>
+      </div>
 
-      <!-- ============ 5. 키워드 반복 · 밀도 ============ -->
+      <div class="rewrite-plan" id="rewritePlan"></div>
+      <button class="btn primary rewrite-go" id="btnRewrite" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4.5 13.2H11L10 22l8.5-11.2H12z"/></svg>
+        선택한 제안 반영해서 새 초안 만들기
+      </button>
+
+      <div class="rewrite-out" id="rewriteOut" hidden>
+        <div class="rewrite-out-head">
+          <span>새 초안 <b id="draftOutMeta"></b></span>
+          <div class="card-tools">
+            <button class="btn" type="button" id="btnOutCopy">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M6.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1.5"/></svg>
+              새 초안 복사
+            </button>
+            <button class="btn" type="button" id="btnOutPrompt">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
+              AI 전체 리라이팅 프롬프트 복사
+            </button>
+          </div>
+        </div>
+        <label class="sr-only" for="draftOut">새로 만든 초안</label>
+        <textarea id="draftOut" readonly spellcheck="false"></textarea>
+        <div class="rewrite-out-foot">
+          <button class="btn ghost" type="button" id="btnOutApply">이 초안을 본문에 넣고 다시 채점</button>
+          <p class="note">[사진]·[소제목]은 자리 표시예요. 실제 사진과 소제목으로 바꿔 주세요.</p>
+        </div>
+        <div class="ret-prompt" id="promptBox" hidden>
+          <p><b>프롬프트를 복사했어요.</b> ChatGPT·Claude에 붙여넣으면 선택한 방향으로 글 전체를 다시 써 줍니다. 복사가 안 됐다면 아래에서 직접 선택해 복사하세요.</p>
+          <textarea id="promptText" readonly spellcheck="false"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <!-- 5. 키워드 반복 · 밀도 -->
       <section class="card" aria-labelledby="kwTitle">
         <div class="card-head">
           <div>
             <h2 class="card-title" id="kwTitle"><span class="num">5</span>키워드 반복 · 밀도</h2>
-            <p class="card-desc">위 <b>3번</b>에서 넣은 키워드가 본문에 몇 번 나오는지 자세히 봐요.</p>
+            <p class="card-desc">위 <b>2번</b>에서 넣은 키워드가 본문에 몇 번 나오는지 자세히 봐요.</p>
           </div>
         </div>
         <div class="kw-list" id="kwList">
@@ -1308,11 +1697,11 @@
         </p>
       </section>
 
-      <!-- ============ 6. 주의 단어 ============ -->
+      <!-- 6. 주의 단어 -->
       <section class="card" aria-labelledby="riskTitle">
         <div class="card-head">
           <div>
-            <h2 class="card-title" id="riskTitle"><span class="num">6</span>주의 단어</h2>
+            <h2 class="card-title" id="riskTitle"><span class="num">6</span>주의 단어 <span class="dict-count" id="riskDictCount">46종</span></h2>
             <p class="card-desc">스팸 필터·광고 심의에서 문제될 수 있는 표현을 미리 찾아요.</p>
           </div>
           <div class="card-tools">
@@ -1366,23 +1755,23 @@
       </section>
     </div>
 
-    <!-- ============================================================
-         추천 카드 1 — 본문 도구 아래 (쿠팡 파트너스 상품 링크 · ID AF2045575)
-         로지텍 무선 텐키리스 키보드 K380S · productId 7687816904
-         링크를 바꿀 때는 partners.coupang.com > 링크 생성 > 상품 링크에서 새로 만든다.
-         ============================================================ -->
-    <aside class="pick" aria-label="블로그 작업용 장비 추천">
+    <!-- 쿠팡 파트너스 2 -->
+    <aside class="pick" aria-label="쿠팡 파트너스 광고">
       <span class="pick-kicker">AD · 쿠팡 파트너스</span>
-      <h2 class="pick-title">원고 쓰는 시간이 긴 책상이라면
-        <small>이 도구와 같이 쓰면 좋은 장비를 하나만 골라 두었어요.</small>
+      <p class="pick-quip">
+        여기까지 읽으셨으면 진짜 쓰실 분이죠. <b>광고 한 줄 더</b> 얹고 갑니다 —
+        이 링크로 사시면 저한테 커피 한 잔 값이 떨어져요. <span class="wink">안 사도 그냥 지나가면 됩니다 ㅋㅋ</span>
+      </p>
+      <h2 class="pick-title">밤에 화면 보면서 글 쓸 때
+        <small>모니터만 밝히고 책상은 어둡게 두는 게 눈이 편해요.</small>
       </h2>
-      <a class="pick-item" href="https://link.coupang.com/a/jmZ4gz33oO" target="_blank" rel="noopener noreferrer sponsored">
-        <span class="pick-thumb"><img src="./img/kb.jpg" width="82" height="82" alt="로지텍 무선 텐키리스 키보드 K380S 스모키블랙" loading="lazy" /></span>
+      <a class="pick-item" href="https://link.coupang.com/a/jmZ5CZUiKO" target="_blank" rel="noopener noreferrer sponsored">
+        <span class="pick-thumb"><img src="./img/light.png" width="82" height="82" alt="샤오미 LED 컴퓨터 모니터 조명 라이트 바 블랙" loading="lazy" /></span>
         <span class="pick-body">
-          <span class="pick-name">로지텍 무선 텐키리스 키보드 K380S</span>
-          <span class="pick-desc">노트북·태블릿·휴대폰을 버튼 하나로 오가며 쓰는 컴팩트 키보드. 타건음이 작아서 밤에 원고 쓸 때도 부담이 적어요.</span>
+          <span class="pick-name">샤오미 LED 컴퓨터 모니터 조명 라이트 바</span>
+          <span class="pick-desc">모니터 위에 걸치면 화면은 덜 비추고 키보드 쪽만 밝혀요. 밝기·색온도를 바꿀 수 있어 늦은 밤 작업에 무난합니다.</span>
           <span class="pick-meta">
-            <span class="pick-price">35,920원</span>
+            <span class="pick-price">50,940원<del>56,800원</del></span>
             <span class="pick-cta">쿠팡에서 보기</span>
           </span>
         </span>
@@ -1390,8 +1779,8 @@
       <p class="pick-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 2026-12-10 확인 기준이고 쿠팡에서 바뀔 수 있어요.</p>
     </aside>
 
-    <!-- ============ 안내 콘텐츠 (SEO) ============ -->
-    <section class="info card" aria-labelledby="guideTitle">
+    <!-- 안내 콘텐츠 (SEO) — 결과를 본 뒤 맨 아래에서 -->
+    <section class="info card" id="guide" aria-labelledby="guideTitle">
       <h2 id="guideTitle">네이버 블로그 글자수, 어디까지 세나요?</h2>
       <p>
         네이버 블로그 에디터는 글자수를 따로 보여주지 않습니다. 그래서 체험단·공모전 기준에 맞추려면
@@ -1403,7 +1792,7 @@
       <h2>체험단 1,000자는 보통 '공백 제외' 기준이에요</h2>
       <p>
         업체마다 다르지만 <strong>"공백 제외 1,000자 이상"</strong>처럼 공백을 빼고 세는 경우가 많습니다.
-        위쪽의 800·1,000·1,500·2,000자 칩을 눌러 목표를 고르면 진행률과 남은 글자수가 표시됩니다.
+        본문을 붙여넣으면 나오는 800·1,000·1,500·2,000자 칩을 눌러 목표를 고르면 진행률과 남은 글자수가 표시됩니다.
         공백 포함 기준을 요구하는 곳도 있으니, 모집 공고의 문구를 먼저 확인하세요.
       </p>
 
@@ -1433,11 +1822,11 @@
       <div class="faq">
         <details>
           <summary>입력한 글이 서버로 전송되나요?</summary>
-          <p>아니요. 글자수 계산과 단어 검사는 모두 지금 쓰고 있는 브라우저 안에서만 이루어집니다. 서버도, 데이터베이스도 없고 입력한 내용은 어디에도 저장되지 않습니다.</p>
+          <p>글자수 계산과 단어 검사는 모두 지금 쓰고 있는 브라우저 안에서만 이루어집니다. 링크로 불러오기를 쓸 때만 조회 서버가 네이버 블로그의 공개 글을 대신 읽어 제목·본문 텍스트를 돌려주고, 그 내용을 서버에 저장하지는 않습니다.</p>
         </details>
         <details>
           <summary>네이버 아이디로 로그인해야 하나요?</summary>
-          <p>필요 없습니다. 회원가입과 로그인 없이 바로 쓸 수 있는 무료 도구입니다.</p>
+          <p>필요 없습니다. 회원가입과 로그인 없이 바로 쓸 수 있는 무료 도구입니다. 비공개·이웃공개 글은 링크로 불러올 수 없어서, 그럴 때는 본문을 복사해 붙여넣으면 됩니다.</p>
         </details>
         <details>
           <summary>주의 단어에 걸리면 글을 올릴 수 없나요?</summary>
@@ -1445,32 +1834,9 @@
         </details>
         <details>
           <summary>체험단 글자수는 공백 포함인가요, 제외인가요?</summary>
-          <p>업체마다 다르지만 '공백 제외 1,000자 이상'처럼 공백을 빼고 세는 경우가 많습니다. 이 도구는 두 가지를 함께 보여주고, 800·1,000·1,500자 목표를 골라 진행률을 볼 수 있습니다.</p>
+          <p>업체마다 다르지만 '공백 제외 1,000자 이상'처럼 공백을 빼고 세는 경우가 많습니다. 이 도구는 두 가지를 함께 보여주고, 800·1,000·1,500·2,000자 목표를 골라 진행률을 볼 수 있습니다.</p>
         </details>
       </div>
-
-      <!-- ============================================================
-           추천 카드 2 — 안내 콘텐츠 아래 (쿠팡 파트너스 상품 링크 · ID AF2045575)
-           샤오미 LED 컴퓨터 모니터 조명 라이트 바 · productId 8633896466
-           ============================================================ -->
-      <aside class="pick flat" aria-label="모니터 조명 추천">
-        <span class="pick-kicker">AD · 쿠팡 파트너스</span>
-        <h2 class="pick-title">밤에 화면 보면서 글 쓸 때
-          <small>모니터만 밝히고 책상은 어둡게 두는 게 눈이 편해요.</small>
-        </h2>
-        <a class="pick-item" href="https://link.coupang.com/a/jmZ5CZUiKO" target="_blank" rel="noopener noreferrer sponsored">
-          <span class="pick-thumb"><img src="./img/light.png" width="82" height="82" alt="샤오미 LED 컴퓨터 모니터 조명 라이트 바 블랙" loading="lazy" /></span>
-          <span class="pick-body">
-            <span class="pick-name">샤오미 LED 컴퓨터 모니터 조명 라이트 바</span>
-            <span class="pick-desc">모니터 위에 걸치면 화면은 덜 비추고 키보드 쪽만 밝혀요. 밝기·색온도를 바꿀 수 있어 늦은 밤 작업에 무난합니다.</span>
-            <span class="pick-meta">
-              <span class="pick-price">50,940원<del>56,800원</del></span>
-              <span class="pick-cta">쿠팡에서 보기</span>
-            </span>
-          </span>
-        </a>
-        <p class="pick-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 2026-12-10 확인 기준이고 쿠팡에서 바뀔 수 있어요.</p>
-      </aside>
     </section>
   </div>
 </main>
@@ -1491,30 +1857,45 @@
   </div>
 </noscript>
 
+
 <script>
 (function () {
   'use strict';
 
   /* ============================================================
-     0-A. 조회 서버 — 네이버 검색광고 API 프록시 (Cloudflare Worker)
-        worker.js 를 Cloudflare 에 배포한 뒤 그 주소를 아래에 넣으면
-        Card 3 의 "실시간 검색량" 이 켜집니다.
-        예: 'https://naver-searchad.<서브도메인>.workers.dev'
-        비어 있으면 [검색량 조회] 를 눌렀을 때 "실시간 조회 서버 연결 준비 중입니다"
-        안내만 보여 주고, 콘솔 오류는 내지 않습니다.
+     0. 조회 서버 — Cloudflare Worker (worker.js)
+        · /keywordstool : 네이버 검색광고 API 프록시 (내 키로 검색량)
+        · /fetch-post   : 네이버 블로그 글 링크 → 제목·본문 텍스트
+        비어 있으면 링크 불러오기는 "서버 연결 준비 중" 안내만 하고,
+        초안 직접 붙여넣기로 그대로 분석할 수 있다. (콘솔 오류 없음)
      ============================================================ */
   var WORKER_URL = '';
 
   /* ============================================================
-     0. 유틸
+     1. 유틸
      ============================================================ */
   var $ = function (id) { return document.getElementById(id); };
   var fmt = function (n) { return Number(n).toLocaleString('ko-KR'); };
   var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return ESC[c]; }); };
 
+  function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
+  function toneOf(r) { return r >= .75 ? 'good' : r >= .45 ? 'mid' : 'bad'; }
+  function clip(s, n) {
+    var a = Array.from(String(s || ''));
+    return a.length > n ? a.slice(0, n).join('') + '…' : a.join('');
+  }
+  function scoreColor(t) {
+    return t >= 90 ? '#03c75a' : t >= 80 ? '#1faa63' : t >= 65 ? '#f59e0b' : t >= 50 ? '#f97316' : '#f04452';
+  }
+  function durFmt(sec) {
+    if (sec < 60) return sec + '초';
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + '분' + (s ? ' ' + s + '초' : '');
+  }
+
   /* ============================================================
-     1. 주의 단어 사전
+     2. 주의 단어 사전 (46종)
         - 그룹 3종, 각 단어마다 "왜 주의해야 하는지" 한 줄 설명
         - 같은 뜻의 표기 변형은 keys 배열에 함께 넣는다
      ============================================================ */
@@ -1585,7 +1966,6 @@
     }
   ];
 
-  // 각 단어에 id 부여
   RISK_GROUPS.forEach(function (g) {
     g.terms.forEach(function (t, i) {
       t.gid = g.id;
@@ -1594,6 +1974,8 @@
     });
   });
 
+  var RISK_TERM_COUNT = RISK_GROUPS.reduce(function (sum, g) { return sum + g.terms.length; }, 0);
+
   var DISCLOSURE_WORDS = [
     '대가를', '대가로', '경제적 대가', '원고료', '소정의',
     '무상으로 제공', '무상 제공', '무상제공', '제공받아', '지원받아',
@@ -1601,7 +1983,7 @@
   ];
 
   /* ============================================================
-     2. 샘플 텍스트
+     3. 샘플 텍스트
      ============================================================ */
   var SAMPLE_TITLE = '다이어트 도시락 2주 먹어본 솔직 후기';
   var SAMPLE_BODY = [
@@ -1620,21 +2002,35 @@
   ].join('\n');
 
   /* ============================================================
-     3. 상태
+     4. 상태 + DOM
      ============================================================ */
-  var state = { goal: 1000 };
+  var state = {
+    analyzed: false,
+    goal: 1000,
+    kwSel: '',
+    titleIdx: 0,
+    notes: Object.create(null),   // key → false (체크 해제). 없으면 체크된 것으로 본다.
+    source: ''
+  };
+
   var expanded = Object.create(null);
   var lastMatches = [];
   var lastRiskText = '';
   var highlightOn = false;
+  var lastDisclosure = false;
   var toastTimer = null;
+  var undoSnapshot = null;
+  var lastDraft = null;          // 마지막으로 만든 새 초안 {text, title, plan, kw}
 
   var bodyEl = $('docBody');
   var titleEl = $('docTitle');
   var kwInput = $('kwInput');
+  var urlInput = $('urlInput');
+  var draftPanel = $('draftPanel');
+  var resultsEl = $('results');
 
   /* ============================================================
-     4. 글자수 계산
+     5. 글자수
      ============================================================ */
   function countText(t) {
     if (!t) return { total: 0, noSpace: 0, words: 0, lines: 0 };
@@ -1667,8 +2063,7 @@
   function renderGoal(noSpace) {
     var goal = state.goal;
     var pct = goal ? noSpace / goal * 100 : 0;
-    var fill = Math.min(100, pct);
-    $('goalFill').style.width = fill + '%';
+    $('goalFill').style.width = Math.min(100, pct) + '%';
 
     var bar = document.querySelector('.goal-bar');
     if (bar) bar.setAttribute('aria-valuenow', String(Math.min(100, Math.round(pct))));
@@ -1686,12 +2081,12 @@
   }
 
   /* ============================================================
-     5. 키워드 분석
+     6. 키워드
      ============================================================ */
   function parseKeywords(v) {
     var seen = Object.create(null);
     var out = [];
-    v.split(/[,，\n\t]/).forEach(function (raw) {
+    String(v || '').split(/[,，\n\t]/).forEach(function (raw) {
       var k = raw.trim();
       if (!k) return;
       var low = k.toLowerCase();
@@ -1723,15 +2118,14 @@
       return;
     }
 
-    var html = kws.map(function (kw) {
+    wrap.innerHTML = kws.map(function (kw) {
       var inTitle = countOcc(title, kw);
       var inBody = countOcc(body, kw);
-      var total = inBody; // 밀도·반복 지표는 본문 기준 (제목은 따로 안내)
-      var per1000 = bodyNoSpace ? total / bodyNoSpace * 1000 : 0;
-      var density = bodyNoSpace ? (Array.from(kw).length * total / bodyNoSpace * 100) : 0;
+      var per1000 = bodyNoSpace ? inBody / bodyNoSpace * 1000 : 0;
+      var density = bodyNoSpace ? (Array.from(kw).length * inBody / bodyNoSpace * 100) : 0;
 
       var cls = 'ok', label = '적정', fillCls = 'fill-ok';
-      if (total === 0) { cls = 'low'; label = '부족'; fillCls = 'fill-low'; }
+      if (inBody === 0) { cls = 'low'; label = '부족'; fillCls = 'fill-low'; }
       else if (per1000 > 15) { cls = 'high'; label = '과다 반복 주의'; fillCls = 'fill-high'; }
       else if (per1000 < 3) { cls = 'low'; label = '부족'; fillCls = 'fill-low'; }
 
@@ -1749,20 +2143,15 @@
             '<span>본문 <b>' + fmt(inBody) + '</b>회 · 제목 <b>' + fmt(inTitle) + '</b>회</span>' +
             '<span>1,000자당 ' + per1000Txt + '회</span>' +
             '<span>밀도 ' + densityTxt + '%</span>' +
-            (inTitle > 0
-              ? '<span class="in">제목 포함 ✓</span>'
-              : '<span>제목 미포함</span>') +
+            (inTitle > 0 ? '<span class="in">제목 포함 ✓</span>' : '<span>제목 미포함</span>') +
           '</div>' +
           '<div class="kw-bar"><span class="' + fillCls + '" style="width:' + barPct + '%"></span></div>' +
         '</div>';
     }).join('');
-
-    wrap.innerHTML = html;
   }
 
   /* ============================================================
-     6. 주의 단어 탐지
-        - 긴 단어 우선, 겹치는 구간은 한 번만 인정
+     7. 주의 단어
      ============================================================ */
   function findMatches(text) {
     if (!text) return [];
@@ -1782,7 +2171,6 @@
       });
     });
 
-    // 긴 것 먼저 채택 → 짧은 단어가 긴 단어 안에 중복으로 잡히지 않게
     cands.sort(function (a, b) {
       var la = a.end - a.start, lb = b.end - b.start;
       if (lb !== la) return lb - la;
@@ -1811,7 +2199,6 @@
     lastMatches = matches;
     lastRiskText = text;
 
-    // 집계
     var agg = Object.create(null);
     var order = [];
     matches.forEach(function (m) {
@@ -1826,13 +2213,11 @@
 
     var groupStats = {};
     RISK_GROUPS.forEach(function (g) { groupStats[g.id] = { terms: 0, hits: 0 }; });
-
     order.forEach(function (id) {
       groupStats[agg[id].group.id].terms++;
       groupStats[agg[id].group.id].hits += agg[id].count;
     });
 
-    // 각 그룹 렌더
     RISK_GROUPS.forEach(function (g) {
       var container = $('rg-' + g.id);
       var countEl = $('rg-count-' + g.id);
@@ -1875,7 +2260,6 @@
       }).join('');
     });
 
-    // 요약
     var sumEl = $('riskSummary');
     var sumTxt = $('riskSummaryText');
     var totalTerms = order.length;
@@ -1895,7 +2279,6 @@
       sumTxt.innerHTML = '주의 단어 <b>' + totalTerms + '종</b> · 총 <b>' + totalHits + '회</b> 발견 — 단어를 눌러 위치와 이유를 확인하세요.';
     }
 
-    // 하이라이트 토글 상태
     var hlBtn = $('hlToggle');
     hlBtn.disabled = totalHits === 0;
     if (totalHits === 0 && highlightOn) {
@@ -1906,7 +2289,6 @@
     }
 
     if (highlightOn) renderHighlight();
-
     renderDisclosure(text);
   }
 
@@ -1947,199 +2329,15 @@
         '<p>경제적 대가를 받은 글이라면 본문에 분명히 밝히는 게 안전합니다. 잘 챙기셨어요.</p></div>';
     } else {
       el.className = 'disclosure warn';
-      el.innerHTML = '<span class="ic" aria-hidden="true">!</span><div>' +
+      el.innerHTML = '<span class="ic" aria-hidden="true">!</span>' +
         '<strong>협찬·대가 표시가 보이지 않아요</strong>' +
         '<p>제품이나 원고료를 받은 글이라면 본문에 표시해야 합니다. 예: “업체로부터 제품을 제공받아 작성했습니다.”</p></div>';
     }
   }
 
   /* ============================================================
-     7. 전체 갱신
+     8. 분석 도우미 (문단·훅·모바일 가독성·구조·마무리)
      ============================================================ */
-  var rafId = null;
-  function scheduleUpdate() {
-    if (rafId) return;
-    rafId = (window.requestAnimationFrame || function (fn) { return setTimeout(fn, 16); })(function () {
-      rafId = null;
-      update();
-    });
-  }
-
-  function update() {
-    var body = bodyEl.value;
-    var title = titleEl.value;
-    var c = countText(body);
-
-    autoGrow();
-    renderStats(c);
-    renderGoal(c.noSpace);
-    renderKeywords(title, body, c.noSpace);
-    renderRisk(title ? (body + '\n' + title) : body);
-    renderScoreV2(body, title, c);
-    renderKwLab(title, body, c);
-    renderRetention(body, c);
-  }
-
-  // 본문 길이에 맞춰 입력창 높이 조절 (화면 높이의 70%까지만)
-  function autoGrow() {
-    bodyEl.style.height = 'auto';
-    var cap = Math.max(320, Math.round(window.innerHeight * 0.7));
-    var h = Math.min(bodyEl.scrollHeight, cap);
-    bodyEl.style.height = Math.max(h, 310) + 'px';
-  }
-
-  /* ============================================================
-     8. 토스트
-     ============================================================ */
-  function hideToast() {
-    var el = $('toast');
-    el.classList.remove('show');
-    el.innerHTML = '';
-  }
-
-  function toast(msg, actionLabel, onAction) {
-    var el = $('toast');
-    el.innerHTML = '';
-
-    var span = document.createElement('span');
-    span.textContent = msg;
-    el.appendChild(span);
-
-    if (actionLabel) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.textContent = actionLabel;
-      btn.addEventListener('click', function () {
-        if (onAction) onAction();
-        hideToast();
-      });
-      el.appendChild(btn);
-    }
-
-    el.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(hideToast, actionLabel ? 6000 : 2200);
-  }
-
-  /* ============================================================
-     9. 버튼 동작
-     ============================================================ */
-  $('btnSample').addEventListener('click', function () {
-    var prev = { t: titleEl.value, b: bodyEl.value, k: kwInput.value };
-    titleEl.value = SAMPLE_TITLE;
-    bodyEl.value = SAMPLE_BODY;
-    kwInput.value = '다이어트 도시락, 다이어트';
-    update();
-    toast('샘플 글을 넣었어요', '되돌리기', function () {
-      titleEl.value = prev.t;
-      bodyEl.value = prev.b;
-      kwInput.value = prev.k;
-      update();
-    });
-  });
-
-  $('btnCopy').addEventListener('click', function () {
-    var t = bodyEl.value;
-    if (!t.trim()) { toast('복사할 내용이 없어요'); return; }
-
-    function fallback() {
-      bodyEl.focus();
-      bodyEl.select();
-      try {
-        document.execCommand('copy');
-        toast('본문을 복사했어요');
-      } catch (e) {
-        toast('복사가 안 됐어요. 직접 선택해 주세요');
-      }
-    }
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(t).then(function () {
-        toast('본문을 복사했어요');
-      }).catch(fallback);
-    } else {
-      fallback();
-    }
-  });
-
-  $('btnClear').addEventListener('click', function () {
-    if (!bodyEl.value && !titleEl.value && !kwInput.value) { toast('이미 비어 있어요'); return; }
-    var prev = { t: titleEl.value, b: bodyEl.value, k: kwInput.value };
-    titleEl.value = '';
-    bodyEl.value = '';
-    kwInput.value = '';
-    update();
-    bodyEl.focus();
-    toast('모두 지웠어요', '되돌리기', function () {
-      titleEl.value = prev.t;
-      bodyEl.value = prev.b;
-      kwInput.value = prev.k;
-      update();
-    });
-  });
-
-  document.querySelectorAll('.pill').forEach(function (p) {
-    p.addEventListener('click', function () {
-      state.goal = parseInt(p.getAttribute('data-goal'), 10) || 1000;
-      document.querySelectorAll('.pill').forEach(function (q) {
-        q.setAttribute('aria-pressed', q === p ? 'true' : 'false');
-      });
-      renderGoal(countText(bodyEl.value).noSpace);
-      p.blur();
-    });
-  });
-
-  $('hlToggle').addEventListener('click', function () {
-    if (!lastMatches.length) { toast('표시할 주의 단어가 없어요'); return; }
-    highlightOn = !highlightOn;
-    this.setAttribute('aria-pressed', highlightOn ? 'true' : 'false');
-    this.lastChild.textContent = highlightOn ? ' 표시 끄기' : ' 본문에 표시';
-    renderHighlight();
-    if (highlightOn) {
-      var v = $('hlView');
-      if (v.scrollIntoView) v.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-    }
-  });
-
-  // 칩 클릭 → 위치·이유 펼치기
-  ['rg-spam', 'rg-med', 'rg-adult'].forEach(function (id) {
-    $(id).addEventListener('click', function (e) {
-      var btn = e.target.closest ? e.target.closest('.chip') : null;
-      if (!btn) return;
-      var tid = btn.getAttribute('data-tid');
-      if (expanded[tid]) delete expanded[tid];
-      else expanded[tid] = true;
-      renderRisk(lastRiskText);
-    });
-  });
-
-  bodyEl.addEventListener('input', scheduleUpdate);
-  titleEl.addEventListener('input', scheduleUpdate);
-  kwInput.addEventListener('input', scheduleUpdate);
-  window.addEventListener('resize', autoGrow);
-
-  /* ============================================================
-     10. v2 공통 분석 도우미
-        - 문단·훅·모바일 가독성·구조·마무리를 한 번에 재는 함수들
-     ============================================================ */
-  var lastDisclosure = false;
-
-  function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
-  function toneOf(r) { return r >= .75 ? 'good' : r >= .45 ? 'mid' : 'bad'; }
-  function clip(s, n) {
-    var a = Array.from(String(s || ''));
-    return a.length > n ? a.slice(0, n).join('') + '…' : a.join('');
-  }
-  function scoreColor(t) {
-    return t >= 90 ? '#03c75a' : t >= 80 ? '#1faa63' : t >= 65 ? '#f59e0b' : t >= 50 ? '#f97316' : '#f04452';
-  }
-  function durFmt(sec) {
-    if (sec < 60) return sec + '초';
-    var m = Math.floor(sec / 60), s = sec % 60;
-    return m + '분' + (s ? ' ' + s + '초' : '');
-  }
-
-  // 빈 줄로 나뉜 문단이 아니라, 줄바꿈으로 나뉜 "한 줄 = 한 문단" 기준
   function paragraphsOf(text) {
     var out = [];
     if (!text) return out;
@@ -2216,7 +2414,7 @@
   }
 
   /* ============================================================
-     11. 글 발행 적합도 지수 (0–100)
+     9. 글 발행 적합도 지수 (0–100)
         길이 25 · 키워드 25 · 구조 20 · 주의 단어 15 · 대가 표시 15
      ============================================================ */
   function computeScore(body, title, c) {
@@ -2243,7 +2441,6 @@
       var kwWords = kw.trim().split(/\s+/).filter(Boolean).length;
       kwPts = (inTitle ? 8 : 0) + (inOpen ? 7 : 0);
       if (kwWords >= 3) {
-        // 롱테일 키워드는 1~2회면 충분하고, 여러 번 반복하면 오히려 어색해진다
         if (cnt >= 1 && per1000 <= 8) kwPts += 10;
         else if (cnt >= 1) kwPts += 6;
       } else if (per1000 >= 3 && per1000 <= 15) kwPts += 10;
@@ -2289,7 +2486,7 @@
     return { total: total, grade: grade, headline: headline, items: items };
   }
 
-  function renderScoreV2(body, title, c) {
+  function renderScore(body, title, c) {
     var res = computeScore(body, title, c);
     var arc = $('scoreArc');
     var num = $('scoreNum');
@@ -2361,11 +2558,9 @@
   }
 
   /* ============================================================
-     12. 키워드 평가 & 니치 키워드 추천
+     10. 키워드 평가 & 니치 키워드 (선택)
      ============================================================ */
   var NICHE_SUFFIX = ['내돈내산 솔직후기', '단점 비교', '가성비 추천', '실사용 2주', '초보 가이드', '구매 전 체크'];
-  var kwxSel = '';
-  var kwxTitleIdx = 0;
 
   function kwSpecificity(kw) {
     var words = kw.trim().split(/\s+/).filter(Boolean).length;
@@ -2437,7 +2632,7 @@
     $('kwxBase').textContent = base ? '기준: ' + base : '키워드를 넣으면 6개를 만들어 드려요';
 
     if (!base) {
-      kwxSel = '';
+      state.kwSel = '';
       chipsWrap.innerHTML = '<p class="kwx-base">추천 패턴: 내돈내산 솔직후기 · 단점 비교 · 가성비 추천 · 실사용 2주 · 초보 가이드 · 구매 전 체크</p>';
       preview.hidden = true;
       preview.innerHTML = '';
@@ -2447,416 +2642,49 @@
     var chips = NICHE_SUFFIX
       .filter(function (s) { return base.indexOf(s) === -1; })
       .map(function (s) { return base + ' ' + s; });
-    if (kwxSel && chips.indexOf(kwxSel) === -1) kwxSel = '';
+    if (state.kwSel && chips.indexOf(state.kwSel) === -1) state.kwSel = '';
 
-    chipsWrap.innerHTML = chips.map(function (t) {
-      return '<button class="chip niche" type="button" data-chip="' + esc(t) + '" aria-pressed="' + (kwxSel === t ? 'true' : 'false') + '">' + esc(t) + '</button>';
+    var html = chips.map(function (t) {
+      var on = state.kwSel === t;
+      return '<button class="chip niche" type="button" data-chip="' + esc(t) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+               (on ? '✓ ' : '') + esc(t) +
+             '</button>';
     }).join('');
 
+    chipsWrap.innerHTML = html;
     renderNichePreview();
   }
 
   function renderNichePreview() {
     var box = $('kwxPreview');
-    if (!kwxSel) {
+    if (!state.kwSel) {
       box.hidden = true;
       box.innerHTML = '';
       return;
     }
     box.hidden = false;
-    var titles = titleCandidates(kwxSel);
-    var idx = kwxTitleIdx % titles.length;
+    var titles = titleCandidates(state.kwSel);
+    var idx = state.titleIdx % titles.length;
     var t = titles[idx];
     var tlen = Array.from(t).length;
-    var hook = hookLine(kwxSel);
+    var hook = hookLine(state.kwSel);
 
     box.innerHTML =
-      '<p class="kwx-apply-kw">선택한 니치 키워드 <b>' + esc(kwxSel) + '</b> — 이 키워드로 제목과 첫 문단을 바꿔요.</p>' +
-      '<span class="kwx-title-label">추천 제목 ' + (idx + 1) + '/' + titles.length + '</span>' +
+      '<p class="kwx-apply-kw">선택한 니치 키워드 <b>' + esc(state.kwSel) + '</b> — 마지막 새 초안에서 제목과 첫 문단에 이 키워드를 씁니다.</p>' +
+      '<span class="kwx-title-label">새 초안 제목 ' + (idx + 1) + '/' + titles.length + '</span>' +
       '<p class="kwx-title">' + esc(t) + '</p>' +
       '<p class="kwx-title-meta"><span>제목 <b>' + tlen + '자</b></span><span>' +
         (tlen <= 34 ? '네이버 목록에서 대부분 보여요' : '길어서 모바일에서 잘릴 수 있어요') +
       '</span></p>' +
       '<p class="kwx-hook">첫 문단 훅: <b>' + esc(hook) + '</b></p>' +
       '<div class="kwx-actions">' +
-        '<button class="btn primary" type="button" data-act="apply">이 키워드로 제목·본문 적용</button>' +
         '<button class="btn" type="button" data-act="next-title">다른 제목 보기</button>' +
+        '<button class="btn ghost" type="button" data-act="clear-kw">선택 해제</button>' +
       '</div>';
   }
 
-  var undoSnapshot = null;
-  function pushUndo() {
-    undoSnapshot = { t: titleEl.value, b: bodyEl.value, k: kwInput.value };
-  }
-  function undoLast() {
-    if (!undoSnapshot) return;
-    titleEl.value = undoSnapshot.t;
-    bodyEl.value = undoSnapshot.b;
-    kwInput.value = undoSnapshot.k;
-    undoSnapshot = null;
-    update();
-    toast('되돌렸어요');
-  }
-
-  function applyNiche() {
-    if (!kwxSel) return;
-    var kw = kwxSel;
-    var titles = titleCandidates(kw);
-    var t = titles[kwxTitleIdx % titles.length];
-
-    pushUndo();
-
-    // 1) 타겟 키워드: 첫 키워드를 니치 키워드로 교체 (나머지는 유지)
-    var list = parseKeywords(kwInput.value);
-    if (list.length) { list[0] = kw; kwInput.value = list.join(', '); }
-    else kwInput.value = kw;
-
-    // 2) 제목 교체
-    titleEl.value = t;
-
-    // 3) 첫 문단 훅: 이미 키워드가 첫 문단에 없을 때만
-    var body = bodyEl.value;
-    var ps = paragraphsOf(body);
-    var first = ps.length ? ps[0].text : '';
-    if (!first || countOcc(first, kw) === 0) {
-      var hook = hookLine(kw);
-      body = hook + (body.trim() ? '\n\n' + body.replace(/^\n+/, '') : '');
-      bodyEl.value = body;
-    }
-
-    update();
-    toast('제목과 첫 문단에 적용했어요 · 본문에도 한두 번 더', '되돌리기', undoLast);
-  }
-
-  $('kwLab').addEventListener('click', function (e) {
-    var chip = e.target.closest ? e.target.closest('[data-chip]') : null;
-    if (chip) {
-      var v = chip.getAttribute('data-chip');
-      kwxSel = (kwxSel === v) ? '' : v;
-      kwxTitleIdx = 0;
-      renderKwLab(titleEl.value, bodyEl.value, countText(bodyEl.value));
-      return;
-    }
-    var act = e.target.closest ? e.target.closest('[data-act]') : null;
-    if (!act) return;
-    var a = act.getAttribute('data-act');
-    if (a === 'next-title') {
-      kwxTitleIdx = (kwxTitleIdx + 1) % titleCandidates(kwxSel).length;
-      renderNichePreview();
-    } else if (a === 'apply') {
-      applyNiche();
-    }
-  });
-
   /* ============================================================
-     12-2. 실시간 검색량 — 내 네이버 검색광고 API 키 (BYOK)
-        · 키는 방문자 브라우저 localStorage 에만 저장 (서버 저장 없음)
-        · 조회는 WORKER_URL(Cloudflare Worker)을 거쳐 네이버로 전달
-        · 네이버가 준 값과 이 도구가 계산한 값은 화면에서 구분해 표시
-     ============================================================ */
-  var LIVE_LS_KEY = 'nbc_searchad_v1';
-  var liveEl = $('kwLive');
-  var liveToggleEl = $('kwLiveToggle');
-  var liveChipEl = $('kwLiveChip');
-  var liveCustomerEl = $('kwLiveCustomer');
-  var liveApiKeyEl = $('kwLiveKey');
-  var liveSecretEl = $('kwLiveSecret');
-  var liveMsgEl = $('kwLiveMsg');
-  var liveResultEl = $('kwLiveResult');
-  var liveRunBtn = $('kwLiveRun');
-  var liveSaveBtn = $('kwLiveSave');
-  var liveClearBtn = $('kwLiveClear');
-  var liveBusy = false;
-
-  function liveSavedKeys() {
-    var raw = null;
-    try { raw = window.localStorage.getItem(LIVE_LS_KEY); } catch (e) { return null; }
-    if (!raw) return null;
-    try {
-      var o = JSON.parse(raw);
-      if (o && o.customerId && o.apiKey && o.secretKey) return o;
-    } catch (e) { /* 깨진 값은 없는 것으로 */ }
-    return null;
-  }
-
-  function livePersist(f) {
-    try {
-      window.localStorage.setItem(LIVE_LS_KEY, JSON.stringify({
-        v: 1, customerId: f.customerId, apiKey: f.apiKey, secretKey: f.secretKey
-      }));
-      return true;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  function liveForget() {
-    try { window.localStorage.removeItem(LIVE_LS_KEY); } catch (e) { /* noop */ }
-  }
-
-  function liveMark(saved) {
-    if (saved) {
-      liveChipEl.textContent = '연결됨';
-      liveChipEl.className = 'kwlive-chip on';
-    } else {
-      liveChipEl.textContent = '미연결';
-      liveChipEl.className = 'kwlive-chip';
-    }
-  }
-
-  function liveSyncFields() {
-    var saved = liveSavedKeys();
-    if (saved) {
-      liveCustomerEl.value = saved.customerId;
-      liveApiKeyEl.value = saved.apiKey;
-      liveSecretEl.value = saved.secretKey;
-    }
-    liveMark(!!saved);
-  }
-
-  function liveOpen(open) {
-    if (open) liveEl.classList.add('open');
-    else liveEl.classList.remove('open');
-    liveToggleEl.setAttribute('aria-expanded', open ? 'true' : 'false');
-  }
-
-  function liveShow(kind, msg, sub) {
-    liveMsgEl.className = 'kwlive-msg show ' + kind;
-    liveMsgEl.innerHTML = esc(msg) + (sub ? '<small>' + esc(sub) + '</small>' : '');
-  }
-
-  function liveClearMsg() {
-    liveMsgEl.className = 'kwlive-msg';
-    liveMsgEl.textContent = '';
-  }
-
-  function liveForm() {
-    return {
-      customerId: liveCustomerEl.value.replace(/[^0-9]/g, ''),
-      apiKey: liveApiKeyEl.value.trim(),
-      secretKey: liveSecretEl.value.trim()
-    };
-  }
-
-  function liveFieldError(f) {
-    if (!f.customerId) return 'CUSTOMER_ID 를 넣어 주세요. (숫자만)';
-    if (f.apiKey.length < 10) return 'API Key 를 넣어 주세요.';
-    if (f.secretKey.length < 10) return 'Secret Key 를 넣어 주세요.';
-    return '';
-  }
-
-  function liveCompClass(v) {
-    if (v === '낮음') return 'low';
-    if (v === '중간') return 'mid';
-    if (v === '높음') return 'high';
-    return '';
-  }
-
-  function liveTimeLabel(iso) {
-    var d = iso ? new Date(iso) : new Date();
-    if (isNaN(d.getTime())) d = new Date();
-    var hh = d.getHours();
-    var mm = d.getMinutes();
-    return (hh < 10 ? '0' + hh : hh) + ':' + (mm < 10 ? '0' + mm : mm) + ' 조회';
-  }
-
-  function liveRender(data) {
-    var rows = Array.isArray(data.rows) ? data.rows : [];
-    if (!rows.length) {
-      liveResultEl.hidden = true;
-      liveResultEl.innerHTML = '';
-      liveShow('info', '결과가 비어 있어요.', '씨앗 키워드를 바꿔 다시 조회해 보세요.');
-      return;
-    }
-    var seed = String(data.keyword || '').split(',')[0].replace(/\s+/g, '');
-    var body = rows.map(function (r) {
-      var kw = String(r.relKeyword || '');
-      var isSeed = seed && kw.replace(/\s+/g, '') === seed;
-      var depth = (r.plAvgDepth === null || r.plAvgDepth === undefined || !isFinite(r.plAvgDepth))
-        ? '-'
-        : Number(r.plAvgDepth).toFixed(1);
-      return '<tr' + (isSeed ? ' class="seed"' : '') + '>' +
-        '<th scope="row">' + esc(kw) +
-          (isSeed ? '<span class="kwlive-seed-tag">내 키워드</span>' : '') + '</th>' +
-        '<td>' + esc(r.monthlyPcQcCntLabel || '-') + '</td>' +
-        '<td>' + esc(r.monthlyMobileQcCntLabel || '-') + '</td>' +
-        '<td><b>' + Number(r.monthlyTotal || 0).toLocaleString('ko-KR') + '</b></td>' +
-        '<td><span class="kwlive-comp ' + liveCompClass(r.compIdx) + '">' + esc(r.compIdx || '-') + '</span></td>' +
-        '<td>' + depth + '</td>' +
-        '</tr>';
-    }).join('');
-
-    liveResultEl.innerHTML =
-      '<div class="kwlive-result-head">' +
-        '<span class="kwlive-src"><i aria-hidden="true"></i>네이버 검색광고 API 데이터</span>' +
-        '<span class="kwlive-when">' + esc(liveTimeLabel(data.fetchedAt)) + ' · 상위 ' + rows.length + '개</span>' +
-      '</div>' +
-      '<div class="kwlive-tablewrap"><table class="kwlive-table">' +
-        '<caption class="sr-only">네이버 검색광고 연관 키워드의 월간 검색량과 경쟁 정도</caption>' +
-        '<thead><tr>' +
-          '<th scope="col">키워드</th><th scope="col">PC</th><th scope="col">모바일</th>' +
-          '<th scope="col">합계</th><th scope="col">경쟁</th><th scope="col">노출</th>' +
-        '</tr></thead>' +
-        '<tbody>' + body + '</tbody>' +
-      '</table></div>' +
-      '<p class="kwlive-foot">검색량은 네이버가 집계한 <b>월간 검색수</b>예요. “&lt; 10” 은 10 미만이라는 뜻이고, ' +
-        '노출은 평균 노출 순위(작을수록 위)예요. 이 표는 <b>네이버 검색광고 API 가 준 값</b>이고, ' +
-        '위쪽 평가·추천은 이 도구가 계산한 값이에요.</p>';
-    liveResultEl.hidden = false;
-  }
-
-  function liveSeeds() {
-    return parseKeywords(kwInput.value).slice(0, 5).join(',');
-  }
-
-  function liveRun() {
-    if (liveBusy) return;
-
-    var seeds = liveSeeds();
-    if (!seeds) {
-      liveOpen(true);
-      liveShow('warn', '먼저 위쪽에 타겟 키워드를 넣어 주세요.');
-      if (kwInput) kwInput.focus();
-      return;
-    }
-
-    if (!WORKER_URL) {
-      liveOpen(true);
-      liveShow(
-        'info',
-        '실시간 조회 서버 연결 준비 중입니다',
-        '조회 서버(Cloudflare Worker) 주소가 아직 연결되지 않았어요. 그전까지는 위의 키워드 평가·니치 추천을 그대로 쓸 수 있어요.'
-      );
-      return;
-    }
-
-    var f = liveForm();
-    var bad = liveFieldError(f);
-    if (bad) {
-      liveOpen(true);
-      liveShow('warn', bad);
-      return;
-    }
-
-    livePersist(f);
-    liveMark(true);
-
-    liveBusy = true;
-    liveRunBtn.disabled = true;
-    var restore = liveRunBtn.innerHTML;
-    liveRunBtn.textContent = '조회 중…';
-    liveShow('info', '네이버에서 검색량을 가져오는 중이에요…');
-
-    var opts = {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        customerId: f.customerId,
-        apiKey: f.apiKey,
-        secretKey: f.secretKey,
-        keyword: seeds
-      })
-    };
-    var timer = 0;
-    try {
-      var ctrl = new AbortController();
-      opts.signal = ctrl.signal;
-      timer = setTimeout(function () { ctrl.abort(); }, 15000);
-    } catch (e) { /* AbortController 없는 브라우저는 그냥 진행 */ }
-
-    function done() {
-      liveBusy = false;
-      liveRunBtn.disabled = false;
-      liveRunBtn.innerHTML = restore;
-      if (timer) clearTimeout(timer);
-    }
-
-    var url = WORKER_URL.replace(/\/+$/, '') + '/keywordstool';
-
-    fetch(url, opts)
-      .then(function (res) {
-        return res.json().catch(function () { return null; }).then(function (body) {
-          return { res: res, body: body };
-        });
-      })
-      .then(function (r) {
-        done();
-        if (r.res.ok && r.body && r.body.ok) {
-          liveClearMsg();
-          liveRender(r.body);
-          return;
-        }
-        var code = r.body && r.body.error ? r.body.error.code : '';
-        var msg = r.body && r.body.error ? r.body.error.message : '';
-        if (code === 'invalid_credentials') {
-          liveShow('err', '키를 확인해 주세요.',
-            'CUSTOMER_ID · API Key · Secret Key 중 하나가 맞지 않아요. 재발급했다면 세 값을 모두 새로 넣어 주세요.');
-        } else if (code === 'rate_limited') {
-          liveShow('warn', '요청이 너무 많아요.', '잠시 뒤에 다시 시도해 주세요.');
-        } else if (code === 'forbidden_origin') {
-          liveShow('err', '이 주소에서는 조회 서버를 쓸 수 없어요.', '조회 서버의 허용 출처 설정을 확인해 주세요.');
-        } else if (code === 'bad_keyword' || code === 'bad_customer_id' || code === 'bad_api_key' || code === 'bad_secret_key') {
-          liveShow('warn', msg || '입력값을 확인해 주세요.');
-        } else if (!r.body) {
-          liveShow('err', '응답을 읽지 못했어요.', '잠시 뒤 다시 시도해 주세요.');
-        } else {
-          liveShow('err', msg || '검색량을 가져오지 못했어요.', '잠시 뒤 다시 시도해 주세요.');
-        }
-      })
-      .catch(function (err) {
-        done();
-        if (err && err.name === 'AbortError') {
-          liveShow('warn', '시간이 너무 오래 걸려요.', '네트워크가 느리거나 네이버 API 가 응답하지 않아요. 잠시 뒤 다시 시도해 주세요.');
-        } else {
-          liveShow('err', '조회 서버에 연결하지 못했어요.', '주소가 맞는지, 서버가 켜져 있는지 확인해 주세요.');
-        }
-      });
-  }
-
-  if (liveToggleEl) {
-    liveToggleEl.addEventListener('click', function () {
-      liveOpen(!liveEl.classList.contains('open'));
-    });
-  }
-  if (liveSaveBtn) {
-    liveSaveBtn.addEventListener('click', function () {
-      var f = liveForm();
-      var bad = liveFieldError(f);
-      if (bad) { liveOpen(true); liveShow('warn', bad); return; }
-      if (!livePersist(f)) {
-        liveShow('err', '이 브라우저에는 저장하지 못했어요.',
-          '시크릿 모드 등 저장이 막힌 상태예요. 이번 조회에는 그대로 쓸 수 있지만, 창을 닫으면 사라집니다.');
-        return;
-      }
-      liveMark(true);
-      liveShow('ok', '이 브라우저에 저장했어요.', '다음에 이 사이트를 열면 자동으로 채워집니다.');
-    });
-  }
-  if (liveClearBtn) {
-    liveClearBtn.addEventListener('click', function () {
-      liveForget();
-      liveCustomerEl.value = '';
-      liveApiKeyEl.value = '';
-      liveSecretEl.value = '';
-      liveResultEl.hidden = true;
-      liveResultEl.innerHTML = '';
-      liveMark(false);
-      liveShow('info', '저장한 키를 지웠어요.', '이 브라우저에는 이제 남아 있지 않습니다.');
-    });
-  }
-  if (liveRunBtn) liveRunBtn.addEventListener('click', liveRun);
-
-  [liveCustomerEl, liveApiKeyEl, liveSecretEl].forEach(function (el) {
-    if (!el) return;
-    el.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') { e.preventDefault(); liveRun(); }
-    });
-  });
-
-  liveSyncFields();
-
-  /* ============================================================
-     13. 예상 체류시간 · 리텐션 점수
+     11. 리텐션 점수 + 고칠 곳(체크박스)
         훅 30 · 모바일 가독성 30 · 소제목/사진 20 · 마무리 20
      ============================================================ */
   function computeRetention(body, c) {
@@ -2891,13 +2719,83 @@
            '<div class="mini"><i style="width:' + Math.round(r * 100) + '%"></i></div></div>';
   }
 
-  function renderRetention(body, c) {
+  function collectNotes(body, c) {
     var res = computeRetention(body, c);
+    if (!res) return { res: null, notes: [] };
+
+    var notes = [];
+
+    if (res.hook.score < 22) {
+      notes.push({
+        key: 'hook',
+        kind: '훅',
+        title: '첫 3줄 훅이 약해요',
+        body: res.hook.flat
+          ? '인사말·설명으로 시작하면 첫 화면에서 이탈하기 쉬워요. 숫자·질문·궁금증 중 하나로 시작해 보세요.'
+          : '첫 3줄에 숫자나 질문, 궁금증을 하나 넣으면 계속 읽을 이유가 생겨요.',
+        snippet: '현재: ' + clip(res.hook.first, 70),
+        start: res.ps[0] ? res.ps[0].start : null,
+        len: 0
+      });
+    }
+
+    res.mob.walls.slice(0, 3).forEach(function (w) {
+      notes.push({
+        key: 'split:' + (w.idx - 1),
+        kind: '문단',
+        title: '문단 ' + w.idx + ' · ' + fmt(w.len) + '자 (모바일 약 ' + w.lines + '줄)',
+        body: '한 문단이 길면 모바일에서 벽처럼 보여요. 2~3줄(100자 안팎)로 끊어 주세요.',
+        snippet: clip(w.text, 80),
+        start: w.start,
+        len: w.end - w.start
+      });
+    });
+
+    if (res.st.headings === 0) {
+      notes.push({
+        key: 'headings',
+        kind: '구조',
+        title: '소제목이 없어요',
+        body: '[소제목] 자리를 ' + res.st.need + '곳 이상 넣으면 읽는 리듬이 생겨요. 400~600자마다 하나면 충분합니다.'
+      });
+    }
+    if (res.st.photos === 0) {
+      notes.push({
+        key: 'photos',
+        kind: '구조',
+        title: '사진 자리가 없어요',
+        body: '[사진] 자리를 2~3곳 표시해 두면 글이 덜 빽빽해 보여요.'
+      });
+    }
+    if (res.end.score < 20) {
+      var lastP = res.ps[res.ps.length - 1];
+      notes.push({
+        key: 'ending',
+        kind: '마무리',
+        title: '마무리가 뚝 끊겨요',
+        body: '마지막에 2~3줄 정리 + 질문 한 줄(예: “궁금한 점은 댓글로 남겨 주세요”)이 있으면 완독률이 올라가요.',
+        snippet: '현재: ' + clip(res.end.text, 70),
+        start: lastP ? lastP.start : null,
+        len: 0
+      });
+    }
+
+    return { res: res, notes: notes };
+  }
+
+  function noteOn(key) { return state.notes[key] !== false; }
+
+  function renderRetention(body, c) {
+    var pack = collectNotes(body, c);
+    var res = pack.res;
+    var notes = pack.notes;
+
     var numEl = $('retNum');
     var badge = $('retBadge');
     var notesEl = $('retNotes');
     var countEl = $('retNoteCount');
     var catsEl = $('retCats');
+    var pickBar = $('retPickBar');
 
     if (!res) {
       numEl.textContent = '0';
@@ -2908,8 +2806,8 @@
       $('retRead').textContent = '–';
       catsEl.innerHTML = '';
       countEl.textContent = '본문을 넣으면 짚어 드려요';
-      notesEl.innerHTML = '<li class="ret-note ok"><div class="ret-note-title">아직 채점할 글이 없어요</div>' +
-        '<p class="ret-note-body">본문을 붙여넣으면 첫 3줄 훅부터 마무리까지 어디를 고칠지 알려드려요.</p></li>';
+      notesEl.innerHTML = '';
+      pickBar.hidden = true;
       return;
     }
 
@@ -2927,89 +2825,55 @@
       catHtml('소제목·사진 리듬', res.st.hPart + res.st.pPart, 20) +
       catHtml('마무리 CTA', res.end.score, 20);
 
-    // ---- 고칠 곳 모으기 ----
-    var notes = [];
-
-    if (res.hook.score < 22) {
-      notes.push({
-        title: '첫 3줄 훅이 약해요',
-        body: res.hook.flat
-          ? '인사말·설명으로 시작하면 첫 화면에서 이탈하기 쉬워요. 숫자·질문·궁금증 중 하나로 시작해 보세요.'
-          : '첫 3줄에 숫자나 질문, 궁금증을 하나 넣으면 계속 읽을 이유가 생겨요.',
-        snippet: '현재: ' + clip(res.hook.first, 70),
-        start: res.ps[0] ? res.ps[0].start : null,
-        len: 0
-      });
-    }
-
-    res.mob.walls.slice(0, 3).forEach(function (w) {
-      notes.push({
-        title: '문단 ' + w.idx + ' · ' + fmt(w.len) + '자 (모바일 약 ' + w.lines + '줄)',
-        body: '한 문단이 길면 모바일에서 벽처럼 보여요. 2~3줄(100자 안팎)로 끊어 주세요.',
-        snippet: clip(w.text, 80),
-        start: w.start,
-        len: w.end - w.start
-      });
-    });
-
-    if (res.st.headings === 0) {
-      notes.push({
-        title: '소제목이 없어요',
-        body: '[소제목]을 ' + res.st.need + '개 이상 넣으면 읽는 리듬이 생겨요. 400~600자마다 하나면 충분합니다.'
-      });
-    }
-    if (res.st.photos === 0) {
-      notes.push({
-        title: '사진 자리가 없어요',
-        body: '[사진] 위치를 2~3곳 표시해 두면 글이 덜 빽빽해 보여요. 자동 다듬기로도 넣을 수 있어요.'
-      });
-    }
-    if (res.end.score < 20) {
-      var lastP = res.ps[res.ps.length - 1];
-      notes.push({
-        title: '마무리가 뚝 끊겨요',
-        body: '마지막에 2~3줄 정리 + 질문 한 줄(예: “궁금한 점은 댓글로 남겨 주세요”)이 있으면 완독률이 올라가요.',
-        snippet: '현재: ' + clip(res.end.text, 70),
-        start: lastP ? lastP.start : null,
-        len: 0
-      });
-    }
-
-    countEl.textContent = notes.length ? notes.length + '곳' : '걸리는 곳 없음';
+    // 없어진 제안의 체크 상태는 정리
+    var alive = Object.create(null);
+    notes.forEach(function (n) { alive[n.key] = true; });
+    Object.keys(state.notes).forEach(function (k) { if (!alive[k]) delete state.notes[k]; });
 
     if (!notes.length) {
+      countEl.textContent = '걸리는 곳 없음';
       notesEl.innerHTML = '<li class="ret-note ok"><div class="ret-note-title">지금 구조는 좋아요 ✓</div>' +
         '<p class="ret-note-body">훅·문단 길이·소제목·마무리에서 크게 걸리는 곳이 없어요. 이대로 발행해도 좋습니다.</p></li>';
+      pickBar.hidden = true;
       return;
     }
 
+    countEl.textContent = notes.length + '곳';
     notesEl.innerHTML = notes.map(function (n) {
-      return '<li class="ret-note">' +
-        '<div class="ret-note-title">' + esc(n.title) + '</div>' +
-        '<p class="ret-note-body">' + n.body + '</p>' +
-        (n.snippet ? '<p class="ret-note-snip"><b>본문</b> ' + esc(n.snippet) + '</p>' : '') +
+      var on = noteOn(n.key);
+      return '<li class="ret-note' + (on ? ' picked' : '') + '">' +
+        '<label class="ret-note-check">' +
+          '<input type="checkbox" data-note="' + esc(n.key) + '"' + (on ? ' checked' : '') + '>' +
+          '<span class="ret-note-main">' +
+            '<span class="ret-note-title"><span class="ret-note-kind">' + esc(n.kind) + '</span>' + esc(n.title) + '</span>' +
+            '<span class="ret-note-body">' + n.body + '</span>' +
+            (n.snippet ? '<span class="ret-note-snip"><b>본문</b> ' + esc(n.snippet) + '</span>' : '') +
+          '</span>' +
+        '</label>' +
         (typeof n.start === 'number'
-          ? '<button class="ret-note-btn" type="button" data-start="' + n.start + '" data-len="' + (n.len || 0) + '">본문에서 보기</button>'
+          ? '<div class="ret-note-actions"><button class="ret-note-btn" type="button" data-start="' + n.start + '" data-len="' + (n.len || 0) + '">본문에서 보기</button></div>'
           : '') +
       '</li>';
     }).join('');
+
+    pickBar.hidden = false;
+    renderPickBar(notes);
   }
 
-  // 고칠 곳 → 본문에서 해당 위치 선택
-  $('retNotes').addEventListener('click', function (e) {
-    var btn = e.target.closest ? e.target.closest('[data-start]') : null;
-    if (!btn) return;
-    var s = parseInt(btn.getAttribute('data-start'), 10);
-    var l = parseInt(btn.getAttribute('data-len'), 10) || 0;
-    if (isNaN(s)) return;
-    bodyEl.focus();
-    try { bodyEl.setSelectionRange(s, s + l); } catch (err) {}
-    toast('본문에서 해당 위치를 선택했어요');
-  });
+  function renderPickBar(notes) {
+    if (!notes) {
+      var pack = collectNotes(bodyEl.value, countText(bodyEl.value));
+      notes = pack.notes;
+    }
+    var on = 0;
+    notes.forEach(function (n) { if (noteOn(n.key)) on++; });
+    $('retPickText').innerHTML = notes.length
+      ? '<b>' + on + '개</b> 선택됨 · ' + (notes.length - on) + '개 해제 — 체크한 제안만 새 초안에 반영돼요'
+      : '고칠 곳이 없어 반영할 제안도 없어요';
+  }
 
   /* ============================================================
-     14. 리텐션 개선 자동 다듬기
-        - 긴 문단을 2~3줄 단위로 나누고, [사진]·[소제목] 자리와 훅을 넣는다
+     12. 새 초안 만들기 (니치 키워드 + 체크한 제안)
      ============================================================ */
   function splitSentences(t) {
     var out = [], buf = '';
@@ -3049,70 +2913,121 @@
     return out.filter(Boolean);
   }
 
-  function polishBody(body, c) {
+  function buildNewDraft() {
+    var body = bodyEl.value;
+    if (!body.trim()) return null;
+
     var ps = paragraphsOf(body);
-    if (!ps.length) return body;
-    var kw = parseKeywords(kwInput.value)[0] || '';
+    if (!ps.length) return null;
 
+    var kw = state.kwSel || '';
+    var plan = [];
     var blocks = [];
-    ps.forEach(function (p) {
-      var len = Array.from(p.text).length;
-      if (len > 140 || Math.ceil(len / 30) > 3) {
-        chunkParagraph(p.text, 100).forEach(function (ch) { blocks.push(ch); });
-      } else {
-        blocks.push(p.text);
+
+    var splitCount = 0;
+    ps.forEach(function (p, i) {
+      if (noteOn('split:' + i)) {
+        var chunks = chunkParagraph(p.text, 100);
+        if (chunks.length > 1) {
+          splitCount++;
+          chunks.forEach(function (ch) { blocks.push(ch); });
+          return;
+        }
       }
+      blocks.push(p.text);
     });
+    if (splitCount) plan.push('긴 문단 ' + splitCount + '곳 나누기');
 
-    var joined = blocks.join('\n\n');
-    var hasPhoto = /\[(사진|이미지)\]|^(사진|이미지)$/m.test(joined);
-    var hasHead = /^\[소제목\]|^#{1,3}\s/m.test(joined);
+    var hasPhoto = /\[사진\]/.test(body);
+    var hasHead = /\[소제목\]/.test(body);
 
-    // 1) 훅이 약하면 한 줄 보강
-    var hook = analyzeHook(body);
-    if (hook.score < 22) {
-      var h = kw
-        ? kw + ', 직접 써보고 2주 뒤에 남은 것만 적었습니다.'
-        : '결론부터 말하면, 써보고 남는 건 딱 두 가지였습니다.';
-      blocks.unshift(h);
+    var hookAdded = false;
+    var firstText = blocks.length ? blocks[0] : '';
+    if (kw && countOcc(firstText, kw) === 0) {
+      blocks.unshift(hookLine(kw));
+      hookAdded = true;
+      plan.push('첫 문단에 키워드·훅');
+    } else if (!kw && noteOn('hook')) {
+      blocks.unshift('결론부터 말하면, 써보고 남는 건 딱 두 가지였습니다.');
+      hookAdded = true;
+      plan.push('첫 3줄 훅 보강');
+    } else if (kw && noteOn('hook') && !hookAdded) {
+      blocks.unshift(hookLine(kw));
+      hookAdded = true;
+      plan.push('첫 3줄 훅 보강');
     }
 
-    // 2) 사진 자리 (앞쪽 문단 뒤)
-    var photoIdx = -1;
-    if (!hasPhoto) {
-      photoIdx = Math.min(2, blocks.length);
-      blocks.splice(photoIdx, 0, '[사진]');
+    if (noteOn('photos') && !hasPhoto) {
+      var pi = clamp(Math.round(blocks.length * 0.2), 1, Math.max(1, blocks.length - 1));
+      blocks.splice(pi, 0, '[사진]');
+      plan.push('사진 자리');
     }
 
-    // 3) 소제목 자리 (중간, 사진 자리와 최소 두 칸 떨어뜨림)
-    if (!hasHead) {
-      var minHi = photoIdx >= 0 ? photoIdx + 2 : 1;
-      var hi = Math.round(blocks.length * .5);
-      hi = clamp(hi, minHi, Math.max(minHi, blocks.length - 1));
+    if (noteOn('headings') && !hasHead) {
+      var hi = clamp(Math.round(blocks.length * 0.45), 2, Math.max(2, blocks.length - 1));
       blocks.splice(hi, 0, '[소제목]');
+      plan.push('소제목 자리');
     }
 
-    return blocks.join('\n\n');
+    if (noteOn('ending')) {
+      blocks.push('한 줄 정리: [가장 중요한 결론 한 줄]');
+      blocks.push('궁금한 점이나 다른 경험은 댓글로 남겨 주세요 — 다음 글에 반영할게요.');
+      plan.push('마무리 정리 + 질문');
+    }
+
+    var title = titleEl.value;
+    if (kw) {
+      var titles = titleCandidates(kw);
+      title = titles[state.titleIdx % titles.length];
+      plan.unshift('제목 교체');
+    }
+
+    return {
+      text: blocks.join('\n\n'),
+      title: title,
+      plan: plan,
+      kw: kw,
+      hookAdded: hookAdded
+    };
   }
 
-  $('btnRetFix').addEventListener('click', function () {
-    var body = bodyEl.value;
-    if (!body.trim()) { toast('먼저 본문을 붙여넣어 주세요'); return; }
-    var c = countText(body);
-    pushUndo();
-    bodyEl.value = polishBody(body, c);
-    update();
-    bodyEl.focus();
-    toast('문단을 나누고 [사진]·[소제목] 자리를 넣었어요', '되돌리기', undoLast);
-  });
+  function renderRewritePlan() {
+    var wrap = $('rewritePlan');
+    var pills = [];
+
+    if (state.kwSel) {
+      pills.push('<span class="plan-pill on">키워드 <b>' + esc(clip(state.kwSel, 22)) + '</b></span>');
+    } else {
+      pills.push('<span class="plan-pill">키워드 <b>그대로</b></span>');
+    }
+
+    var pack = collectNotes(bodyEl.value, countText(bodyEl.value));
+    var notes = pack.notes || [];
+    var on = notes.filter(function (n) { return noteOn(n.key); }).length;
+
+    if (!notes.length) {
+      pills.push('<span class="plan-pill on">리텐션 <b>수정 없음</b></span>');
+    } else if (on) {
+      pills.push('<span class="plan-pill on">리텐션 <b>' + on + '개</b> 반영</span>');
+    } else {
+      pills.push('<span class="plan-pill">리텐션 <b>선택 없음</b></span>');
+    }
+
+    wrap.innerHTML = pills.join('') +
+      '<span class="plan-pill">초안 <b>공백 제외 ' + fmt(countText(bodyEl.value).noSpace) + '자</b></span>';
+  }
+
+  function renderResultsMeta(c) {
+    var t = titleEl.value.trim();
+    $('resultsMeta').textContent = (t ? '「' + clip(t, 34) + '」 · ' : '') + '공백 제외 ' + fmt(c.noSpace) + '자';
+  }
 
   /* ============================================================
-     15. AI 리라이팅 프롬프트 (₩0 — ChatGPT/Claude에 붙여넣기용)
+     13. AI 프롬프트
      ============================================================ */
   function buildPrompt() {
-    var title = titleEl.value.trim();
+    var title = (lastDraft && lastDraft.title) || titleEl.value.trim();
     var kws = parseKeywords(kwInput.value);
-    var base = kws[0] || '';
     var risk = [];
     lastMatches.forEach(function (m) {
       if (risk.indexOf(m.term.label) === -1) risk.push(m.term.label);
@@ -3123,7 +3038,7 @@
     lines.push('');
     lines.push('[역할] 한국어 네이버 블로그 에디터. 직접 겪은 일처럼, 과장 없이 씁니다.');
     lines.push('[타겟 키워드] ' + (kws.length ? kws.join(', ') : '없음'));
-    if (base) lines.push('[추천 니치 키워드] ' + (kwxSel || base + ' 내돈내산 솔직후기'));
+    if (state.kwSel) lines.push('[적용할 니치 키워드] ' + state.kwSel);
     lines.push('[현재 제목] ' + (title || '없음'));
     lines.push('');
     lines.push('[목표]');
@@ -3134,38 +3049,860 @@
     lines.push('5. 마지막은 3줄 정리 + 질문 한 줄(댓글 유도)로 끝낸다.');
     lines.push('6. 가격·기간·수치 같은 사실은 바꾸지 않는다. 최상급·효능 단정·구매 재촉 표현은 쓰지 않는다.');
     lines.push('7. 협찬·대가 표시 문구는 그대로 유지한다.');
-    if (risk.length) lines.push('8. 아래 표현은 다른 말로 바꾼다: ' + risk.slice(0, 15).join(', '));
+
+    var pack = collectNotes(bodyEl.value, countText(bodyEl.value));
+    var chosen = (pack.notes || []).filter(function (n) { return noteOn(n.key); });
+    if (chosen.length) {
+      lines.push('');
+      lines.push('[이번에 반영할 개선]');
+      chosen.forEach(function (n, i) { lines.push((i + 1) + '. ' + n.title + ' — ' + n.body); });
+    }
+    if (state.kwSel) {
+      lines.push('[제목 규칙] 제목에 "' + state.kwSel + '"를 넣고 34자 이내로.');
+    }
+    if (risk.length) {
+      lines.push('');
+      lines.push('[다른 말로 바꿀 표현] ' + risk.slice(0, 15).join(', '));
+    }
     lines.push('');
     lines.push('[초안]');
-    lines.push(bodyEl.value);
+    lines.push(lastDraft ? lastDraft.text : bodyEl.value);
     return lines.join('\n');
   }
 
-  $('btnPromptCopy').addEventListener('click', function () {
-    if (!bodyEl.value.trim()) { toast('먼저 본문을 붙여넣어 주세요'); return; }
-    var p = buildPrompt();
-    var box = $('retPrompt');
-    var ta = $('promptText');
-    ta.value = p;
-    box.hidden = false;
+  /* ============================================================
+     14. 토스트 / 되돌리기
+     ============================================================ */
+  function hideToast() {
+    var el = $('toast');
+    el.classList.remove('show');
+    el.innerHTML = '';
+  }
 
-    function done() { toast('프롬프트를 복사했어요 — ChatGPT·Claude에 붙여넣으세요'); }
+  function toast(msg, actionLabel, onAction) {
+    var el = $('toast');
+    el.innerHTML = '';
+
+    var span = document.createElement('span');
+    span.textContent = msg;
+    el.appendChild(span);
+
+    if (actionLabel) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = actionLabel;
+      btn.addEventListener('click', function () {
+        if (onAction) onAction();
+        hideToast();
+      });
+      el.appendChild(btn);
+    }
+
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, actionLabel ? 6000 : 2200);
+  }
+
+  function pushUndo() {
+    undoSnapshot = { t: titleEl.value, b: bodyEl.value, k: kwInput.value };
+  }
+  function undoLast() {
+    if (!undoSnapshot) return;
+    titleEl.value = undoSnapshot.t;
+    bodyEl.value = undoSnapshot.b;
+    kwInput.value = undoSnapshot.k;
+    undoSnapshot = null;
+    update();
+    toast('되돌렸어요');
+  }
+
+  function copyText(text, okMsg, failMsg) {
     function fallback() {
-      ta.focus();
-      ta.select();
-      try { document.execCommand('copy'); done(); }
-      catch (e) { toast('복사가 안 됐어요. 아래 상자에서 직접 복사해 주세요'); }
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        toast(okMsg);
+      } catch (e) {
+        toast(failMsg || '복사가 안 됐어요. 직접 선택해 주세요');
+      }
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(p).then(done).catch(fallback);
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg); }).catch(fallback);
     } else {
       fallback();
     }
+  }
+
+  /* ============================================================
+     15. 전체 갱신
+     ============================================================ */
+  var rafId = null;
+  function scheduleUpdate() {
+    if (rafId) return;
+    rafId = (window.requestAnimationFrame || function (fn) { return setTimeout(fn, 16); })(function () {
+      rafId = null;
+      update();
+    });
+  }
+
+  function update() {
+    var body = bodyEl.value;
+    var title = titleEl.value;
+    var c = countText(body);
+
+    autoGrow();
+    renderStats(c);
+    renderGoal(c.noSpace);
+    renderKeywords(title, body, c.noSpace);
+    renderRisk(title ? body + '\n' + title : body);
+    renderScore(body, title, c);
+    renderKwLab(title, body, c);
+    renderRetention(body, c);
+    renderRewritePlan();
+    renderResultsMeta(c);
+    renderPickBar();
+  }
+
+  function autoGrow() {
+    bodyEl.style.height = 'auto';
+    var cap = Math.max(320, Math.round(window.innerHeight * 0.7));
+    var h = Math.min(bodyEl.scrollHeight, cap);
+    bodyEl.style.height = Math.max(h, 260) + 'px';
+  }
+
+  /* ============================================================
+     16. 링크로 불러오기 / 분석 시작
+     ============================================================ */
+  function setFetchMsg(kind, msg, sub, actionLabel, onAction) {
+    var el = $('fetchMsg');
+    el.hidden = false;
+    el.className = 'url-msg ' + kind;
+    el.innerHTML = esc(msg) + (sub ? '<small>' + esc(sub) + '</small>' : '');
+    if (actionLabel) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = actionLabel;
+      btn.addEventListener('click', onAction);
+      el.appendChild(btn);
+    }
+  }
+
+  function clearFetchMsg() {
+    var el = $('fetchMsg');
+    el.hidden = true;
+    el.className = 'url-msg';
+    el.textContent = '';
+  }
+
+  function openDraft(focus) {
+    draftPanel.hidden = false;
+    $('btnDraftToggle').setAttribute('aria-expanded', 'true');
+    autoGrow();
+    if (focus) bodyEl.focus();
+  }
+
+  function deriveKeyword(title) {
+    var t = String(title || '').replace(/\[[^\]]*\]/g, ' ').replace(/[|｜·,、。!?？！"'“”'']/g, ' ');
+    t = t.replace(/\s+/g, ' ').trim();
+    if (!t) return '';
+    var words = t.split(' ').filter(Boolean).slice(0, 3).join(' ');
+    return clip(words, 24).replace(/…$/, '');
+  }
+
+  function revealResults(scroll) {
+    if (resultsEl.hidden) {
+      resultsEl.hidden = false;
+      // 레이아웃이 잡힌 다음 프레임에 애니메이션 클래스 부여
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { resultsEl.classList.add('in'); });
+      });
+    }
+    if (scroll) {
+      setTimeout(function () {
+        try { resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { }
+      }, 60);
+    }
+  }
+
+  function analyze(source, scroll) {
+    var body = bodyEl.value;
+    if (!body.trim()) {
+      toast('분석할 본문이 없어요 — 링크를 불러오거나 본문을 붙여넣어 주세요');
+      openDraft(true);
+      return false;
+    }
+
+    if (source) state.source = source;
+
+    if (!state.analyzed) {
+      state.analyzed = true;
+      state.notes = Object.create(null);
+      state.kwSel = '';
+      state.titleIdx = 0;
+    }
+
+    // 제목만 있는 글은 제목에서 키워드를 한 번 채워 준다 (지워도 됨)
+    if (!kwInput.value.trim()) {
+      var cand = deriveKeyword(titleEl.value);
+      if (cand) {
+        kwInput.value = cand;
+        var dn = $('draftNote');
+        var prev = dn.hidden ? '' : dn.innerHTML;
+        dn.hidden = false;
+        dn.innerHTML = (prev ? prev + '<br>' : '') +
+          '제목에서 타겟 키워드를 <b>' + esc(cand) + '</b> 로 채워 두었어요. 2번에서 바꿔도 됩니다.';
+      }
+    }
+
+    update();
+    revealResults(scroll !== false);
+    return true;
+  }
+
+  function fetchPost() {
+    var raw = urlInput.value.trim();
+
+    if (!raw) {
+      setFetchMsg('warn', '글 링크를 붙여넣어 주세요.', '예: https://blog.naver.com/jbhrgr/123456789');
+      urlInput.focus();
+      return;
+    }
+
+    if (!WORKER_URL) {
+      setFetchMsg(
+        'info',
+        "링크 자동 불러오기 서버 연결 준비 중입니다 — 아래 '초안 직접 붙여넣기'로 바로 분석할 수 있어요!",
+        '네이버 블로그 글을 열어 본문을 Ctrl+A → Ctrl+C 로 복사한 뒤 붙여넣으면 똑같이 분석됩니다.'
+      );
+      openDraft(true);
+      return;
+    }
+
+    var btn = $('btnFetch');
+    if (btn.disabled) return;
+    btn.disabled = true;
+    var restore = btn.textContent;
+    btn.textContent = '불러오는 중…';
+    setFetchMsg('info', '네이버 블로그에서 글을 가져오는 중이에요…');
+
+    var opts = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: raw })
+    };
+    var timer = 0;
+    try {
+      var ctrl = new AbortController();
+      opts.signal = ctrl.signal;
+      timer = setTimeout(function () { ctrl.abort(); }, 20000);
+    } catch (e) { /* 구형 브라우저는 그냥 진행 */ }
+
+    function done() {
+      btn.disabled = false;
+      btn.textContent = restore;
+      if (timer) clearTimeout(timer);
+    }
+
+    fetch(WORKER_URL.replace(/\/+$/, '') + '/fetch-post', opts)
+      .then(function (res) {
+        return res.json().catch(function () { return null; }).then(function (b) { return { res: res, body: b }; });
+      })
+      .then(function (r) {
+        done();
+        if (r.res.ok && r.body && r.body.ok && r.body.body) {
+          clearFetchMsg();
+          titleEl.value = r.body.title || '';
+          bodyEl.value = r.body.body;
+          openDraft(false);
+          $('draftNote').hidden = false;
+          $('draftNote').innerHTML = '링크에서 불러온 글' +
+            (r.body.images ? ' · 사진 <b>' + fmt(r.body.images) + '곳</b>은 <b>[사진]</b>으로 표시했어요' : '') +
+            ' · 여기서 고친 뒤 다시 분석해도 됩니다.';
+          analyze('link', true);
+          toast('링크에서 글을 불러와 분석했어요');
+          return;
+        }
+
+        var code = r.body && r.body.error ? r.body.error.code : '';
+        var msg = r.body && r.body.error ? r.body.error.message : '';
+
+        if (code === 'post_not_found') {
+          setFetchMsg('warn', '글을 찾지 못했어요.', '비공개·이웃공개 글이거나 주소가 바뀌었을 수 있어요. 본문을 복사해 붙여넣으면 그대로 분석됩니다.',
+            '초안 직접 붙여넣기', function () { openDraft(true); });
+        } else if (code === 'empty_post') {
+          setFetchMsg('warn', '본문을 읽지 못했어요.', msg || '로그인이 필요한 글일 수 있어요.',
+            '초안 직접 붙여넣기', function () { openDraft(true); });
+        } else if (code === 'bad_host' || code === 'bad_path' || code === 'bad_url') {
+          setFetchMsg('warn', msg || '주소를 다시 확인해 주세요.', '예: https://blog.naver.com/아이디/123456789');
+        } else if (code === 'forbidden_origin') {
+          setFetchMsg('err', '이 주소에서는 불러오기 서버를 쓸 수 없어요.', '사이트 도메인 설정을 확인해야 합니다.');
+        } else if (!r.body) {
+          setFetchMsg('err', '응답을 읽지 못했어요.', '잠시 뒤 다시 시도해 주세요.');
+        } else {
+          setFetchMsg('err', msg || '글을 불러오지 못했어요.', '잠시 뒤 다시 시도하거나 본문을 복사해 붙여넣어 주세요.',
+            '초안 직접 붙여넣기', function () { openDraft(true); });
+        }
+      })
+      .catch(function (err) {
+        done();
+        if (err && err.name === 'AbortError') {
+          setFetchMsg('warn', '시간이 너무 오래 걸려요.', '잠시 뒤 다시 시도해 주세요.');
+        } else {
+          setFetchMsg('err', '불러오기 서버에 연결하지 못했어요.', '잠시 뒤 다시 시도하거나 본문을 복사해 붙여넣어 주세요.',
+            '초안 직접 붙여넣기', function () { openDraft(true); });
+        }
+      });
+  }
+
+  /* ============================================================
+     17. API 키 (BYOK) + 실시간 검색량
+     ============================================================ */
+  var LIVE_LS_KEY = 'nbc_searchad_v1';
+  var liveChipEl = $('kwLiveChip');
+  var liveCustomerEl = $('kwLiveCustomer');
+  var liveApiKeyEl = $('kwLiveKey');
+  var liveSecretEl = $('kwLiveSecret');
+  var liveMsgEl = $('kwLiveMsg');
+  var liveResultEl = $('kwLiveResult');
+  var lookupMsgEl = $('kwLookupMsg');
+  var liveBusy = false;
+
+  function liveSavedKeys() {
+    var raw = null;
+    try { raw = window.localStorage.getItem(LIVE_LS_KEY); } catch (e) { return null; }
+    if (!raw) return null;
+    try {
+      var o = JSON.parse(raw);
+      if (o && o.customerId && o.apiKey && o.secretKey) return o;
+    } catch (e) { /* 깨진 값은 없는 것으로 */ }
+    return null;
+  }
+
+  function livePersist(f) {
+    try {
+      window.localStorage.setItem(LIVE_LS_KEY, JSON.stringify({
+        v: 1, customerId: f.customerId, apiKey: f.apiKey, secretKey: f.secretKey
+      }));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function liveForget() {
+    try { window.localStorage.removeItem(LIVE_LS_KEY); } catch (e) { /* noop */ }
+  }
+
+  function liveMark(saved) {
+    if (saved) {
+      liveChipEl.textContent = '연결됨';
+      liveChipEl.className = 'kwlive-chip on';
+      $('kwLookupSub').textContent = '내 API 키로 조회 · 연결됨';
+    } else {
+      liveChipEl.textContent = '미연결';
+      liveChipEl.className = 'kwlive-chip';
+      $('kwLookupSub').textContent = '내 API 키로 조회 · 선택';
+    }
+  }
+
+  function liveSyncFields() {
+    var saved = liveSavedKeys();
+    if (saved) {
+      liveCustomerEl.value = saved.customerId;
+      liveApiKeyEl.value = saved.apiKey;
+      liveSecretEl.value = saved.secretKey;
+    }
+    liveMark(!!saved);
+  }
+
+  function liveShow(kind, msg, sub) {
+    liveMsgEl.className = 'kwlive-msg show ' + kind;
+    liveMsgEl.innerHTML = esc(msg) + (sub ? '<small>' + esc(sub) + '</small>' : '');
+  }
+
+  function liveClearMsg() {
+    liveMsgEl.className = 'kwlive-msg';
+    liveMsgEl.textContent = '';
+  }
+
+  function lookupShow(kind, msg, sub) {
+    lookupMsgEl.className = 'kwlive-msg show ' + kind;
+    lookupMsgEl.innerHTML = esc(msg) + (sub ? '<small>' + esc(sub) + '</small>' : '');
+  }
+
+  function lookupClearMsg() {
+    lookupMsgEl.className = 'kwlive-msg';
+    lookupMsgEl.textContent = '';
+  }
+
+  function liveForm() {
+    return {
+      customerId: liveCustomerEl.value.replace(/[^0-9]/g, ''),
+      apiKey: liveApiKeyEl.value.trim(),
+      secretKey: liveSecretEl.value.trim()
+    };
+  }
+
+  function liveFieldError(f) {
+    if (!f.customerId) return 'CUSTOMER_ID 를 넣어 주세요. (숫자만)';
+    if (f.apiKey.length < 10) return 'API Key 를 넣어 주세요.';
+    if (f.secretKey.length < 10) return 'Secret Key 를 넣어 주세요.';
+    return '';
+  }
+
+  function liveCompClass(v) {
+    if (v === '낮음') return 'low';
+    if (v === '중간') return 'mid';
+    if (v === '높음') return 'high';
+    return '';
+  }
+
+  function liveTimeLabel(iso) {
+    var d = iso ? new Date(iso) : new Date();
+    if (isNaN(d.getTime())) d = new Date();
+    var hh = d.getHours();
+    var mm = d.getMinutes();
+    return (hh < 10 ? '0' + hh : hh) + ':' + (mm < 10 ? '0' + mm : mm) + ' 조회';
+  }
+
+  function liveRender(data) {
+    var rows = Array.isArray(data.rows) ? data.rows : [];
+    if (!rows.length) {
+      liveResultEl.hidden = true;
+      liveResultEl.innerHTML = '';
+      lookupShow('info', '결과가 비어 있어요.', '씨앗 키워드를 바꿔 다시 조회해 보세요.');
+      return;
+    }
+    var seed = String(data.keyword || '').split(',')[0].replace(/\s+/g, '');
+    var body = rows.map(function (r) {
+      var kw = String(r.relKeyword || '');
+      var isSeed = seed && kw.replace(/\s+/g, '') === seed;
+      var depth = (r.plAvgDepth === null || r.plAvgDepth === undefined || !isFinite(r.plAvgDepth))
+        ? '-'
+        : Number(r.plAvgDepth).toFixed(1);
+      return '<tr' + (isSeed ? ' class="seed"' : '') + '>' +
+        '<th scope="row">' + esc(kw) +
+          (isSeed ? '<span class="kwlive-seed-tag">내 키워드</span>' : '') + '</th>' +
+        '<td>' + esc(r.monthlyPcQcCntLabel || '-') + '</td>' +
+        '<td>' + esc(r.monthlyMobileQcCntLabel || '-') + '</td>' +
+        '<td><b>' + Number(r.monthlyTotal || 0).toLocaleString('ko-KR') + '</b></td>' +
+        '<td><span class="kwlive-comp ' + liveCompClass(r.compIdx) + '">' + esc(r.compIdx || '-') + '</span></td>' +
+        '<td>' + depth + '</td>' +
+        '</tr>';
+    }).join('');
+
+    liveResultEl.innerHTML =
+      '<div class="kwlive-result-head">' +
+        '<span class="kwlive-src"><i aria-hidden="true"></i>네이버 검색광고 API 데이터</span>' +
+        '<span class="kwlive-when">' + esc(liveTimeLabel(data.fetchedAt)) + ' · 상위 ' + rows.length + '개</span>' +
+      '</div>' +
+      '<div class="kwlive-tablewrap"><table class="kwlive-table">' +
+        '<caption class="sr-only">네이버 검색광고 연관 키워드의 월간 검색량과 경쟁 정도</caption>' +
+        '<thead><tr>' +
+          '<th scope="col">키워드</th><th scope="col">PC</th><th scope="col">모바일</th>' +
+          '<th scope="col">합계</th><th scope="col">경쟁</th><th scope="col">노출</th>' +
+        '</tr></thead>' +
+        '<tbody>' + body + '</tbody>' +
+      '</table></div>' +
+      '<p class="kwlive-foot">검색량은 네이버가 집계한 <b>월간 검색수</b>예요. “&lt; 10” 은 10 미만이라는 뜻이고, ' +
+        '노출은 평균 노출 순위(작을수록 위)예요. 이 표는 <b>네이버 검색광고 API 가 준 값</b>이고, ' +
+        '위쪽 평가·추천은 이 도구가 계산한 값이에요.</p>';
+    liveResultEl.hidden = false;
+  }
+
+  function runLookup() {
+    if (liveBusy) return;
+
+    var seeds = parseKeywords(kwInput.value).slice(0, 5).join(',');
+    if (!seeds) {
+      lookupShow('warn', '먼저 위쪽에 타겟 키워드를 넣어 주세요.');
+      kwInput.focus();
+      return;
+    }
+
+    if (!WORKER_URL) {
+      lookupShow('info', '실시간 조회 서버 연결 준비 중입니다',
+        '조회 서버(Cloudflare Worker) 주소가 아직 연결되지 않았어요. 그전까지는 위의 키워드 평가·니치 추천을 그대로 쓸 수 있어요.');
+      return;
+    }
+
+    var f = liveForm();
+    var bad = liveFieldError(f);
+    if (bad) {
+      lookupShow('warn', bad, '2번 위쪽의 API 키 카드에서 키를 먼저 저장해 주세요.');
+      $('byokCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      liveCustomerEl.focus();
+      return;
+    }
+
+    livePersist(f);
+    liveMark(true);
+
+    var btn = $('btnKwLive');
+    liveBusy = true;
+    btn.disabled = true;
+    var restore = btn.innerHTML;
+    btn.textContent = '조회 중…';
+    lookupShow('info', '네이버에서 검색량을 가져오는 중이에요…');
+
+    var opts = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        customerId: f.customerId,
+        apiKey: f.apiKey,
+        secretKey: f.secretKey,
+        keyword: seeds
+      })
+    };
+    var timer = 0;
+    try {
+      var ctrl = new AbortController();
+      opts.signal = ctrl.signal;
+      timer = setTimeout(function () { ctrl.abort(); }, 15000);
+    } catch (e) { /* 구형 브라우저 */ }
+
+    function done() {
+      liveBusy = false;
+      btn.disabled = false;
+      btn.innerHTML = restore;
+      if (timer) clearTimeout(timer);
+    }
+
+    fetch(WORKER_URL.replace(/\/+$/, '') + '/keywordstool', opts)
+      .then(function (res) {
+        return res.json().catch(function () { return null; }).then(function (b) { return { res: res, body: b }; });
+      })
+      .then(function (r) {
+        done();
+        if (r.res.ok && r.body && r.body.ok) {
+          lookupClearMsg();
+          liveRender(r.body);
+          return;
+        }
+        var code = r.body && r.body.error ? r.body.error.code : '';
+        var msg = r.body && r.body.error ? r.body.error.message : '';
+        if (code === 'invalid_credentials') {
+          lookupShow('err', '키를 확인해 주세요.',
+            'CUSTOMER_ID · API Key · Secret Key 중 하나가 맞지 않아요. 재발급했다면 세 값을 모두 새로 넣어 주세요.');
+        } else if (code === 'rate_limited') {
+          lookupShow('warn', '요청이 너무 많아요.', '잠시 뒤에 다시 시도해 주세요.');
+        } else if (code === 'forbidden_origin') {
+          lookupShow('err', '이 주소에서는 조회 서버를 쓸 수 없어요.', '조회 서버의 허용 출처 설정을 확인해 주세요.');
+        } else if (code === 'bad_keyword' || code === 'bad_customer_id' || code === 'bad_api_key' || code === 'bad_secret_key') {
+          lookupShow('warn', msg || '입력값을 확인해 주세요.');
+        } else if (!r.body) {
+          lookupShow('err', '응답을 읽지 못했어요.', '잠시 뒤 다시 시도해 주세요.');
+        } else {
+          lookupShow('err', msg || '검색량을 가져오지 못했어요.', '잠시 뒤 다시 시도해 주세요.');
+        }
+      })
+      .catch(function (err) {
+        done();
+        if (err && err.name === 'AbortError') {
+          lookupShow('warn', '시간이 너무 오래 걸려요.', '네트워크가 느리거나 네이버 API 가 응답하지 않아요. 잠시 뒤 다시 시도해 주세요.');
+        } else {
+          lookupShow('err', '조회 서버에 연결하지 못했어요.', '주소가 맞는지, 서버가 켜져 있는지 확인해 주세요.');
+        }
+      });
+  }
+
+  /* ============================================================
+     18. 이벤트
+     ============================================================ */
+  // 링크 입력
+  $('urlForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    fetchPost();
   });
 
-  // 시작
+  // 초안 열기/닫기
+  $('btnDraftToggle').addEventListener('click', function () {
+    var open = draftPanel.hidden;
+    draftPanel.hidden = !open;
+    this.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) { autoGrow(); bodyEl.focus(); }
+  });
+
+  // 샘플
+  $('btnSample').addEventListener('click', function () {
+    var prev = { t: titleEl.value, b: bodyEl.value, k: kwInput.value };
+    openDraft(false);
+    titleEl.value = SAMPLE_TITLE;
+    bodyEl.value = SAMPLE_BODY;
+    kwInput.value = '다이어트 도시락, 다이어트';
+    $('draftNote').hidden = true;
+    analyze('sample', true);
+    toast('샘플 글로 분석했어요', '되돌리기', function () {
+      titleEl.value = prev.t;
+      bodyEl.value = prev.b;
+      kwInput.value = prev.k;
+      update();
+    });
+  });
+
+  // 초안 분석
+  $('btnAnalyze').addEventListener('click', function () {
+    analyze('draft', true);
+  });
+
+  // 본문 복사 / 지우기
+  $('btnCopy').addEventListener('click', function () {
+    var t = bodyEl.value;
+    if (!t.trim()) { toast('복사할 내용이 없어요'); return; }
+    copyText(t, '본문을 복사했어요');
+  });
+
+  $('btnClear').addEventListener('click', function () {
+    if (!bodyEl.value && !titleEl.value && !kwInput.value) { toast('이미 비어 있어요'); return; }
+    pushUndo();
+    titleEl.value = '';
+    bodyEl.value = '';
+    kwInput.value = '';
+    state.notes = Object.create(null);
+    $('draftNote').hidden = true;
+    update();
+    bodyEl.focus();
+    toast('모두 지웠어요', '되돌리기', undoLast);
+  });
+
+  // 목표 글자수
+  document.querySelectorAll('.pill').forEach(function (p) {
+    p.addEventListener('click', function () {
+      state.goal = parseInt(p.getAttribute('data-goal'), 10) || 1000;
+      document.querySelectorAll('.pill').forEach(function (q) {
+        q.setAttribute('aria-pressed', q === p ? 'true' : 'false');
+      });
+      renderGoal(countText(bodyEl.value).noSpace);
+      p.blur();
+    });
+  });
+
+  // 주의 단어 하이라이트
+  $('hlToggle').addEventListener('click', function () {
+    if (!lastMatches.length) { toast('표시할 주의 단어가 없어요'); return; }
+    highlightOn = !highlightOn;
+    this.setAttribute('aria-pressed', highlightOn ? 'true' : 'false');
+    this.lastChild.textContent = highlightOn ? ' 표시 끄기' : ' 본문에 표시';
+    renderHighlight();
+    if (highlightOn) {
+      var v = $('hlView');
+      if (v.scrollIntoView) v.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+  });
+
+  // 칩 클릭 → 위치·이유 펼치기
+  ['rg-spam', 'rg-med', 'rg-adult'].forEach(function (id) {
+    $(id).addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.chip') : null;
+      if (!btn) return;
+      var tid = btn.getAttribute('data-tid');
+      if (expanded[tid]) delete expanded[tid];
+      else expanded[tid] = true;
+      renderRisk(lastRiskText);
+    });
+  });
+
+  // 니치 키워드 선택
+  $('kwxChips').addEventListener('click', function (e) {
+    var chip = e.target.closest ? e.target.closest('[data-chip]') : null;
+    if (!chip) return;
+    var v = chip.getAttribute('data-chip');
+    state.kwSel = (state.kwSel === v) ? '' : v;
+    state.titleIdx = 0;
+    renderKwLab(titleEl.value, bodyEl.value, countText(bodyEl.value));
+    renderRewritePlan();
+  });
+
+  $('kwxPreview').addEventListener('click', function (e) {
+    var act = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!act) return;
+    var a = act.getAttribute('data-act');
+    if (a === 'next-title') {
+      state.titleIdx = (state.titleIdx + 1) % titleCandidates(state.kwSel).length;
+      renderNichePreview();
+    } else if (a === 'clear-kw') {
+      state.kwSel = '';
+      state.titleIdx = 0;
+      renderKwLab(titleEl.value, bodyEl.value, countText(bodyEl.value));
+      renderRewritePlan();
+    }
+  });
+
+  // 체크박스(고칠 곳)
+  $('retNotes').addEventListener('change', function (e) {
+    var cb = e.target;
+    if (!cb || cb.type !== 'checkbox' || !cb.getAttribute('data-note')) return;
+    var key = cb.getAttribute('data-note');
+    state.notes[key] = !!cb.checked;
+    var li = cb.closest('.ret-note');
+    if (li) li.classList.toggle('picked', !!cb.checked);
+    renderPickBar();
+    renderRewritePlan();
+  });
+
+  // 본문에서 보기
+  $('retNotes').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-start]') : null;
+    if (!btn) return;
+    var s = parseInt(btn.getAttribute('data-start'), 10);
+    var l = parseInt(btn.getAttribute('data-len'), 10) || 0;
+    if (isNaN(s)) return;
+    bodyEl.focus();
+    try { bodyEl.setSelectionRange(s, s + l); } catch (err) { }
+    toast('본문에서 해당 위치를 선택했어요');
+  });
+
+  // 전체 선택/해제
+  $('btnPickAll').addEventListener('click', function () {
+    var pack = collectNotes(bodyEl.value, countText(bodyEl.value));
+    var notes = pack.notes || [];
+    if (!notes.length) return;
+    var allOn = notes.every(function (n) { return noteOn(n.key); });
+    notes.forEach(function (n) { state.notes[n.key] = !allOn; });
+    renderRetention(bodyEl.value, countText(bodyEl.value));
+    renderRewritePlan();
+  });
+
+  // 새 초안 만들기
+  $('btnRewrite').addEventListener('click', function () {
+    var draft = buildNewDraft();
+    if (!draft) { toast('먼저 본문을 넣어 주세요'); openDraft(true); return; }
+    if (!draft.plan.length) {
+      toast('반영할 제안이 없어요 — 2번에서 니치 키워드를, 3번에서 고칠 곳을 골라 주세요');
+      return;
+    }
+
+    lastDraft = draft;
+    var out = $('rewriteOut');
+    out.hidden = false;
+    $('promptBox').hidden = true;
+
+    $('draftOut').value = draft.text;
+    var c = countText(draft.text);
+    $('draftOutMeta').textContent = '공백 제외 ' + fmt(c.noSpace) + '자 · ' + draft.plan.join(' · ');
+
+    // 제목이 바뀌면 새 초안 위에 함께 보여 준다
+    if (draft.kw) {
+      $('draftOut').value = draft.title + '\n\n' + draft.text;
+      $('draftOutMeta').textContent = '제목 + 본문 · 공백 제외 ' + fmt(c.noSpace) + '자 · ' + draft.plan.join(' · ');
+      lastDraft.copyText = draft.title + '\n\n' + draft.text;
+    } else {
+      lastDraft.copyText = draft.text;
+    }
+
+    requestAnimationFrame(function () {
+      try { out.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { }
+    });
+    toast('새 초안을 만들었어요 — 복사해서 쓰세요');
+  });
+
+  // 새 초안 복사
+  $('btnOutCopy').addEventListener('click', function () {
+    if (!lastDraft) { toast('먼저 새 초안을 만들어 주세요'); return; }
+    copyText(lastDraft.copyText || lastDraft.text, '새 초안을 복사했어요');
+  });
+
+  // AI 프롬프트 복사
+  $('btnOutPrompt').addEventListener('click', function () {
+    if (!lastDraft) { toast('먼저 새 초안을 만들어 주세요'); return; }
+    var p = buildPrompt();
+    var box = $('promptBox');
+    $('promptText').value = p;
+    box.hidden = false;
+    copyText(p, '프롬프트를 복사했어요 — ChatGPT·Claude에 붙여넣으세요', '복사가 안 됐어요. 아래 상자에서 직접 복사해 주세요');
+  });
+
+  // 새 초안을 본문에 적용
+  $('btnOutApply').addEventListener('click', function () {
+    if (!lastDraft) return;
+    pushUndo();
+    if (lastDraft.kw && lastDraft.title) titleEl.value = lastDraft.title;
+    bodyEl.value = lastDraft.text;
+    state.notes = Object.create(null);
+    update();
+    toast('새 초안을 본문에 넣었어요', '되돌리기', undoLast);
+  });
+
+  // 다른 글 분석
+  $('btnNewPost').addEventListener('click', function () {
+    resultsEl.hidden = true;
+    resultsEl.classList.remove('in');
+    state.analyzed = false;
+    state.notes = Object.create(null);
+    state.kwSel = '';
+    state.titleIdx = 0;
+    lastDraft = null;
+    titleEl.value = '';
+    bodyEl.value = '';
+    kwInput.value = '';
+    urlInput.value = '';
+    $('rewriteOut').hidden = true;
+    $('promptBox').hidden = true;
+    $('draftNote').hidden = true;
+    draftPanel.hidden = true;
+    $('btnDraftToggle').setAttribute('aria-expanded', 'false');
+    clearFetchMsg();
+    update();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(function () { urlInput.focus(); }, 350);
+  });
+
+  // API 키 저장/삭제
+  $('kwLiveSave').addEventListener('click', function () {
+    var f = liveForm();
+    var bad = liveFieldError(f);
+    if (bad) { liveShow('warn', bad); return; }
+    if (!livePersist(f)) {
+      liveShow('err', '이 브라우저에는 저장하지 못했어요.',
+        '시크릿 모드 등 저장이 막힌 상태예요. 이번 조회에는 그대로 쓸 수 있지만, 창을 닫으면 사라집니다.');
+      return;
+    }
+    liveMark(true);
+    liveShow('ok', '이 브라우저에 저장했어요.', '키워드 검색량을 조회할 때 이 키를 씁니다.');
+  });
+
+  $('kwLiveClear').addEventListener('click', function () {
+    liveForget();
+    liveCustomerEl.value = '';
+    liveApiKeyEl.value = '';
+    liveSecretEl.value = '';
+    liveResultEl.hidden = true;
+    liveResultEl.innerHTML = '';
+    liveMark(false);
+    liveShow('info', '저장한 키를 지웠어요.', '이 브라우저에는 이제 남아 있지 않습니다.');
+  });
+
+  $('btnKwLive').addEventListener('click', runLookup);
+
+  [liveCustomerEl, liveApiKeyEl, liveSecretEl].forEach(function (el) {
+    if (!el) return;
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); $('kwLiveSave').click(); }
+    });
+  });
+
+  // 입력 → 실시간 갱신 (분석 후에는 점수가 바로 따라온다)
+  bodyEl.addEventListener('input', scheduleUpdate);
+  titleEl.addEventListener('input', scheduleUpdate);
+  kwInput.addEventListener('input', scheduleUpdate);
+  window.addEventListener('resize', autoGrow);
+
+  /* ============================================================
+     19. 시작
+     ============================================================ */
+  if ($('riskDictCount')) $('riskDictCount').textContent = RISK_TERM_COUNT + '종';
+  liveSyncFields();
   update();
 })();
+
 </script>
 </body>
 </html>
